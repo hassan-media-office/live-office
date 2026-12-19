@@ -309,7 +309,7 @@ function addPerson(p, x, z, accent, opts={}){
     ring.rotation.x = -Math.PI/2; ring.position.y = 0.02; fig.group.add(ring);
   }
 
-  const hit = box(1.1, 1.5, 1.1, 0, 0.75, 0, new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false }));
+  const hit = box(1.1, 1.5, 1.1, 0, 0, 0.75, 0, new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false }));
   hit.userData.id = p.id;
   fig.group.add(hit);
 
@@ -342,7 +342,7 @@ supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 4.7); scene.add(sup
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
 supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='مكتب الدعم';
-const supO = new CSS2DObject(supT); supO.position.set(-6.4, 0.95, 7.0); scene.add(supO);
+const supO = new CSS2DObject(supT); supO.position.set(-7.6, 0.95, 2.9); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
   addPerson(p, (col-1)*4.7, 3.6 + row*2.2, 0x6E6478);
@@ -356,14 +356,14 @@ addPerson(TOP[1], 0, -11.2, 0x2B2723);
 const gateZ = -5.4;
 const gateM = mat(0xD9BE8A);
 const counterM = mat(0xE3C68E);
-scene.add(box(12.1,0.85,0.22,-7.15,0.42,gateZ,0,counterM));
-scene.add(box(12.1,0.85,0.22, 7.15,0.42,gateZ,0,counterM));
-scene.add(box(0.18,1.55,0.18,-1.1,0.77,gateZ,0,gateM));
-scene.add(box(0.18,1.55,0.18, 1.1,0.77,gateZ,0,gateM));
-scene.add(box(2.4,0.16,0.16,0,1.52,gateZ,0,gateM));
-scene.add(box(27,0.03,0.09,0,0.02,gateZ,0, mat(0xC9A55E)));
+scene.add(box(12.1,0.85,0.22,0,-7.15,0.42,gateZ,counterM));
+scene.add(box(12.1,0.85,0.22,0, 7.15,0.42,gateZ,counterM));
+scene.add(box(0.18,1.55,0.18,0,-1.1,0.77,gateZ,gateM));
+scene.add(box(0.18,1.55,0.18,0, 1.1,0.77,gateZ,gateM));
+scene.add(box(2.4,0.16,0.16,0,0,1.52,gateZ,gateM));
+scene.add(box(27,0.03,0.09,0,0,0.02,gateZ, mat(0xC9A55E)));
 const turn = new THREE.Group();
-turn.add(box(1.0,0.06,0.06,0.5,0,0,0, mat(0xC9A55E)));
+turn.add(box(1.0,0.06,0.06,0,0.5,0,0, mat(0xC9A55E)));
 turn.position.set(0, 0.6, gateZ); scene.add(turn);
 addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A, { noagent:true });
 const gateNote = document.createElement('div');
@@ -377,10 +377,10 @@ const gateO = new CSS2DObject(gateNote);
 gateO.position.set(-2.9, 2.05, gateZ);
 scene.add(gateO);
 ROOMS.forEach(r => {
-  const line = box(0.07, 0.015, 1.5, r.x, 0.02, gateZ + 0.95, 0, mat(0xE0C08A));
+  const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
   scene.add(line);
 });
-scene.add(box(9.5, 0.015, 0.07, 0, 0.02, gateZ + 1.7, 0, mat(0xE0C08A)));
+scene.add(box(9.5, 0.015, 0.07, 0, 0, 0.02, gateZ + 1.7, mat(0xE0C08A)));
 
 /* ---------- التفاعل ---------- */
 const raycaster = new THREE.Raycaster();
