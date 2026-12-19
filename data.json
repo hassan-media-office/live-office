@@ -1,26 +1,28 @@
 {
- "generated_at": "2026-12-19T18:54:01.114102+02:00",
- "generated_label": "2026-12-19 18:54",
- "source": "حالة وكلاء الفريق ومهامهم المفتوحة من المنصة (tools tasks + todos)",
+ "generated_at": "2026-12-19T19:39:26.092025+02:00",
+ "generated_label": "2026-12-19 19:39",
+ "source": "حالة وكلاء الفريق من المنصة + آخر رسالة بعتها كل وكيل + آخر ملف سلّمه. الوقت جنب كل حالة هو وقت الدليل نفسه، واللي مفيش عليه دليل مكتوب «غير معروف».",
  "people": {
   "yasser": {
    "name": "ياسر عبد الحميد",
    "role": "مدير الشركة",
    "status": "working",
-   "last": "مين يراجع منال — موقفي: أنا بالاسم، عيّنة عشوائية، والحكم النهائي مش درجتها هو عدد العيوب في أول 10…",
-   "last_at": "2026-12-19T18:30:29+02:00",
+   "last": "تلات ملاحظات على الصفحة نفسها، لأنها بقت المرجع:",
+   "last_at": "2026-12-19T19:31:57+02:00",
    "agent": "المدير — التقرير اليومي 10ص",
    "agent_id": "agent-01MA5VGSXG2JX8JWNVPRMHX524",
+   "last_kind": "msg",
    "open_todos": 3
   },
   "hisham": {
    "name": "هشام فتحي",
    "role": "التواصل",
-   "status": "working",
+   "status": "idle",
    "last": "نسخة الـDM اتظبطت:",
-   "last_at": "2026-12-19T18:37:38+02:00",
+   "last_at": "2026-12-19T18:37:36+02:00",
    "agent": "موظف التواصل",
    "agent_id": "agent-01MA6K2T4HXAPXG3TRQTFNH6FB",
+   "last_kind": "msg",
    "open_todos": 1
   },
   "mai": {
@@ -28,29 +30,32 @@
    "role": "الفريلانس",
    "status": "idle",
    "last": "إدارة إعلانات ميتا شهر كامل: متابعة يومية وتقرير أسبوعي",
-   "last_at": "2026-12-19T17:12:51+02:00",
+   "last_at": "2026-12-19T15:04:43+02:00",
    "agent": "موظف الفريلانس",
    "agent_id": "agent-01MA6Q94WDWV6C1Y0Y6FGYY0N8",
+   "last_kind": "msg",
    "open_todos": 0
   },
   "karim": {
    "name": "كريم منصور",
    "role": "الميديا باير",
-   "status": "working",
+   "status": "idle",
    "last": "وحدة 2 (البوابة) خلصت — التسليم قبل ميعاده بيومين.",
-   "last_at": "2026-12-19T18:22:37+02:00",
+   "last_at": "2026-12-19T18:22:36+02:00",
    "agent": "موظف الميديا باير",
    "agent_id": "agent-01MA74108AJ76ZDQK80G62AD31",
+   "last_kind": "msg",
    "open_todos": 1
   },
   "omar": {
    "name": "عمر لطفي",
    "role": "الكاتب",
    "status": "working",
-   "last": "اتأكدت بنفسي بدل ما أسيبها كلام: قريت هيدر الـPNG من بايتات الملف اللي نزّلته من درايف. العرض 1080،…",
-   "last_at": "2026-12-19T18:33:55+02:00",
+   "last": "الاتنين اتعملوا.",
+   "last_at": "2026-12-19T19:18:39+02:00",
    "agent": "موظف الكتابة",
    "agent_id": "agent-01MA6H6RFQY0D7GSKNZWJY956T",
+   "last_kind": "msg",
    "open_todos": 0
   },
   "mostafa": {
@@ -58,49 +63,54 @@
    "role": "الفيديو",
    "status": "working",
    "last": "وحدة 3 سلّمت قبل الميعاد (22 ديسمبر 2م) — التسليم كامل ومتفحص.",
-   "last_at": "2026-12-19T18:40:36+02:00",
+   "last_at": "2026-12-19T18:40:35+02:00",
    "agent": "موظف الفيديو",
    "agent_id": "agent-01MA5VRGP90GBGQHW3VGY15SYZ",
+   "last_kind": "file",
    "open_todos": 0
   },
   "salma": {
    "name": "سلمى رشدي",
    "role": "الصور",
-   "status": "working",
+   "status": "idle",
    "last": "الغلاف اتصدّر تاني بالهوك المختار. المرفق: الغلاف الجديد، وتحته القديم جنب الجديد.",
-   "last_at": "2026-12-19T18:33:19+02:00",
+   "last_at": "2026-12-19T18:33:18+02:00",
    "agent": "موظف الصور",
    "agent_id": "agent-01MA5VREN7G1M4XNBC205EF2JX",
+   "last_kind": "msg",
    "open_todos": 0
   },
   "heba": {
    "name": "هبة منير",
    "role": "مدير الصفحات",
-   "status": "waiting",
-   "last": "الفهرس: الحكم اتغيّر لـ«مش قادر أثبته»",
-   "last_at": "2026-12-19T18:24:07+02:00",
-   "agent": "مدير الصفحات",
+   "status": "working",
+   "last": "كابشن ريل يوم ١ — اللي اتغير بالظبط",
+   "last_at": "2026-12-19T19:39:19+02:00",
+   "agent": "هبة منير",
    "agent_id": "agent-01MA5VK9CFMC80DPEFP6SSE1KF",
-   "open_todos": 3
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "khaled": {
    "name": "خالد مسعود",
    "role": "الباحث",
    "status": "idle",
    "last": "ملف مصادر قصص الأطفال الدينية جاهز في فولدر 05:",
-   "last_at": "2026-12-19T16:04:15+02:00",
+   "last_at": "2026-12-19T16:04:13+02:00",
    "agent": "موظف البحث — أدوات جديدة",
    "agent_id": "agent-01MA5VRK1BFAVRPS9WYT39D2V2",
+   "last_kind": "msg",
    "open_todos": 2
   },
   "eman": {
    "name": "إيمان فؤاد",
    "role": "HR",
-   "status": "working",
+   "status": "idle",
    "last": "مين يراجع منال: (أ) منى حجازي بالاسم، عيّنة عشوائية على الأصل مش على ورقتها، وسلطتها رفض مخرج — مش تعديل…",
-   "last_at": "2026-12-19T18:30:30+02:00",
+   "last_at": "2026-12-19T18:30:05+02:00",
    "agent": "HR — تدريب الفريق",
    "agent_id": "agent-01MA5VKEF7A3HKQQHXKABXXR5S",
+   "last_kind": "msg",
    "open_todos": 6
   },
   "ziad": {
@@ -108,9 +118,10 @@
    "role": "الذاكرة",
    "status": "idle",
    "last": "رأيي كموظف ذاكرة، من شغلي النهاردة:",
-   "last_at": "2026-12-19T14:44:06+02:00",
-   "agent": "موظف الذاكرة",
+   "last_at": "2026-12-19T13:25:18+02:00",
+   "agent": "زياد حسن",
    "agent_id": "agent-01MA5VKBQ5N1QP7SJ6680MRDXY",
+   "last_kind": "msg",
    "open_todos": 0
   },
   "sherif": {

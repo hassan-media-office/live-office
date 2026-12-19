@@ -468,6 +468,7 @@ const STATUS = {
   idle:{ cls:'idle', label:'فاضي', pill:'p-idle' },
   blocked:{ cls:'blocked', label:'متعطل', pill:'p-blocked' },
   waiting:{ cls:'waiting', label:'مستني منك', pill:'p-waiting' },
+  unknown:{ cls:'idle', label:'غير معروف', pill:'p-none' },
   noagent:{ cls:'noagent', label:'اسم بلا وكيل', pill:'p-none' }
 };
 const STALE_MIN = 25, OLD_MIN = 360;
@@ -488,9 +489,12 @@ function clockCairo(iso){
 }
 function whenText(d){
   if (d.status === 'noagent') return 'الاسم ده بلا وكيل — مش متحسب ضمن الفريق';
-  const a = fmtAgo(d.last_at); if (!a) return '';
-  const mins = d.last_at ? (Date.now() - new Date(d.last_at).getTime())/60000 : null;
-  return (mins !== null && mins > OLD_MIN) ? ('بيانات قديمة — آخر نشاط ' + a) : ('آخر نشاط ' + a);
+  if (d.status === 'unknown' || !d.last_at) return 'غير معروف — مفيش دليل على آخر شغل';
+  const a = fmtAgo(d.last_at);
+  const kind = (d.last_kind === 'file') ? 'آخر ملف ' : 'آخر رسالة ';
+  const base = kind + clockCairo(d.last_at) + (a ? ' (' + a + ')' : '');
+  const mins = (Date.now() - new Date(d.last_at).getTime())/60000;
+  return (mins > OLD_MIN) ? ('بيانات قديمة — ' + base) : base;
 }
 
 function apply(d){

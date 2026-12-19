@@ -32,7 +32,7 @@ ARABIC = re.compile(r'[\u0600-\u06FF]')
 
 def parse_ts(s):
     if not s: return None
-    s = s.strip()
+    s = re.sub(r'\s+[A-Z]{2,5}$', '', s.strip())
     try:
         return datetime.fromisoformat(s.replace('Z', '+00:00'))
     except Exception:
@@ -56,10 +56,12 @@ def last_said(text):
     """أول سطر عربي في آخر رسالة بعتها الوكيل."""
     if not text: return None
     i = text.find('--message-stdin')
-    if i == -1: return None
-    m = re.search(r"<<'?EOF'?\s*((?:\\+n)+)(.*)", text[i:], re.S)
-    if not m: return None
-    body = m.group(2)
+    if i == -1:
+        body = re.sub(r'```.*?```', '', text, flags=re.S)
+    else:
+        m = re.search(r"<<'?EOF'?\s*((?:\\+n)+)(.*)", text[i:], re.S)
+        if not m: return None
+        body = m.group(2)
     lines = re.split(r'(?:\\+n)+', body)
     first = None
     cand = None
@@ -84,6 +86,12 @@ def last_said(text):
 def main():
     agents = json.load(open(sys.argv[1]))['task_agents']
     said = {}
+    files = {}
+    if len(sys.argv) > 3:
+        try:
+            files = json.load(open(sys.argv[3]))
+        except Exception as e:
+            print('warn: no file-times file:', e, file=sys.stderr)
     try:
         rows = json.load(open(sys.argv[2]))['rows']
         for aid, ts, text in rows:
@@ -117,15 +125,28 @@ def main():
         blocked = any((t.get('blocked_by_count') or 0) > 0 for t in todos)
         if blocked and last_at is not None:
             blocked = (now - last_at).total_seconds() / 60 > WORKING_MIN
+        file_ts = parse_ts(files.get(aid)) if files else None
+        if file_ts and (last_at is None or file_ts > last_at):
+            last_at = file_ts
         age = (now - last_at).total_seconds()/60 if last_at else None
-        if waiting:
+        if last_at is None:
+            rec["status"] = "unknown"
+        elif waiting:
             rec["status"] = "waiting"
         elif blocked:
             rec["status"] = "blocked"
-        elif age is not None and age <= WORKING_MIN:
+        elif age <= WORKING_MIN:
             rec["status"] = "working"
         else:
             rec["status"] = "idle"
+        # نوع الدليل: آخر ملف سلّمه، ولا آخر رسالة بعتها
+        if last_at is not None:
+            if file_ts is not None and file_ts >= (msg_ts or file_ts):
+                rec["last_kind"] = "file"
+            else:
+                rec["last_kind"] = "msg"
+        else:
+            rec["last_kind"] = None
         title = (todos[0].get('title') or "") if todos else ""
         if msg:
             rec["last"] = msg
