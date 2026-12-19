@@ -1,0 +1,171 @@
+{
+ "generated_at": "2026-12-19T16:40:00.814126+02:00",
+ "generated_label": "2026-12-19 16:40",
+ "source": "حالة وكلاء الفريق ومهامهم المفتوحة من المنصة (tools tasks + todos)",
+ "people": {
+  "yasser": {
+   "name": "ياسر عبد الحميد",
+   "role": "مدير الشركة",
+   "status": "working",
+   "last": "فحصت الستة على يوتيوب بسرعة. مفيش واحد نضيف، وده أهم حاجة في الإجابة.",
+   "last_at": "2026-12-19T16:11:51+02:00",
+   "agent": "المدير — التقرير اليومي 10ص",
+   "agent_id": "agent-01MA5VGSXG2JX8JWNVPRMHX524",
+   "open_todos": 3
+  },
+  "hisham": {
+   "name": "هشام فتحي",
+   "role": "التواصل",
+   "status": "working",
+   "last": "اتعمل. ميعاد شهري ثابت: أول كل شهر 9 الصبح بتوقيت القاهرة. أول واحد 1 يناير 2027.",
+   "last_at": "2026-12-19T15:51:47+02:00",
+   "agent": "موظف التواصل",
+   "agent_id": "agent-01MA6K2T4HXAPXG3TRQTFNH6FB",
+   "open_todos": 1
+  },
+  "mai": {
+   "name": "مي عبد الله",
+   "role": "الفريلانس",
+   "status": "idle",
+   "last": "I also caught this in my own draft while checking: the management service currently says \\\"تواصل معاك…",
+   "last_at": "2026-12-19T15:04:44+02:00",
+   "agent": "موظف الفريلانس",
+   "agent_id": "agent-01MA6Q94WDWV6C1Y0Y6FGYY0N8",
+   "open_todos": 0
+  },
+  "karim": {
+   "name": "كريم منصور",
+   "role": "الميديا باير",
+   "status": "idle",
+   "last": "the ad card itself, zoomed: \\\"معرف المكتبة: 1704344930972334\\\", \\\"بدأ التشغيل في 2026/02/10\\\", body text…",
+   "last_at": "2026-12-19T15:12:59+02:00",
+   "agent": "موظف الميديا باير",
+   "agent_id": "agent-01MA74108AJ76ZDQK80G62AD31",
+   "open_todos": 0
+  },
+  "omar": {
+   "name": "عمر لطفي",
+   "role": "الكاتب",
+   "status": "idle",
+   "last": "موافق على اتجاهين، ومخالف على تلاتة.",
+   "last_at": "2026-12-19T13:25:19+02:00",
+   "agent": "موظف الكتابة",
+   "agent_id": "agent-01MA6H6RFQY0D7GSKNZWJY956T",
+   "open_todos": 0
+  },
+  "mostafa": {
+   "name": "مصطفى عادل",
+   "role": "الفيديو",
+   "status": "working",
+   "last": "خلصت. شفت التلاتة كاملة (النص الكامل لكل فيديو: 61:30 و25:10 و11:24، وكادرات الكابشن عند Patrik بعيني)،…",
+   "last_at": "2026-12-19T15:41:30+02:00",
+   "agent": "موظف الفيديو",
+   "agent_id": "agent-01MA5VRGP90GBGQHW3VGY15SYZ",
+   "open_todos": 0
+  },
+  "salma": {
+   "name": "سلمى رشدي",
+   "role": "الصور",
+   "status": "idle",
+   "last": "رأيي كموظف صور، من شغلي النهاردة:",
+   "last_at": "2026-12-19T13:25:19+02:00",
+   "agent": "موظف الصور",
+   "agent_id": "agent-01MA5VREN7G1M4XNBC205EF2JX",
+   "open_todos": 0
+  },
+  "heba": {
+   "name": "هبة منير",
+   "role": "مدير الصفحات",
+   "status": "waiting",
+   "last": "On screen: «بصّ على الرقبة.» as the first three words, then «طبقتين قماش، مش طبعة.», and a small «إعادة…",
+   "last_at": "2026-12-19T15:27:47+02:00",
+   "agent": "مدير الصفحات",
+   "agent_id": "agent-01MA5VK9CFMC80DPEFP6SSE1KF",
+   "open_todos": 2
+  },
+  "khaled": {
+   "name": "خالد مسعود",
+   "role": "الباحث",
+   "status": "working",
+   "last": "ملف مصادر قصص الأطفال الدينية جاهز في فولدر 05:",
+   "last_at": "2026-12-19T16:04:15+02:00",
+   "agent": "موظف البحث — أدوات جديدة",
+   "agent_id": "agent-01MA5VRK1BFAVRPS9WYT39D2V2",
+   "open_todos": 2
+  },
+  "eman": {
+   "name": "إيمان فؤاد",
+   "role": "HR",
+   "status": "working",
+   "last": "Nobody is ready for promotion, and I won't dress that up. Promotion needs a scorecard run against real…",
+   "last_at": "2026-12-19T15:55:34+02:00",
+   "agent": "HR — تدريب الفريق",
+   "agent_id": "agent-01MA5VKEF7A3HKQQHXKABXXR5S",
+   "open_todos": 4
+  },
+  "ziad": {
+   "name": "زياد حسن",
+   "role": "الذاكرة",
+   "status": "idle",
+   "last": "رأيي كموظف ذاكرة، من شغلي النهاردة:",
+   "last_at": "2026-12-19T14:44:06+02:00",
+   "agent": "موظف الذاكرة",
+   "agent_id": "agent-01MA5VKBQ5N1QP7SJ6680MRDXY",
+   "open_todos": 0
+  },
+  "sherif": {
+   "name": "شريف عادل",
+   "role": "عمليات العميل",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  },
+  "rana": {
+   "name": "رنا مجدي",
+   "role": "الردود",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  },
+  "mona": {
+   "name": "منى حجازي",
+   "role": "البوابة",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  },
+  "amir": {
+   "name": "أمير صابر",
+   "role": "المحاسب",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  },
+  "yasmin": {
+   "name": "ياسمين نبيل",
+   "role": "محلل البيانات",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  },
+  "samir": {
+   "name": "سمير الجندي",
+   "role": "المستشار القانوني",
+   "status": "noagent",
+   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "last_at": null,
+   "agent": null,
+   "agent_id": null
+  }
+ }
+}
