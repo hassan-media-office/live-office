@@ -63,7 +63,8 @@ def last_said(text):
     lines = re.split(r'(?:\\+n)+', body)
     first = None
     cand = None
-    for ln in lines[:40]:
+    loose = None
+    for ln in lines[:60]:
         c = clean_line(ln)
         if not c: continue
         if first is None: first = c
@@ -71,8 +72,10 @@ def last_said(text):
         if len(c) >= 15 and ar / max(len(c), 1) >= 0.5:
             cand = c
             break
+        if loose is None and len(c) >= 10 and ar >= 6:
+            loose = c
     if cand is None:
-        cand = first
+        cand = loose          # سطر عربي بس مش غالبيته عربي
     if not cand: return None
     if len(cand) > 105:
         cand = cand[:105].rsplit(' ', 1)[0] + '…'
@@ -116,12 +119,13 @@ def main():
             rec["status"] = "working"
         else:
             rec["status"] = "idle"
+        title = (todos[0].get('title') or "") if todos else ""
         if msg:
             rec["last"] = msg
-        elif todos:
-            rec["last"] = todos[0].get('title') or ""
+        elif title and len(ARABIC.findall(title)) >= 6:
+            rec["last"] = title
         else:
-            rec["last"] = "مفيش تسليم مسجّل النهاردة."
+            rec["last"] = "آخر تقرير كان بالإنجليزي — الدور: " + role
         rec["last_at"] = last_at.astimezone(CAIRO).isoformat() if last_at else None
         rec["open_todos"] = len(todos)
         people[pid] = rec
