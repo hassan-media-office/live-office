@@ -84,7 +84,7 @@
 <div class="hud">
   <div class="title">
     <h1>مكتب الشركة</h1>
-    <div class="sub">18 واحد على الخريطة — الحالة بتتقرا من وكيل كل واحد ومهامه</div>
+    <div class="sub">11 وكيل على الخريطة، و6 أسماء لسه بلا وكيل — الحالة بتتقرا من آخر شغل كل وكيل، مش من حالة التاسك</div>
   </div>
   <div class="refresh" id="refresh"><span class="live-dot"></span><span>بجيب آخر تحديث…</span></div>
   <div class="legend">
@@ -468,7 +468,7 @@ const STATUS = {
   idle:{ cls:'idle', label:'فاضي', pill:'p-idle' },
   blocked:{ cls:'blocked', label:'متعطل', pill:'p-blocked' },
   waiting:{ cls:'waiting', label:'مستني منك', pill:'p-waiting' },
-  noagent:{ cls:'noagent', label:'من غير وكيل', pill:'p-none' }
+  noagent:{ cls:'noagent', label:'اسم بلا وكيل', pill:'p-none' }
 };
 const STALE_MIN = 25, OLD_MIN = 360;
 
@@ -487,7 +487,7 @@ function clockCairo(iso){
   catch(e){ return ''; }
 }
 function whenText(d){
-  if (d.status === 'noagent') return 'مفيش وكيل متسجّل على الدور ده';
+  if (d.status === 'noagent') return 'الاسم ده بلا وكيل — مش متحسب ضمن الفريق';
   const a = fmtAgo(d.last_at); if (!a) return '';
   const mins = d.last_at ? (Date.now() - new Date(d.last_at).getTime())/60000 : null;
   return (mins !== null && mins > OLD_MIN) ? ('بيانات قديمة — آخر نشاط ' + a) : ('آخر نشاط ' + a);
@@ -587,3 +587,4 @@ try {
 </script>
 </body>
 </html>
+

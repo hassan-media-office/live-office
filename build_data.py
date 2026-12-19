@@ -104,12 +104,19 @@ def main():
             continue
         rec["agent"] = a.get('name')
         todos = a.get('linked_todos') or []
-        waiting = any(t.get('owner') == 'user' for t in todos)
-        blocked = any((t.get('blocked_by_count') or 0) > 0 for t in todos)
         last_at = parse_ts(a.get('last_active'))
         msg, msg_ts = said.get(aid, (None, None))
         if msg_ts and (last_at is None or msg_ts > last_at):
             last_at = msg_ts
+        # الحالة من آخر شغل فعلي، مش من حالة التاسك: التاسك المستني أو المتعطل
+        # ما بيغطّيش على رسالة أو تسليم أحدث منه.
+        user_todos = [t for t in todos if t.get('owner') == 'user']
+        waiting = bool(user_todos) and all(
+            msg_ts is None or (parse_ts(t.get('owner_since')) or msg_ts) > msg_ts
+            for t in user_todos)
+        blocked = any((t.get('blocked_by_count') or 0) > 0 for t in todos)
+        if blocked and last_at is not None:
+            blocked = (now - last_at).total_seconds() / 60 > WORKING_MIN
         age = (now - last_at).total_seconds()/60 if last_at else None
         if waiting:
             rec["status"] = "waiting"
@@ -142,3 +149,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
