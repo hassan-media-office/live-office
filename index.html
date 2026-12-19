@@ -192,14 +192,14 @@ const BOX = new THREE.BoxGeometry(1,1,1);
 const box = (w,h,d,c,x,y,z,m) => { const b = new THREE.Mesh(BOX, m || mat(c)); b.scale.set(w,h,d); b.position.set(x,y,z); return b; };
 
 /* ---------- الأرض والحيطان ---------- */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 23), mat(0xF4EDDF));
-floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -2);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 24), mat(0xF4EDDF));
+floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -2.4);
 scene.add(floor);
 
 const wallM = mat(0xE9DFCC);
 function wall(w,d,x,z){ const m = box(w,0.42,d,0,x,0.21,z,wallM); scene.add(m); }
-wall(27,0.35,0,-13.4); wall(27,0.35,0,9.4); wall(0.35,23,-13.4,-2); wall(0.35,23,13.4,-2);
-const backWall = box(17,1.4,0.3,0,0,0.7,-13.2, mat(0xEDE2CE)); scene.add(backWall);
+wall(27,0.35,0,-14.2); wall(27,0.35,0,9.4); wall(0.35,24,-14.2,-2.4); wall(0.35,24,13.4,-2.4);
+const backWall = box(17,1.4,0.3,0,0,0.7,-14.0, mat(0xEDE2CE)); scene.add(backWall);
 
 /* ---------- أدوات ---------- */
 function makeDesk(accent, noagent){
@@ -293,8 +293,8 @@ function addPerson(p, x, z, accent, opts={}){
   desk.scale.setScalar(1.12);
   prop.scale.setScalar(1.12);
 
-  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0x8A8578 }));
-  orb.position.set(x, 1.45, z - 0.42);
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color:0x8A8578 }));
+  orb.position.set(x - 0.62, 0.88, z + 0.55);
   if (noagent) orb.visible = false;
   scene.add(orb);
 
@@ -329,9 +329,9 @@ ROOMS.forEach(room => {
   rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -1.6); scene.add(rug);
   const t = document.createElement('div');
   t.className = 'lbl'; t.style.background = 'transparent'; t.style.border = '0'; t.style.boxShadow = 'none';
-  t.style.fontSize = '13px'; t.style.fontWeight = '700'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
+  t.style.fontSize = '14px'; t.style.fontWeight = '700'; t.style.opacity = '0.9'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
-  const o = new CSS2DObject(t); o.position.set(room.x, 1.5, -4.0); scene.add(o);
+  const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.85); scene.add(o);
   roomLabels.push(o);
   room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -1.6, room.accent));
 });
@@ -349,24 +349,23 @@ SUPPORT.forEach((p, i) => {
 });
 
 /* ---------- فوق ---------- */
-addPerson(TOP[0], 0, -7.9, 0x3B4A6B);
-addPerson(TOP[1], 0, -10.9, 0x2B2723);
+addPerson(TOP[0], 0, -8.5, 0x3B4A6B);
+addPerson(TOP[1], 0, -11.6, 0x2B2723);
 
 /* ---------- البوابة ---------- */
-const gateZ = -5.3;
+const gateZ = -5.7;
 const gateM = mat(0xD9BE8A);
-scene.add(box(0.12,1.05,0.12,-2.3,0.52,gateZ,0,gateM));
-scene.add(box(0.12,1.05,0.12, 2.3,0.52,gateZ,0,gateM));
-scene.add(box(4.75,0.12,0.12,0,1.05,gateZ,0,gateM));
-scene.add(box(29,0.03,0.12,0,0.02,gateZ,0, mat(0xC9A55E)));
+scene.add(box(0.16,1.15,0.16,-3.3,0.57,gateZ,0,gateM));
+scene.add(box(0.16,1.15,0.16, 3.3,0.57,gateZ,0,gateM));
+scene.add(box(6.75,0.14,0.14,0,1.15,gateZ,0,gateM));
+scene.add(box(9.6,0.5,0.1,-8.2,0.25,gateZ,0, mat(0xE2CEA6)));
+scene.add(box(9.6,0.5,0.1, 8.2,0.25,gateZ,0, mat(0xE2CEA6)));
+scene.add(box(27,0.03,0.1,0,0.02,gateZ,0, mat(0xC9A55E)));
 const turn = new THREE.Group();
-for (let i=0;i<3;i++){
-  const bar = box(0.06,0.06,1.0,0,0,0,0, mat(0xC9A55E));
-  bar.position.z = 0.5; const pivot = new THREE.Group(); pivot.add(bar);
-  pivot.rotation.y = i * Math.PI * 2/3; turn.add(pivot);
-}
-turn.position.set(0, 0.55, gateZ); scene.add(turn);
-addPerson(GATE, 1.35, gateZ + 0.1, 0xB8722A, { noagent:true });
+const armBar = box(1.55,0.07,0.07,0.78,0,0,0, mat(0xC9A55E));
+turn.add(armBar);
+turn.position.set(-0.2, 0.62, gateZ); scene.add(turn);
+addPerson(GATE, 2.3, gateZ + 0.55, 0xB8722A, { noagent:true });
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, r.x, 0.02, gateZ + 0.95, 0, mat(0xE0C08A));
   scene.add(line);
@@ -499,7 +498,7 @@ function load(){
 
 /* ---------- الحركة ---------- */
 const clock = new THREE.Clock();
-const founderPos = new THREE.Vector3(0, 0, -10.9);
+const founderPos = new THREE.Vector3(0, 0, -11.6);
 
 function animate(){
   requestAnimationFrame(animate);
@@ -523,7 +522,7 @@ function animate(){
     }
     if (p.orb && p.orb.visible){
       p.orb.material.color.setHex(st === 'working' ? 0x2F7D5C : st === 'waiting' ? 0xB77B22 : st === 'blocked' ? 0xB4453C : 0x8A8578);
-      p.orb.position.y = 1.45 + (st === 'working' ? Math.sin(t*3)*0.03 : 0);
+      p.orb.position.y = 0.88 + (st === 'working' ? Math.sin(t*3)*0.02 : 0);
     }
     if (p.marker){
       p.marker.visible = (st === 'blocked');
