@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب الشركة — حسن أحمد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F2E9; --ink:#2B2723; --muted:#7C7367; --line:#E5DCCB;
+    --card:#FFFDF9;
+    --growth:#5C7A5A; --growth-bg:#EDF2E8;
+    --content:#A9763F; --content-bg:#F7EEE1;
+    --ops:#4A6580; --ops-bg:#E9EFF5;
+    --support:#6E6478; --support-bg:#F1ECF3;
+    --ok:#2F7D5C; --idle:#8A8578; --bad:#B4453C; --wait:#B77B22;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+  header{padding:6px 2px 14px}
+  h1{font-size:26px;font-weight:700;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px}
+  .refresh{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:#FFF;border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:13px;color:#4A443C}
+  .refresh b{font-weight:600}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(47,125,92,.14)}
+  .refresh.stale .live-dot{background:var(--bad);box-shadow:0 0 0 3px rgba(180,69,60,.14)}
+  .banner{margin:14px 0 0;background:#FBE9E6;border:1px solid #EFC9C2;color:#8E332B;border-radius:12px;padding:10px 14px;font-size:13.5px}
+
+  .top{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:18px}
+  .node{width:min(420px,100%)}
+  .connector{width:2px;height:18px;background:repeating-linear-gradient(180deg,#CFC4B0 0 5px,transparent 5px 10px)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+    box-shadow:0 10px 22px -20px rgba(43,39,35,.55)}
+  .card .name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .card .role{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .card .last{font-size:13px;color:#4A443C;margin-top:8px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .when{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;gap:6px;align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--idle)}
+  .pill{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid transparent;white-space:nowrap}
+  .p-working{background:#E6F2EC;color:#22684B;border-color:#C9E4D7}
+  .p-idle{background:#F0EDE6;color:#6E685C;border-color:#E1DBCC}
+  .p-blocked{background:#FBE6E3;color:#96382F;border-color:#F0C6C0}
+  .p-waiting{background:#FBF0DB;color:#8C5C11;border-color:#EFD9AE}
+  .p-none{background:transparent;color:#8A8175;border:1px dashed #C9BFAC}
+  .p-founder{background:#2B2723;color:#F7F2E9;border-color:#2B2723}
+
+  .working .dot{background:var(--ok)}
+  .idle .dot{background:var(--idle)}
+  .blocked .dot{background:var(--bad)}
+  .waiting .dot{background:var(--wait)}
+  .noagent{background:#FBF8F2;border-style:dashed}
+  .noagent .dot{display:none}
+  .old .dot{background:#C0B8A8}
+  .p-new{background:#FCE7CD;color:#8F4E12;border-color:#EFC79B}
+  .new{background:#FFF6EC;border-color:#E8C49A;border-right:4px solid #E08A2E}
+  .gate.new{background:#FFF6EC}
+
+  .gate-wrap{margin:22px 0 0}
+  .gate{background:#FFF8EC;border:1.5px dashed #D9BE8A;border-radius:16px;padding:12px 16px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+  .gate .g-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+  .gate svg{flex:0 0 auto}
+  .gate .g-name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
+  .gate .g-role{color:#8C6B33;font-size:12.5px}
+  .gate .g-note{color:#8C6B33;font-size:12.5px}
+  .flow{display:flex;justify-content:center;color:#B99A63;font-size:12px;padding:6px 0 8px}
+
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .room{border-radius:20px;padding:14px;border:1px solid rgba(0,0,0,.05)}
+  .room h2{font-size:15.5px;margin:0 0 2px;font-weight:600}
+  .room .count{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .room .card{background:#fff;margin-bottom:10px}
+  .room .card:last-child{margin-bottom:0}
+  .room.growth{background:var(--growth-bg)} .room.growth h2{color:var(--growth)}
+  .room.content{background:var(--content-bg)} .room.content h2{color:var(--content)}
+  .room.ops{background:var(--ops-bg)} .room.ops h2{color:var(--ops)}
+
+  .support{margin-top:26px;background:var(--support-bg);border-radius:20px;padding:16px;border:1px solid rgba(0,0,0,.04)}
+  .support h2{font-size:15.5px;margin:0 0 2px;color:var(--support);font-weight:600}
+  .support .count{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .support .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+  footer{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#5B5449}
+
+  @media (max-width:820px){
+    .rooms{grid-template-columns:1fr}
+    .support .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:22px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:16px 12px 32px}
+    .support .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>مكتب الشركة</h1>
+  <div class="sub">18 واحد على الخريطة — الحالة بتتقرا من وكيل كل واحد ومهامه، مش من كتابة بإيد.</div>
+  <div class="refresh" id="refresh"><span class="live-dot"></span><span>بجيب آخر تحديث…</span></div>
+  <div class="banner" id="banner" hidden></div>
+</header>
+
+<section class="top">
+  <div class="node card founder-card" data-id="hassan">
+    <div class="name">حسن أحمد <span class="pill p-founder">أنت</span></div>
+    <div class="role">المؤسس</div>
+    <div class="last">القرارات والموافقات بتعدّي عليك.</div>
+  </div>
+  <div class="connector"></div>
+  <div class="node card person" data-id="yasser">
+    <div class="name">ياسر عبد الحميد <span class="pill p-idle st">—</span></div>
+    <div class="role">مدير الشركة</div>
+    <div class="last">—</div>
+    <div class="when"><span class="dot"></span><span class="ago">—</span></div>
+  </div>
+</section>
+
+<div class="gate-wrap">
+  <div class="flow">↓ كل حاجة بتخرج من الأوض بتعدّي من هنا الأول ↓</div>
+  <div class="gate person new" data-id="mona">
+    <div class="g-main">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="2" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
+        <rect x="25" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
+        <path d="M8 15h5M17 15h5" stroke="#C9A55E" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.6" fill="#B4453C"/>
+      </svg>
+      <div>
+        <div class="g-name">منى حجازي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div>
+        <div class="g-role">البوابة</div>
+      </div>
+    </div>
+    <div class="g-note">أي حاجة عايزة تخرج بتوقف هنا الأول — مفيش طريق تاني للخارج.</div>
+  </div>
+</div>
+
+<section class="rooms">
+  <div class="room growth">
+    <h2>ماكينة النمو</h2>
+    <div class="count">تلات وظايف</div>
+    <div class="card person" data-id="hisham"><div class="name">هشام فتحي <span class="pill p-idle st">—</span></div><div class="role">التواصل</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="mai"><div class="name">مي عبد الله <span class="pill p-idle st">—</span></div><div class="role">الفريلانس</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="karim"><div class="name">كريم منصور <span class="pill p-idle st">—</span></div><div class="role">الميديا باير</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+  </div>
+  <div class="room content">
+    <h2>ماكينة المحتوى</h2>
+    <div class="count">تلات وظايف</div>
+    <div class="card person" data-id="omar"><div class="name">عمر لطفي <span class="pill p-idle st">—</span></div><div class="role">الكاتب</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="mostafa"><div class="name">مصطفى عادل <span class="pill p-idle st">—</span></div><div class="role">الفيديو</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="salma"><div class="name">سلمى رشدي <span class="pill p-idle st">—</span></div><div class="role">الصور</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+  </div>
+  <div class="room ops">
+    <h2>ماكينة التشغيل</h2>
+    <div class="count">تلات وظايف</div>
+    <div class="card person" data-id="heba"><div class="name">هبة منير <span class="pill p-idle st">—</span></div><div class="role">مدير الصفحات</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person new" data-id="sherif"><div class="name">شريف عادل <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">عمليات العميل</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person new" data-id="rana"><div class="name">رنا مجدي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">الردود</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+  </div>
+</section>
+
+<section class="support">
+  <h2>مكتب الدعم</h2>
+  <div class="count">ست وظايف — تابعين للكل، ومش بيخرجوا حاجة بنفسهم</div>
+  <div class="grid">
+    <div class="card person" data-id="khaled"><div class="name">خالد مسعود <span class="pill p-idle st">—</span></div><div class="role">الباحث</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="eman"><div class="name">إيمان فؤاد <span class="pill p-idle st">—</span></div><div class="role">HR</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person" data-id="ziad"><div class="name">زياد حسن <span class="pill p-idle st">—</span></div><div class="role">الذاكرة</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person new" data-id="amir"><div class="name">أمير صابر <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">المحاسب</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person new" data-id="yasmin"><div class="name">ياسمين نبيل <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">محلل البيانات</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+    <div class="card person new" data-id="samir"><div class="name">سمير الجندي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">المستشار القانوني</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="legend">
+    <span><span class="dot" style="background:#2F7D5C"></span>شغال دلوقتي</span>
+    <span><span class="dot" style="background:#8A8578"></span>فاضي</span>
+    <span><span class="dot" style="background:#B77B22"></span>مستني منك</span>
+    <span><span class="dot" style="background:#B4453C"></span>متعطل</span>
+    <span><span class="pill p-none" style="padding:0 7px">من غير وكيل</span> مفيش وكيل شغّال وراه</span>
+    <span><span class="pill p-new" style="padding:0 7px">تعيين جديد</span> من الستة اللي اتقرر تعيينهم (بالبرتقالي)</span>
+  </div>
+  <div id="src">الحالة وآخر شغل بيتقروا من وكلاء الفريق ومهامهم المفتوحة. الصفحة بتسأل الملف من جديد كل 3 دقايق.</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var STATUS = {
+    working:{cls:'working', label:'شغال دلوقتي', pill:'p-working'},
+    idle:{cls:'idle', label:'فاضي', pill:'p-idle'},
+    blocked:{cls:'blocked', label:'متعطل', pill:'p-blocked'},
+    waiting:{cls:'waiting', label:'مستني منك', pill:'p-waiting'},
+    noagent:{cls:'noagent', label:'من غير وكيل', pill:'p-none'}
+  };
+  var STALE_MIN = 25;
+  var OLD_MIN = 360;
+
+  function fmtAgo(iso){
+    if(!iso) return null;
+    var t = new Date(iso).getTime();
+    if(isNaN(t)) return null;
+    var m = Math.round((Date.now()-t)/60000);
+    if(m < 0) m = 0;
+    if(m < 2) return 'دلوقتي';
+    if(m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.round(m/60);
+    if(h < 24) return 'من ' + h + ' ساعة';
+    return 'من ' + Math.round(h/24) + ' يوم';
+  }
+  function clockCairo(iso){
+    try{
+      return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(iso));
+    }catch(e){ return ''; }
+  }
+
+  function apply(d){
+    var people = d.people || {};
+    Object.keys(people).forEach(function(id){
+      var p = people[id];
+      var card = document.querySelector('.person[data-id="'+id+'"]');
+      if(!card) return;
+      var s = STATUS[p.status] || STATUS.idle;
+      card.classList.remove('working','idle','blocked','waiting','noagent','old');
+      card.classList.add(s.cls);
+      var pill = card.querySelector('.pill.st');
+      if(pill){ pill.className = 'pill st ' + s.pill; pill.textContent = s.label; }
+      var last = card.querySelector('.last');
+      if(last) last.textContent = p.last || '—';
+      var ago = card.querySelector('.ago');
+      var iso = p.last_at;
+      var minutes = iso ? (Date.now() - new Date(iso).getTime())/60000 : null;
+      if(p.status === 'noagent'){
+        if(ago) ago.textContent = 'مفيش وكيل متسجّل على الدور ده';
+      } else if(ago){
+        var a = fmtAgo(iso);
+        if(minutes !== null && minutes > OLD_MIN){
+          card.classList.add('old');
+          ago.textContent = 'بيانات قديمة — آخر نشاط ' + a;
+        } else {
+          ago.textContent = 'آخر نشاط ' + a;
+        }
+      }
+    });
+  }
+
+  function paintRefresh(d){
+    var el = document.getElementById('refresh');
+    var banner = document.getElementById('banner');
+    var iso = d && d.generated_at;
+    if(!iso){ el.classList.add('stale'); el.querySelector('span:last-child').textContent = 'مش قادر أجيب آخر تحديث'; return; }
+    var mins = (Date.now() - new Date(iso).getTime())/60000;
+    var a = fmtAgo(iso);
+    el.querySelector('span:last-child').innerHTML = 'آخر تحديث للبيانات: <b>'+clockCairo(iso)+'</b> — '+a;
+    if(mins > STALE_MIN){
+      el.classList.add('stale');
+      banner.hidden = false;
+      banner.textContent = 'البيانات قديمة: آخر تحديث كان ' + a + '. الحالات اللي تحت مش لحظة دلوقتي.';
+    } else {
+      el.classList.remove('stale');
+      banner.hidden = true;
+    }
+  }
+
+  function load(){
+    fetch('data.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        apply(d);
+        paintRefresh(d);
+        if(d.source) document.getElementById('src').textContent =
+          'مصدر الحالة: ' + d.source + '. الصفحة بتسأل الملف من جديد كل 3 دقايق.';
+      })
+      .catch(function(){
+        var el = document.getElementById('refresh');
+        el.classList.add('stale');
+        el.querySelector('span:last-child').textContent = 'مش قادر أحمّل بيانات الفريق (data.json)';
+      });
+  }
+  load();
+  setInterval(load, 3*60*1000);
+})();
+</script>
+</body>
+</html>
