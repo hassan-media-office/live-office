@@ -155,7 +155,7 @@ const GATE = { id:'mona', name:'منى حجازي', role:'البوابة', prop:
 
 /* ---------- الأساس ---------- */
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xEFE7D8);
+scene.background = new THREE.Color(0xE9E0D0);
 scene.fog = new THREE.Fog(0xEFE7D8, innerWidth < 700 ? 60 : 30, innerWidth < 700 ? 130 : 58);
 
 const small = innerWidth < 700;
@@ -185,7 +185,7 @@ function fitView(){
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
   const halfW = small ? 10.1 : 13.9, halfD = small ? 11.8 : 12.6;
-  const pitch = THREE.MathUtils.degToRad(small ? 55 : 48);
+  const pitch = THREE.MathUtils.degToRad(small ? 62 : 48);
   const dH = halfW / tanH;
   const dV = (halfD * Math.cos(pitch) + 1.6) / tanV;
   const d = Math.max(dH, dV) * (small ? 1.0 : 1.04);
@@ -562,7 +562,7 @@ function animate(){
   });
   turn.rotation.y = Math.sin(t*0.8)*0.35;
   controls.update();
-  document.body.classList.toggle('far', camera.position.distanceTo(controls.target) > 40);
+  document.body.classList.toggle('far', camera.position.distanceTo(controls.target) > (small ? 30 : 40));
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
 }
