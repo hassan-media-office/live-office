@@ -14,7 +14,7 @@
     font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;-webkit-font-smoothing:antialiased}
   #scene{position:fixed;inset:0}
   #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-  .lbl{pointer-events:auto;cursor:pointer;font-size:11px;line-height:1.35;font-weight:600;color:#2B2723;
+  .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font-size:11px;line-height:1.35;font-weight:600;color:#2B2723;
     background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:8px;padding:1px 7px;white-space:nowrap;
     box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translateY(-2px)}
   .lbl .rl{display:none;font-weight:400;font-size:10px;color:#6E6659}
@@ -123,15 +123,15 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 /* ---------- الخريطة: نفس اللي في الصفحة المسطحة ---------- */
 const ROOMS = [
-  { key:'growth', title:'ماكينة النمو', x: 6.6, tint:0xEDF2E8, accent:0x5C7A5A, people:[
+  { key:'growth', title:'ماكينة النمو', x: 6.8, tint:0xDCE8D6, accent:0x5C7A5A, people:[
       { id:'hisham', name:'هشام فتحي', role:'التواصل', prop:'phone' },
       { id:'mai',    name:'مي عبد الله', role:'الفريلانس', prop:'laptop' },
       { id:'karim',  name:'كريم منصور', role:'الميديا باير', prop:'chart' } ]},
-  { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF7EEE1, accent:0xA9763F, people:[
+  { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF2E1C8, accent:0xA9763F, people:[
       { id:'omar',    name:'عمر لطفي', role:'الكاتب', prop:'notebook' },
       { id:'mostafa', name:'مصطفى عادل', role:'الفيديو', prop:'camera' },
       { id:'salma',   name:'سلمى رشدي', role:'الصور', prop:'frame' } ]},
-  { key:'ops', title:'ماكينة التشغيل', x: -6.6, tint:0xE9EFF5, accent:0x4A6580, people:[
+  { key:'ops', title:'ماكينة التشغيل', x: -6.8, tint:0xD9E4EE, accent:0x4A6580, people:[
       { id:'heba',   name:'هبة منير', role:'مدير الصفحات', prop:'phone' },
       { id:'sherif', name:'شريف عادل', role:'عمليات العميل', prop:'package' },
       { id:'rana',   name:'رنا مجدي', role:'الردود', prop:'bubble' } ]}
@@ -154,11 +154,11 @@ const GATE = { id:'mona', name:'منى حجازي', role:'البوابة', prop:
 /* ---------- الأساس ---------- */
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xEFE7D8);
-scene.fog = new THREE.Fog(0xEFE7D8, 34, 62);
+scene.fog = new THREE.Fog(0xEFE7D8, 30, 58);
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 200);
 const small = innerWidth < 700;
-camera.position.set(0, small ? 21 : 16.5, small ? 25 : 19);
+camera.position.set(0, small ? 19 : 14.5, small ? 22 : 16);
 
 const renderer = new THREE.WebGLRenderer({ antialias: !small, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2));
@@ -169,7 +169,7 @@ const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labe
 labelRenderer.setSize(innerWidth, innerHeight);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.6, -1.2);
+controls.target.set(0, 0.4, -1.8);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false;
 controls.minDistance = small ? 9 : 7;
@@ -192,14 +192,14 @@ const BOX = new THREE.BoxGeometry(1,1,1);
 const box = (w,h,d,c,x,y,z,m) => { const b = new THREE.Mesh(BOX, m || mat(c)); b.scale.set(w,h,d); b.position.set(x,y,z); return b; };
 
 /* ---------- الأرض والحيطان ---------- */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), mat(0xF4EDDF));
-floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -1);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 23), mat(0xF4EDDF));
+floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -2);
 scene.add(floor);
 
-const wallM = mat(0xE7DDCA);
-function wall(w,d,x,z){ const m = box(w,0.5,d,0,x,0.25,z,wallM); scene.add(m); }
-wall(30,0.35,0,-15.8); wall(30,0.35,0,13.6); wall(0.35,30,-14.8,-1); wall(0.35,30,14.8,-1);
-const backWall = box(18,1.5,0.35,0,0,0.75,-15.6, mat(0xEADFCB)); scene.add(backWall);
+const wallM = mat(0xE9DFCC);
+function wall(w,d,x,z){ const m = box(w,0.42,d,0,x,0.21,z,wallM); scene.add(m); }
+wall(27,0.35,0,-13.4); wall(27,0.35,0,9.4); wall(0.35,23,-13.4,-2); wall(0.35,23,13.4,-2);
+const backWall = box(17,1.4,0.3,0,0,0.7,-13.2, mat(0xEDE2CE)); scene.add(backWall);
 
 /* ---------- أدوات ---------- */
 function makeDesk(accent, noagent){
@@ -288,7 +288,15 @@ function addPerson(p, x, z, accent, opts={}){
 
   const fig = makeFigure(accent, noagent);
   fig.group.position.set(x, 0, z - 0.42);
+  fig.group.scale.setScalar(1.12);
   scene.add(fig.group);
+  desk.scale.setScalar(1.12);
+  prop.scale.setScalar(1.12);
+
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0x8A8578 }));
+  orb.position.set(x, 1.45, z - 0.42);
+  if (noagent) orb.visible = false;
+  scene.add(orb);
 
   const lbl = makeLabel(p.name, p.role, NEW_HIRES.has(p.id), noagent);
   fig.group.add(lbl.obj);
@@ -309,7 +317,7 @@ function addPerson(p, x, z, accent, opts={}){
   marker.position.set(x, 1.95, z - 0.42); marker.visible = false; scene.add(marker);
 
   const rec = { id:p.id, name:p.name, role:p.role, data:null, group:fig.group, arms:fig.arms, label:lbl,
-                marker, hit, base:{ x, z }, accent, noagent };
+                marker, hit, orb, base:{ x, z }, accent, noagent };
   PEOPLE.set(p.id, rec);
   return rec;
 }
@@ -317,35 +325,35 @@ function addPerson(p, x, z, accent, opts={}){
 /* ---------- الأوض ---------- */
 const roomLabels = [];
 ROOMS.forEach(room => {
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 4.9), mat(room.tint));
-  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -0.1); scene.add(rug);
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(6.3, 5.3), mat(room.tint));
+  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -1.6); scene.add(rug);
   const t = document.createElement('div');
   t.className = 'lbl'; t.style.background = 'transparent'; t.style.border = '0'; t.style.boxShadow = 'none';
   t.style.fontSize = '13px'; t.style.fontWeight = '700'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
-  const o = new CSS2DObject(t); o.position.set(room.x, 1.9, -2.2); scene.add(o);
+  const o = new CSS2DObject(t); o.position.set(room.x, 1.5, -4.0); scene.add(o);
   roomLabels.push(o);
-  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.85, -0.1, room.accent));
+  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -1.6, room.accent));
 });
 
 /* ---------- الدعم ---------- */
-const supRug = new THREE.Mesh(new THREE.PlaneGeometry(16.4, 4.6), mat(0xF1ECF3));
-supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 5.9); scene.add(supRug);
+const supRug = new THREE.Mesh(new THREE.PlaneGeometry(17, 4.8), mat(0xE7DEEC));
+supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 4.6); scene.add(supRug);
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
 supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='مكتب الدعم';
-const supO = new CSS2DObject(supT); supO.position.set(0, 1.9, 4.0); scene.add(supO);
+const supO = new CSS2DObject(supT); supO.position.set(0, 1.5, 2.3); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
-  addPerson(p, (col-1)*4.6, 5.0 + row*2.3, 0x6E6478);
+  addPerson(p, (col-1)*4.7, 3.9 + row*2.1, 0x6E6478);
 });
 
 /* ---------- فوق ---------- */
-addPerson(TOP[0], 0, -7.6, 0x3B4A6B);
-addPerson(TOP[1], 0, -11.2, 0x2B2723);
+addPerson(TOP[0], 0, -7.9, 0x3B4A6B);
+addPerson(TOP[1], 0, -10.9, 0x2B2723);
 
 /* ---------- البوابة ---------- */
-const gateZ = -4.7;
+const gateZ = -5.3;
 const gateM = mat(0xD9BE8A);
 scene.add(box(0.12,1.05,0.12,-2.3,0.52,gateZ,0,gateM));
 scene.add(box(0.12,1.05,0.12, 2.3,0.52,gateZ,0,gateM));
@@ -359,6 +367,11 @@ for (let i=0;i<3;i++){
 }
 turn.position.set(0, 0.55, gateZ); scene.add(turn);
 addPerson(GATE, 1.35, gateZ + 0.1, 0xB8722A, { noagent:true });
+ROOMS.forEach(r => {
+  const line = box(0.07, 0.015, 1.5, r.x, 0.02, gateZ + 0.95, 0, mat(0xE0C08A));
+  scene.add(line);
+});
+scene.add(box(9.5, 0.015, 0.07, 0, 0.02, gateZ + 1.7, 0, mat(0xE0C08A)));
 
 /* ---------- التفاعل ---------- */
 const raycaster = new THREE.Raycaster();
@@ -486,7 +499,7 @@ function load(){
 
 /* ---------- الحركة ---------- */
 const clock = new THREE.Clock();
-const founderPos = new THREE.Vector3(0, 0, -11.2);
+const founderPos = new THREE.Vector3(0, 0, -10.9);
 
 function animate(){
   requestAnimationFrame(animate);
@@ -507,6 +520,10 @@ function animate(){
     } else if (st === 'waiting'){
       const dx = founderPos.x - p.base.x, dz = founderPos.z - p.base.z;
       g.rotation.y = Math.atan2(dx, dz);
+    }
+    if (p.orb && p.orb.visible){
+      p.orb.material.color.setHex(st === 'working' ? 0x2F7D5C : st === 'waiting' ? 0xB77B22 : st === 'blocked' ? 0xB4453C : 0x8A8578);
+      p.orb.position.y = 1.45 + (st === 'working' ? Math.sin(t*3)*0.03 : 0);
     }
     if (p.marker){
       p.marker.visible = (st === 'blocked');
