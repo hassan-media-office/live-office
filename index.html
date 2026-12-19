@@ -68,7 +68,7 @@
   @media (max-width:640px){
     .title h1{font-size:15px}
     .title .sub{display:none}
-    .lbl{font-size:9px;padding:0 4px}
+    .lbl{font-size:8.5px;padding:0 4px}
     #panel{left:8px;right:8px;bottom:8px;width:auto}
     #hint{display:none}
     .legend{font-size:10px;gap:7px;padding:4px 9px}
@@ -314,7 +314,7 @@ function addPerson(p, x, z, accent, opts={}){
   scene.add(orb);
 
   const lbl = makeLabel(p.name, p.role, NEW_HIRES.has(p.id), noagent);
-  lbl.obj.position.y = 1.55 + (opts.stagger ? 0.55 : 0);
+  lbl.obj.position.y = 1.55 + (opts.stagger || 0) * (innerWidth < 700 ? 1.05 : 0.55);
   fig.group.add(lbl.obj);
   lbl.el.addEventListener('click', e => { e.stopPropagation(); setSelected(p.id); });
   lbl.el.addEventListener('mouseenter', () => lbl.el.classList.add('show'));
@@ -349,7 +349,7 @@ ROOMS.forEach(room => {
   t.textContent = room.title;
   const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.55); scene.add(o);
   roomLabels.push(o);
-  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -2.0, room.accent, { stagger: i % 2 === 1 }));
+  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -2.0, room.accent, { stagger: i }));
 });
 
 /* ---------- الدعم ---------- */
@@ -361,7 +361,7 @@ supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E64
 const supO = new CSS2DObject(supT); supO.position.set(-7.6, 0.95, 2.9); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
-  addPerson(p, (col-1)*4.7, 3.6 + row*2.2, 0x6E6478, { stagger: col % 2 === 1 });
+  addPerson(p, (col-1)*4.7, 3.6 + row*2.2, 0x6E6478, { stagger: col });
 });
 
 /* ---------- فوق ---------- */
