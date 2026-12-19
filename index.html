@@ -158,7 +158,7 @@ scene.fog = new THREE.Fog(0xEFE7D8, 30, 58);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 200);
 const small = innerWidth < 700;
-camera.position.set(0, small ? 18 : 13.5, small ? 21 : 15);
+camera.position.set(0, small ? 17.5 : 13.2, small ? 20.5 : 14.8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: !small, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2));
@@ -169,7 +169,7 @@ const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labe
 labelRenderer.setSize(innerWidth, innerHeight);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.4, -2.2);
+controls.target.set(0, 0.4, -2.6);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false;
 controls.minDistance = small ? 9 : 7;
@@ -326,46 +326,56 @@ function addPerson(p, x, z, accent, opts={}){
 const roomLabels = [];
 ROOMS.forEach(room => {
   const rug = new THREE.Mesh(new THREE.PlaneGeometry(6.3, 5.3), mat(room.tint));
-  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -1.6); scene.add(rug);
+  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -2.0); scene.add(rug);
   const t = document.createElement('div');
   t.className = 'lbl'; t.style.background = 'transparent'; t.style.border = '0'; t.style.boxShadow = 'none';
   t.style.fontSize = '14px'; t.style.fontWeight = '700'; t.style.opacity = '0.9'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
-  const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.85); scene.add(o);
+  const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.55); scene.add(o);
   roomLabels.push(o);
-  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -1.6, room.accent));
+  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -2.0, room.accent));
 });
 
 /* ---------- الدعم ---------- */
 const supRug = new THREE.Mesh(new THREE.PlaneGeometry(17, 4.8), mat(0xE7DEEC));
-supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 4.6); scene.add(supRug);
+supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 4.7); scene.add(supRug);
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
 supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='مكتب الدعم';
-const supO = new CSS2DObject(supT); supO.position.set(7.4, 0.95, 6.9); scene.add(supO);
+const supO = new CSS2DObject(supT); supO.position.set(-7.4, 0.95, 6.6); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
-  addPerson(p, (col-1)*4.7, 3.9 + row*2.1, 0x6E6478);
+  addPerson(p, (col-1)*4.7, 3.6 + row*2.2, 0x6E6478);
 });
 
 /* ---------- فوق ---------- */
-addPerson(TOP[0], 0, -8.5, 0x3B4A6B);
-addPerson(TOP[1], 0, -11.6, 0x2B2723);
+addPerson(TOP[0], 0, -8.2, 0x3B4A6B);
+addPerson(TOP[1], 0, -11.2, 0x2B2723);
 
 /* ---------- البوابة ---------- */
-const gateZ = -5.7;
+const gateZ = -5.4;
 const gateM = mat(0xD9BE8A);
-const counterM = mat(0xE7D3AA);
-scene.add(box(12.1,0.58,0.18,-7.15,0.29,gateZ,0,counterM));
-scene.add(box(12.1,0.58,0.18, 7.15,0.29,gateZ,0,counterM));
-scene.add(box(0.16,1.25,0.16,-1.1,0.62,gateZ,0,gateM));
-scene.add(box(0.16,1.25,0.16, 1.1,0.62,gateZ,0,gateM));
-scene.add(box(2.35,0.14,0.14,0,1.28,gateZ,0,gateM));
+const counterM = mat(0xE3C68E);
+scene.add(box(12.1,0.85,0.22,-7.15,0.42,gateZ,0,counterM));
+scene.add(box(12.1,0.85,0.22, 7.15,0.42,gateZ,0,counterM));
+scene.add(box(0.18,1.55,0.18,-1.1,0.77,gateZ,0,gateM));
+scene.add(box(0.18,1.55,0.18, 1.1,0.77,gateZ,0,gateM));
+scene.add(box(2.4,0.16,0.16,0,1.52,gateZ,0,gateM));
 scene.add(box(27,0.03,0.09,0,0.02,gateZ,0, mat(0xC9A55E)));
 const turn = new THREE.Group();
 turn.add(box(1.0,0.06,0.06,0.5,0,0,0, mat(0xC9A55E)));
 turn.position.set(0, 0.6, gateZ); scene.add(turn);
-addPerson(GATE, 2.35, gateZ + 0.5, 0xB8722A, { noagent:true });
+addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A, { noagent:true });
+const gateNote = document.createElement('div');
+gateNote.className = 'lbl';
+gateNote.style.background = 'rgba(255,248,236,.92)';
+gateNote.style.borderColor = '#D9BE8A';
+gateNote.style.color = '#8C6B33';
+gateNote.style.fontSize = '11px';
+gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
+const gateO = new CSS2DObject(gateNote);
+gateO.position.set(0, 0.5, gateZ + 1.5);
+scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, r.x, 0.02, gateZ + 0.95, 0, mat(0xE0C08A));
   scene.add(line);
@@ -498,7 +508,7 @@ function load(){
 
 /* ---------- الحركة ---------- */
 const clock = new THREE.Clock();
-const founderPos = new THREE.Vector3(0, 0, -11.6);
+const founderPos = new THREE.Vector3(0, 0, -11.2);
 
 function animate(){
   requestAnimationFrame(animate);
