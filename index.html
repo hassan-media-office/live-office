@@ -67,12 +67,13 @@
   .gate.new{background:#FFF6EC}
 
   .gate-wrap{margin:22px 0 0}
-  .gate{background:#FFF8EC;border:1.5px dashed #D9BE8A;border-radius:16px;padding:13px 16px;
-    display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+  .gate{background:#FFF8EC;border:1.5px dashed #D9BE8A;border-radius:16px;padding:12px 16px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+  .gate .g-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
   .gate svg{flex:0 0 auto}
-  .gate .g-name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .gate .g-name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
   .gate .g-role{color:#8C6B33;font-size:12.5px}
-  .gate .g-note{color:#8C6B33;font-size:12.5px;border-right:1px solid #E6D2AC;padding-right:14px;margin-right:2px}
+  .gate .g-note{color:#8C6B33;font-size:12.5px}
   .flow{display:flex;justify-content:center;color:#B99A63;font-size:12px;padding:6px 0 8px}
 
   .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
@@ -133,15 +134,17 @@
 <div class="gate-wrap">
   <div class="flow">↓ كل حاجة بتخرج من الأوض بتعدّي من هنا الأول ↓</div>
   <div class="gate person new" data-id="mona">
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-      <rect x="2" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
-      <rect x="25" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
-      <path d="M8 15h5M17 15h5" stroke="#C9A55E" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="15" cy="15" r="2.6" fill="#B4453C"/>
-    </svg>
-    <div>
-      <div class="g-name">منى حجازي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div>
-      <div class="g-role">البوابة</div>
+    <div class="g-main">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="2" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
+        <rect x="25" y="6" width="3" height="18" rx="1.5" fill="#C9A55E"/>
+        <path d="M8 15h5M17 15h5" stroke="#C9A55E" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.6" fill="#B4453C"/>
+      </svg>
+      <div>
+        <div class="g-name">منى حجازي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div>
+        <div class="g-role">البوابة</div>
+      </div>
     </div>
     <div class="g-note">أي حاجة عايزة تخرج بتوقف هنا الأول — مفيش طريق تاني للخارج.</div>
   </div>
@@ -150,21 +153,21 @@
 <section class="rooms">
   <div class="room growth">
     <h2>ماكينة النمو</h2>
-    <div class="count">3 وظايف</div>
+    <div class="count">تلات وظايف</div>
     <div class="card person" data-id="hisham"><div class="name">هشام فتحي <span class="pill p-idle st">—</span></div><div class="role">التواصل</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person" data-id="mai"><div class="name">مي عبد الله <span class="pill p-idle st">—</span></div><div class="role">الفريلانس</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person" data-id="karim"><div class="name">كريم منصور <span class="pill p-idle st">—</span></div><div class="role">الميديا باير</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
   </div>
   <div class="room content">
     <h2>ماكينة المحتوى</h2>
-    <div class="count">3 وظايف</div>
+    <div class="count">تلات وظايف</div>
     <div class="card person" data-id="omar"><div class="name">عمر لطفي <span class="pill p-idle st">—</span></div><div class="role">الكاتب</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person" data-id="mostafa"><div class="name">مصطفى عادل <span class="pill p-idle st">—</span></div><div class="role">الفيديو</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person" data-id="salma"><div class="name">سلمى رشدي <span class="pill p-idle st">—</span></div><div class="role">الصور</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
   </div>
   <div class="room ops">
     <h2>ماكينة التشغيل</h2>
-    <div class="count">3 وظايف</div>
+    <div class="count">تلات وظايف</div>
     <div class="card person" data-id="heba"><div class="name">هبة منير <span class="pill p-idle st">—</span></div><div class="role">مدير الصفحات</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person new" data-id="sherif"><div class="name">شريف عادل <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">عمليات العميل</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person new" data-id="rana"><div class="name">رنا مجدي <span class="pill p-new">تعيين جديد</span> <span class="pill p-none st">من غير وكيل</span></div><div class="role">الردود</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
@@ -173,7 +176,7 @@
 
 <section class="support">
   <h2>مكتب الدعم</h2>
-  <div class="count">6 وظايف — تابعين للكل، ومش بيخرجوا حاجة بنفسهم</div>
+  <div class="count">ست وظايف — تابعين للكل، ومش بيخرجوا حاجة بنفسهم</div>
   <div class="grid">
     <div class="card person" data-id="khaled"><div class="name">خالد مسعود <span class="pill p-idle st">—</span></div><div class="role">الباحث</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
     <div class="card person" data-id="eman"><div class="name">إيمان فؤاد <span class="pill p-idle st">—</span></div><div class="role">HR</div><div class="last">—</div><div class="when"><span class="dot"></span><span class="ago">—</span></div></div>
@@ -224,7 +227,7 @@
   }
   function clockCairo(iso){
     try{
-      return new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(iso));
+      return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(iso));
     }catch(e){ return ''; }
   }
 

@@ -63,11 +63,12 @@ def last_said(text):
     lines = re.split(r'(?:\\+n)+', body)
     first = None
     cand = None
-    for ln in lines[:200]:
+    for ln in lines[:40]:
         c = clean_line(ln)
         if not c: continue
         if first is None: first = c
-        if ARABIC.search(c) and len(c) > 12:
+        ar = len(ARABIC.findall(c))
+        if len(c) >= 15 and ar / max(len(c), 1) >= 0.5:
             cand = c
             break
     if cand is None:
