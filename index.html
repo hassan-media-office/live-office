@@ -184,11 +184,11 @@ function fitView(){
   const aspect = innerWidth / innerHeight;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = 13.9, halfD = 12.6;
-  const pitch = THREE.MathUtils.degToRad(48);
+  const halfW = small ? 10.1 : 13.9, halfD = small ? 11.8 : 12.6;
+  const pitch = THREE.MathUtils.degToRad(small ? 55 : 48);
   const dH = halfW / tanH;
   const dV = (halfD * Math.cos(pitch) + 1.6) / tanV;
-  const d = Math.max(dH, dV) * 1.04;
+  const d = Math.max(dH, dV) * (small ? 1.0 : 1.04);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
   camera.updateProjectionMatrix();
