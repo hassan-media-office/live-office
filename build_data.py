@@ -2,30 +2,45 @@
 # -*- coding: utf-8 -*-
 """يبني data.json من حالة وكلاء الفريق الحقيقية (tools tasks list) + آخر رسالة لكل وكيل (chat_events)."""
 import json, re, sys
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 
 CAIRO = timezone(timedelta(hours=2))
 
-# الخريطة: الشخص -> الوكيل الحقيقي اللي وراه (أو None لو مفيش وكيل)
+# الخريطة: ١٩ دور زي ما التيم واقف بعد إعادة هيكلة ٢٠ ديسمبر ٢٠٢٦.
+# ٤ أدوار اتقفلت أو اتدمجت (HR، كوبونات يوديمي، دخول تليجرام، موظف 3D التاني)
+# ومش على الخريطة، و٢ جداد (مالك الحساب والتقرير، الحساب والتسعير).
+# الشخص -> الوكيل الحقيقي اللي وراه (أو None لو مفيش وكيل)
 ROSTER = [
-    ("yasser",  "ياسر عبد الحميد", "مدير الشركة",      "agent-01MA5VGSXG2JX8JWNVPRMHX524"),
-    ("hisham",  "هشام فتحي",       "التواصل",          "agent-01MA6K2T4HXAPXG3TRQTFNH6FB"),
-    ("mai",     "مي عبد الله",     "الفريلانس",        "agent-01MA6Q94WDWV6C1Y0Y6FGYY0N8"),
-    ("karim",   "كريم منصور",      "الميديا باير",     "agent-01MA74108AJ76ZDQK80G62AD31"),
-    ("omar",    "عمر لطفي",        "الكاتب",           "agent-01MA6H6RFQY0D7GSKNZWJY956T"),
-    ("mostafa", "مصطفى عادل",      "الفيديو",          "agent-01MA5VRGP90GBGQHW3VGY15SYZ"),
-    ("salma",   "سلمى رشدي",       "الصور",            "agent-01MA5VREN7G1M4XNBC205EF2JX"),
-    ("heba",    "هبة منير",        "مدير الصفحات",     "agent-01MA5VK9CFMC80DPEFP6SSE1KF"),
-    ("khaled",  "خالد مسعود",      "الباحث",           "agent-01MA5VRK1BFAVRPS9WYT39D2V2"),
-    ("eman",    "إيمان فؤاد",      "HR",               "agent-01MA5VKEF7A3HKQQHXKABXXR5S"),
-    ("ziad",    "زياد حسن",        "الذاكرة",          "agent-01MA5VKBQ5N1QP7SJ6680MRDXY"),
-    ("sherif",  "شريف عادل",       "عمليات العميل",    None),
-    ("rana",    "رنا مجدي",        "الردود",           None),
-    ("mona",    "منى حجازي",       "البوابة",          None),
-    ("amir",    "أمير صابر",       "المحاسب",          None),
-    ("yasmin",  "ياسمين نبيل",     "محلل البيانات",    None),
-    ("samir",   "سمير الجندي",     "المستشار القانوني", None),
+    ("yasser",  "ياسر عبد الحميد", "المدير",              "agent-01MA5VGSXG2JX8JWNVPRMHX524"),
+    ("mona",    "منى حجازي",       "البوابة",             "agent-01MA7P34GWHM94149QZ5617Y41"),
+    ("manal",   "منال رشاد",       "التدريب",             "agent-01MA7FSPADV7JPFS857RJN435R"),
+    ("khaled",  "خالد مسعود",      "البحث والمكتبة",      "agent-01MA7M740KFPESNY67QZWD8RAH"),
+    ("hisham",  "هشام فتحي",       "جلب العملاء",         "agent-01MA6K2T4HXAPXG3TRQTFNH6FB"),
+    ("owner",   "مالك الحساب",     "التقرير والتجديد",    "agent-01MA99Y6D4VSDQ058RMQ55WRHR"),
+    ("pricing", "الحساب والتسعير", "الأسعار والتكلفة",    "agent-01MA99Y71RFVCFGTK8VGFFBG4R"),
+    ("nader",   "نادر شوقي",       "المتاجر والمواقع",    "agent-01MA7FB65SH0ECRKYYV2E6V2TM"),
+    ("omar",    "عمر لطفي",        "الكتابة",             "agent-01MA6H6RFQY0D7GSKNZWJY956T"),
+    ("cover",   "مسؤول الغلاف",    "العنوان والغلاف",     "agent-01MA7M4MD7ZRACTYP8NKNCEYGF"),
+    ("salma",   "سلمى رشدي",       "الصور",               "agent-01MA5VREN7G1M4XNBC205EF2JX"),
+    ("mostafa", "مصطفى عادل",      "الفيديو",             "agent-01MA5VRGP90GBGQHW3VGY15SYZ"),
+    ("motion",  "موظف الموشن",     "الموشن بالكود",       "agent-01MA5WGKGZBCMRQ6M0DEKBG303"),
+    ("heba",    "هبة منير",        "النشر والقنوات",      "agent-01MA5VK9CFMC80DPEFP6SSE1KF"),
+    ("yt",      "مالك يوتيوب",     "القناة والنشر",       "agent-01MA7M4GP8XN69ZQNPVNFHCGCY"),
+    ("director","المخرج",          "إخراج الحلقة",        "agent-01MA79RJE118581203EM1XRZD6"),
+    ("sherif",  "شريف حلمي",       "الصوت",               "agent-01MA7DBRQHSPESNZC2HG9PH3MC"),
+    ("d3",      "موظف 3D",         "المجسمات",            "agent-01MA7MR22FZJANPTJA0MVQMZKB"),
+    ("compliance","مسؤول الامتثال","الأطفال والسياسة",    "agent-01MA7M4R4BMESQC7C162BMWEV7"),
 ]
+
+# ملاحظات ثابتة على الدور (بتتعرض كشارة على الكارت)
+NOTES = {
+    "owner":   "دور جديد",
+    "pricing": "دور جديد",
+    "d3":      "مجمّد بعد ٢٥ ديسمبر",
+}
+
+# أدوار بتتجمّد في تاريخ معيّن (مش بتتشال)
+FROZEN = {"d3": date(2026, 12, 25)}
 
 WORKING_MIN = 60      # نشاط خلال آخر ساعة = شغال
 ARABIC = re.compile(r'[\u0600-\u06FF]')
@@ -50,6 +65,7 @@ def clean_line(t):
     t = re.sub(r'[*_`#>]+', '', t)
     t = re.sub(r'^\s*[-–•\d\.\)]+\s*', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'^[:،,\.\-–—]+\s*', '', t)
     return t
 
 def last_said(text):
@@ -59,7 +75,7 @@ def last_said(text):
     if i == -1:
         body = re.sub(r'```.*?```', '', text, flags=re.S)
     else:
-        m = re.search(r"<<'?EOF'?\s*((?:\\+n)+)(.*)", text[i:], re.S)
+        m = re.search(r"<<'?[A-Za-z0-9_]+'?\s*((?:\\+n)+)(.*)", text[i:], re.S)
         if not m: return None
         body = m.group(2)
     lines = re.split(r'(?:\\+n)+', body)
@@ -69,6 +85,8 @@ def last_said(text):
     for ln in lines[:60]:
         c = clean_line(ln)
         if not c: continue
+        if c.startswith('|') or re.fullmatch(r'[\|\-: ]+', c): continue
+        if c.startswith('```'): continue
         if first is None: first = c
         ar = len(ARABIC.findall(c))
         if len(c) >= 15 and ar / max(len(c), 1) >= 0.5:
@@ -104,7 +122,8 @@ def main():
     people = {}
     for pid, name, role, aid in ROSTER:
         rec = {"name": name, "role": role, "status": "noagent",
-               "last": "", "last_at": None, "agent": None, "agent_id": aid}
+               "last": "", "last_at": None, "agent": None, "agent_id": aid,
+               "note": NOTES.get(pid)}
         a = by_id.get(aid) if aid else None
         if not a:
             rec["last"] = "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه."
@@ -129,7 +148,9 @@ def main():
         if file_ts and (last_at is None or file_ts > last_at):
             last_at = file_ts
         age = (now - last_at).total_seconds()/60 if last_at else None
-        if last_at is None:
+        if pid in FROZEN and now.date() >= FROZEN[pid]:
+            rec["status"] = "frozen"
+        elif last_at is None:
             rec["status"] = "unknown"
         elif waiting:
             rec["status"] = "waiting"

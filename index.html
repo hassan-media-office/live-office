@@ -22,6 +22,7 @@
   .lbl.new{border-color:#E8B074;box-shadow:0 0 0 2px rgba(224,138,46,.18)}
   .lbl.noagent{color:#8A8175;border-style:dashed;background:rgba(250,247,241,.9)}
   .lbl.blocked{border-color:#E4B0A9}
+  .lbl.frozen{border-style:dashed;color:#6B665C}
   .lbl.sel{outline:2px solid #2B2723}
 
   .hud{position:fixed;top:0;right:0;left:0;padding:12px 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
@@ -59,6 +60,8 @@
   .p-waiting{background:#FBF0DB;color:#8C5C11;border-color:#EFD9AE}
   .p-none{background:transparent;color:#8A8175;border:1px dashed #C9BFAC}
   .p-new{background:#FCE7CD;color:#8F4E12;border-color:#EFC79B}
+  .p-frozen{background:#E9E5DC;color:#6B665C;border-color:#D5CFC2}
+  .p-note{background:#F2EFE8;color:#6E685C;border-color:#DED8CA}
 
   #hint{position:fixed;bottom:14px;right:14px;background:rgba(255,253,249,.9);border:1px solid var(--line);
     border-radius:999px;padding:5px 12px;font-size:11px;color:var(--muted);z-index:4}
@@ -84,7 +87,7 @@
 <div class="hud">
   <div class="title">
     <h1>مكتب الشركة</h1>
-    <div class="sub">11 وكيل على الخريطة، و6 أسماء لسه بلا وكيل — الحالة بتتقرا من آخر شغل كل وكيل، مش من حالة التاسك</div>
+    <div class="sub">١٩ دور في التيم بعد إعادة الهيكلة — ٤ أدوار اتقفلت أو اتدمجت، و٢ جداد. الحالة بتتقرا من آخر شغل كل وكيل، مش من حالة التاسك</div>
   </div>
   <div class="refresh" id="refresh"><span class="live-dot"></span><span>بجيب آخر تحديث…</span></div>
   <div class="legend">
@@ -93,7 +96,7 @@
     <span><i class="dot" style="background:#B77B22"></i>مستني منك</span>
     <span><i class="dot" style="background:#B4453C"></i>متعطل</span>
     <span><i class="dot" style="background:#E08A2E"></i>تعيين جديد</span>
-    <span><i class="dot" style="background:#FFFDF9;border:1px dashed #C9BFAC"></i>من غير وكيل</span>
+    <span><i class="dot" style="background:#8C867A"></i>مجمّد</span>
   </div>
 </div>
 
@@ -126,31 +129,34 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 /* ---------- الخريطة: نفس اللي في الصفحة المسطحة ---------- */
 const ROOMS = [
   { key:'growth', title:'ماكينة النمو', x: 6.8, tint:0xDCE8D6, accent:0x5C7A5A, people:[
-      { id:'hisham', name:'هشام فتحي', role:'التواصل', prop:'phone' },
-      { id:'mai',    name:'مي عبد الله', role:'الفريلانس', prop:'laptop' },
-      { id:'karim',  name:'كريم منصور', role:'الميديا باير', prop:'chart' } ]},
+      { id:'hisham',  name:'هشام فتحي',       role:'جلب العملاء',      prop:'phone' },
+      { id:'owner',   name:'مالك الحساب',     role:'التقرير والتجديد', prop:'notebook' },
+      { id:'pricing', name:'الحساب والتسعير', role:'الأسعار والتكلفة', prop:'calc' },
+      { id:'nader',   name:'نادر شوقي',       role:'المتاجر والمواقع', prop:'package' } ]},
   { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF2E1C8, accent:0xA9763F, people:[
-      { id:'omar',    name:'عمر لطفي', role:'الكاتب', prop:'notebook' },
-      { id:'mostafa', name:'مصطفى عادل', role:'الفيديو', prop:'camera' },
-      { id:'salma',   name:'سلمى رشدي', role:'الصور', prop:'frame' } ]},
+      { id:'omar',    name:'عمر لطفي',      role:'الكتابة',         prop:'notebook' },
+      { id:'cover',   name:'مسؤول الغلاف',  role:'العنوان والغلاف', prop:'frame' },
+      { id:'salma',   name:'سلمى رشدي',     role:'الصور',           prop:'frame' },
+      { id:'mostafa', name:'مصطفى عادل',    role:'الفيديو',         prop:'camera' },
+      { id:'motion',  name:'موظف الموشن',   role:'الموشن بالكود',   prop:'chart' } ]},
   { key:'ops', title:'ماكينة التشغيل', x: -6.8, tint:0xD9E4EE, accent:0x4A6580, people:[
-      { id:'heba',   name:'هبة منير', role:'مدير الصفحات', prop:'phone' },
-      { id:'sherif', name:'شريف عادل', role:'عمليات العميل', prop:'package' },
-      { id:'rana',   name:'رنا مجدي', role:'الردود', prop:'bubble' } ]}
+      { id:'heba',     name:'هبة منير',    role:'النشر والقنوات', prop:'phone' },
+      { id:'yt',       name:'مالك يوتيوب', role:'القناة والنشر',  prop:'laptop' },
+      { id:'director', name:'المخرج',      role:'إخراج الحلقة',   prop:'camera' },
+      { id:'sherif',   name:'شريف حلمي',   role:'الصوت',          prop:'discs' },
+      { id:'d3',       name:'موظف 3D',     role:'المجسمات',       prop:'frame' } ]}
 ];
 const SUPPORT = [
-  { id:'khaled', name:'خالد مسعود', role:'الباحث', prop:'search' },
-  { id:'eman',   name:'إيمان فؤاد', role:'HR', prop:'folder' },
-  { id:'ziad',   name:'زياد حسن', role:'الذاكرة', prop:'discs' },
-  { id:'amir',   name:'أمير صابر', role:'المحاسب', prop:'calc' },
-  { id:'yasmin', name:'ياسمين نبيل', role:'محلل البيانات', prop:'chart' },
-  { id:'samir',  name:'سمير الجندي', role:'المستشار القانوني', prop:'book' }
+  { id:'manal',      name:'منال رشاد',      role:'التدريب',          prop:'folder' },
+  { id:'khaled',     name:'خالد مسعود',     role:'البحث والمكتبة',   prop:'search' },
+  { id:'compliance', name:'مسؤول الامتثال', role:'الأطفال والسياسة', prop:'book' }
 ];
 const TOP = [
-  { id:'yasser', name:'ياسر عبد الحميد', role:'مدير الشركة', prop:'laptop' },
+  { id:'yasser', name:'ياسر عبد الحميد', role:'المدير', prop:'laptop' },
   { id:'hassan', name:'حسن أحمد', role:'المؤسس', prop:'laptop' }
 ];
-const NEW_HIRES = new Set(['sherif','rana','mona','amir','yasmin','samir']);
+const NEW_HIRES = new Set(['owner','pricing']);
+const FROZEN = new Set(['d3']);
 const GATE = { id:'mona', name:'منى حجازي', role:'البوابة', prop:'clipboard' };
 
 /* ---------- الأساس ---------- */
@@ -184,7 +190,7 @@ function fitView(){
   const aspect = innerWidth / innerHeight;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 10.1 : 13.9, halfD = small ? 11.8 : 12.6;
+  const halfW = small ? 10.4 : 14.0, halfD = small ? 13.4 : 14.6;
   const pitch = THREE.MathUtils.degToRad(small ? 62 : 48);
   const dH = halfW / tanH;
   const dV = (halfD * Math.cos(pitch) + 1.6) / tanV;
@@ -209,14 +215,14 @@ const BOX = new THREE.BoxGeometry(1,1,1);
 const box = (w,h,d,c,x,y,z,m) => { const b = new THREE.Mesh(BOX, m || mat(c)); b.scale.set(w,h,d); b.position.set(x,y,z); return b; };
 
 /* ---------- الأرض والحيطان ---------- */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 24), mat(0xF4EDDF));
-floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -2.4);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 27), mat(0xF4EDDF));
+floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -3.6);
 scene.add(floor);
 
 const wallM = mat(0xE9DFCC);
 function wall(w,d,x,z){ const m = box(w,0.42,d,0,x,0.21,z,wallM); scene.add(m); }
-wall(27,0.35,0,-14.2); wall(27,0.35,0,9.4); wall(0.35,24,-14.2,-2.4); wall(0.35,24,13.4,-2.4);
-const backWall = box(17,1.4,0.3,0,0,0.7,-14.0, mat(0xEDE2CE)); scene.add(backWall);
+wall(27,0.35,0,-17.0); wall(27,0.35,0,9.8); wall(0.35,27,-14.2,-3.6); wall(0.35,27,13.4,-3.6);
+const backWall = box(17,1.4,0.3,0,0,0.7,-16.8, mat(0xEDE2CE)); scene.add(backWall);
 
 /* ---------- أدوات ---------- */
 function makeDesk(accent, noagent){
@@ -343,23 +349,30 @@ function addPerson(p, x, z, accent, opts={}){
 /* ---------- الأوض ---------- */
 const roomLabels = [];
 ROOMS.forEach(room => {
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(6.3, 5.3), mat(room.tint));
-  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -2.0); scene.add(rug);
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 7.0), mat(room.tint));
+  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -3.3); scene.add(rug);
   const t = document.createElement('div');
   t.className = 'lbl'; t.style.background = 'transparent'; t.style.border = '0'; t.style.boxShadow = 'none';
   t.style.fontSize = '14px'; t.style.fontWeight = '700'; t.style.opacity = '0.9'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
   const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.55); scene.add(o);
   roomLabels.push(o);
-  room.people.forEach((p, i) => addPerson(p, room.x + (i-1)*1.95, -2.0, room.accent, { stagger: i }));
+  const COLS = 3;
+  room.people.forEach((p, i) => {
+    const row = Math.floor(i / COLS), col = i % COLS;
+    const inRow = Math.min(COLS, room.people.length - row * COLS);
+    const px = room.x + (col - (inRow - 1) / 2) * 2.05;
+    const pz = -2.2 - row * 2.6;
+    addPerson(p, px, pz, room.accent, { stagger: i });
+  });
 });
 
 /* ---------- الدعم ---------- */
-const supRug = new THREE.Mesh(new THREE.PlaneGeometry(17, 4.8), mat(0xE7DEEC));
-supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 4.7); scene.add(supRug);
+const supRug = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 4.4), mat(0xE7DEEC));
+supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 3.9); scene.add(supRug);
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
-supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='مكتب الدعم';
+supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='الدعم والمراجعة';
 const supO = new CSS2DObject(supT); supO.position.set(-7.6, 0.95, 2.9); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
@@ -367,11 +380,11 @@ SUPPORT.forEach((p, i) => {
 });
 
 /* ---------- فوق ---------- */
-addPerson(TOP[0], 0, -8.2, 0x3B4A6B);
-addPerson(TOP[1], 0, -11.2, 0x2B2723);
+addPerson(TOP[0], 0, -10.9, 0x3B4A6B);
+addPerson(TOP[1], 0, -13.9, 0x2B2723);
 
 /* ---------- البوابة ---------- */
-const gateZ = -5.4;
+const gateZ = -7.9;
 const gateM = mat(0xD9BE8A);
 const counterM = mat(0xE3C68E);
 scene.add(box(12.1,0.85,0.22,0,-7.15,0.42,gateZ,counterM));
@@ -383,7 +396,7 @@ scene.add(box(27,0.03,0.09,0,0,0.02,gateZ, mat(0xC9A55E)));
 const turn = new THREE.Group();
 turn.add(box(1.0,0.06,0.06,0,0.5,0,0, mat(0xC9A55E)));
 turn.position.set(0, 0.6, gateZ); scene.add(turn);
-addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A, { noagent:true });
+addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A);
 const gateNote = document.createElement('div');
 gateNote.className = 'lbl';
 gateNote.style.background = 'rgba(255,248,236,.92)';
@@ -392,7 +405,7 @@ gateNote.style.color = '#8C6B33';
 gateNote.style.fontSize = '11px';
 gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
 const gateO = new CSS2DObject(gateNote);
-gateO.position.set(-2.9, 2.05, gateZ);
+gateO.position.set(-5.4, 2.05, gateZ);
 scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
@@ -429,6 +442,7 @@ function setSelected(id){
   const pill = document.createElement('span'); pill.className = 'pill ' + st.pill; pill.textContent = st.label;
   document.getElementById('pname').append(nm, pill);
   if (NEW_HIRES.has(id)){ const n = document.createElement('span'); n.className='pill p-new'; n.textContent='تعيين جديد'; document.getElementById('pname').append(n); }
+  if (d.note){ const n2 = document.createElement('span'); n2.className='pill p-note'; n2.textContent = d.note; document.getElementById('pname').append(n2); }
   document.getElementById('prole').textContent = p.role;
   document.getElementById('plast').textContent = d.last || '—';
   document.getElementById('pwhen').textContent = p.data ? whenText(d) : '';
@@ -468,6 +482,7 @@ const STATUS = {
   idle:{ cls:'idle', label:'فاضي', pill:'p-idle' },
   blocked:{ cls:'blocked', label:'متعطل', pill:'p-blocked' },
   waiting:{ cls:'waiting', label:'مستني منك', pill:'p-waiting' },
+  frozen:{ cls:'idle', label:'مجمّد', pill:'p-frozen' },
   unknown:{ cls:'idle', label:'غير معروف', pill:'p-none' },
   noagent:{ cls:'noagent', label:'اسم بلا وكيل', pill:'p-none' }
 };
@@ -503,6 +518,7 @@ function apply(d){
     const p = PEOPLE.get(id); if (!p) return;
     p.data = people[id];
     p.label.el.classList.toggle('blocked', people[id].status === 'blocked');
+    p.label.el.classList.toggle('frozen', people[id].status === 'frozen');
   });
   const iso = d.generated_at;
   const el = document.getElementById('refresh');
@@ -530,7 +546,7 @@ function load(){
 
 /* ---------- الحركة ---------- */
 const clock = new THREE.Clock();
-const founderPos = new THREE.Vector3(0, 0, -11.2);
+const founderPos = new THREE.Vector3(0, 0, -13.9);
 
 function animate(){
   requestAnimationFrame(animate);
