@@ -66,6 +66,10 @@ def clean_line(t):
     t = re.sub(r'^\s*[-–•\d\.\)]+\s*', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'^[:،,\.\-–—]+\s*', '', t)
+    # الصفحة عامة: أي لينك (وأغلبه خاص) بيتقص عند أول http بدل ما يتنشر
+    i = t.find('http')
+    if i != -1:
+        t = t[:i].rstrip(' -–—:،,·').strip()
     return t
 
 def last_said(text):
