@@ -1,176 +1,235 @@
 {
- "generated_at": "2026-12-20T12:07:08.218670+02:00",
+ "generated_at": "2026-12-20T12:22:47.745405+02:00",
+ "generated_label": "2026-12-20 12:22",
+ "source": "حالة وكلاء الفريق ومهامهم المفتوحة من المنصة (tools tasks + todos)",
  "people": {
   "yasser": {
    "name": "ياسر عبد الحميد",
    "role": "المدير",
    "status": "idle",
-   "last": "وثّق استثناءً في موعد الحلقة.",
+   "last": "استثناء EP02 مكتوب بالرقم والسبب: «تنزل ٢:١٠. ٤٠٠٠ ساعة محتاجة حلقات تنزل بانتظام، مش حلقة مثالية كل…",
    "last_at": "2026-12-20T10:45:02+02:00",
+   "agent": "المدير — التقرير اليومي 10ص",
+   "agent_id": "agent-01MA5VGSXG2JX8JWNVPRMHX524",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "mona": {
    "name": "منى حجازي",
    "role": "البوابة",
    "status": "idle",
-   "last": "راجعت سجل البوابة وأرسلت ملخصها.",
+   "last": "الأرقام اللي عندي، ومصدرها سجل البوابة نفسه + توقيتات محادثتي — مش تقدير.",
    "last_at": "2026-12-20T10:49:18+02:00",
+   "agent": "منى حجازي — البوابة",
+   "agent_id": "agent-01MA7P34GWHM94149QZ5617Y41",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "manal": {
    "name": "منال رشاد",
    "role": "التدريب",
    "status": "working",
-   "last": "حدّثت سجل التدريب بمستجدات الفريق.",
+   "last": "اتسجل في سجل التدريب (سطر موظف 3D، خانة الملاحظة): الموعد ٢٣ ديسمبر ١١ص · مستعد · الأرقام المبلّغة ·…",
    "last_at": "2026-12-20T11:25:32+02:00",
+   "agent": "منال رشاد — مسؤولة التدريب",
+   "agent_id": "agent-01MA7FSPADV7JPFS857RJN435R",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "khaled": {
    "name": "خالد مسعود",
    "role": "البحث والمكتبة",
    "status": "working",
-   "last": "أكمل جدول مواد التدريب للفريق.",
+   "last": "الجدول جاهز — ٨ كورسات، ٦ مهارات، كلهم بأكواد حيّة ولينكات كاملة. الباب بس هو الدخول.",
    "last_at": "2026-12-20T12:00:23+02:00",
+   "agent": "خالد مسعود — مكتبة تعليم فريق اليوتيوب",
+   "agent_id": "agent-01MA7M740KFPESNY67QZWD8RAH",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "hisham": {
    "name": "هشام فتحي",
    "role": "جلب العملاء",
    "status": "working",
-   "last": "حسّن صياغة رسائل التواصل.",
+   "last": "عدّلت الشكل زي ما طلبت: التحية، التعريف حرف بحرف (أمر حسن)، الرقم في أول سطر بعد التعريف، جملة واحدة…",
    "last_at": "2026-12-20T11:59:49+02:00",
+   "agent": "موظف التواصل",
+   "agent_id": "agent-01MA6K2T4HXAPXG3TRQTFNH6FB",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "owner": {
    "name": "مالك الحساب",
    "role": "التقرير والتجديد",
    "status": "idle",
-   "last": "ضبط تقرير الحساب وجدول المتابعة.",
+   "last": "التقرير اتظبط على الشكل اللي عايزه، والكادنس اتقفل.",
    "last_at": "2026-12-20T10:49:45+02:00",
+   "agent": "مالك الحساب والتقرير",
+   "agent_id": "agent-01MA99Y6D4VSDQ058RMQ55WRHR",
    "note": "دور جديد",
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "pricing": {
    "name": "الحساب والتسعير",
    "role": "الأسعار والتكلفة",
    "status": "working",
-   "last": "راجع بنود التسعير.",
+   "last": "لأ. مفيش أي بند «٢٪ من المبيعات» في الكارت، ولا في أي تاب.",
    "last_at": "2026-12-20T11:33:32+02:00",
+   "agent": "الحساب والتسعير",
+   "agent_id": "agent-01MA99Y71RFVCFGTK8VGFFBG4R",
    "note": "دور جديد",
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "nader": {
    "name": "نادر شوقي",
    "role": "المتاجر والمواقع",
    "status": "idle",
-   "last": "جهّز نموذجًا جديدًا للمواقع.",
+   "last": "الديمو الجديد، من غير أي حاجة تخص TOPSITCH: https://files.instinct.com/k500ic5h1icx — خاص (PRIVATE)،…",
    "last_at": "2026-12-20T02:38:03+02:00",
+   "agent": "نادر شوقي — بناء المتاجر والمواقع",
+   "agent_id": "agent-01MA7FB65SH0ECRKYYV2E6V2TM",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "omar": {
    "name": "عمر لطفي",
    "role": "الكتابة",
    "status": "idle",
-   "last": "أنهى نص الحلقة الجديدة.",
+   "last": "سكريبت حلقة ٣ كامل — «الريح والشمس»:",
    "last_at": "2026-12-20T10:50:39+02:00",
+   "agent": "موظف الكتابة",
+   "agent_id": "agent-01MA6H6RFQY0D7GSKNZWJY956T",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "cover": {
    "name": "مسؤول الغلاف",
    "role": "العنوان والغلاف",
    "status": "idle",
-   "last": "راجع نسخة جديدة من الغلاف.",
+   "last": "الغلاف B مرفق — الملف الأصلي ١٢٨٠×٧٢٠، ومعه نسخة ٢٠٠×١١٣ اللي بتتحسب بيها القراية.",
    "last_at": "2026-12-20T03:04:48+02:00",
+   "agent": "مسؤول العنوان والغلاف",
+   "agent_id": "agent-01MA7M4MD7ZRACTYP8NKNCEYGF",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "salma": {
    "name": "سلمى رشدي",
    "role": "الصور",
    "status": "idle",
-   "last": "عدّلت المحتوى البصري وأصلحت الريل.",
+   "last": "سلايد ٤ (كاروسيل ٢) نسخة v2 + الريل متصلّح. قبل الميعاد بـ٦ ساعات.",
    "last_at": "2026-12-20T10:49:35+02:00",
+   "agent": "موظف الصور",
+   "agent_id": "agent-01MA5VREN7G1M4XNBC205EF2JX",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "mostafa": {
    "name": "مصطفى عادل",
    "role": "الفيديو",
    "status": "idle",
-   "last": "راجع حالة مهمة الفيديو اليومية.",
+   "last": "وظيفة الـ١٠ الصبح — الحالة:",
    "last_at": "2026-12-20T10:43:13+02:00",
+   "agent": "موظف الفيديو",
+   "agent_id": "agent-01MA5VRGP90GBGQHW3VGY15SYZ",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "motion": {
    "name": "موظف الموشن",
    "role": "الموشن بالكود",
    "status": "working",
-   "last": "عدّل إعدادات المشهد واستأنف الرندر.",
-   "last_at": "2026-12-20T12:03:58+02:00",
+   "last": "ظبطت دوران الراس. الحل مش في الراس — الحركة في الكليب بتوطّي الراس على الفأر، فالعين بتختفي تحت اللبدة…",
+   "last_at": "2026-12-20T12:08:44+02:00",
+   "agent": "موظف الموشن",
+   "agent_id": "agent-01MA5WGKGZBCMRQ6M0DEKBG303",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "heba": {
    "name": "هبة منير",
    "role": "النشر والقنوات",
-   "status": "idle",
-   "last": "جهّز منشورات المحتوى القادمة.",
-   "last_at": "2026-12-20T10:50:22+02:00",
+   "status": "working",
+   "last": "التعليق المثبت اتغيّر. إنستجرام مش بيسمح بتعديل تعليق، فحذفت القديم وكتبت الجديد بنفس النص اللي وافقت…",
+   "last_at": "2026-12-20T12:19:38+02:00",
+   "agent": "مدير الصفحات",
+   "agent_id": "agent-01MA5VK9CFMC80DPEFP6SSE1KF",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "yt": {
    "name": "مالك يوتيوب",
    "role": "القناة والنشر",
    "status": "working",
-   "last": "رفع النسخة الجديدة من الفيديو.",
-   "last_at": "2026-12-20T11:50:32+02:00",
+   "last": "الملاحظة الدائمة اتكتبت في ملف الحلقة، وفحصت الإعدادات الافتراضية للقناة.",
+   "last_at": "2026-12-20T12:21:19+02:00",
+   "agent": "مالك يوتيوب",
+   "agent_id": "agent-01MA7M4GP8XN69ZQNPVNFHCGCY",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "director": {
    "name": "المخرج",
    "role": "إخراج الحلقة",
    "status": "working",
-   "last": "ضبط كابشن الحلقة على النسخة النهائية.",
+   "last": "خلص. الكابشن بقى مقيس على الماستر، والفرق بقى أقل من كادر واحد.",
    "last_at": "2026-12-20T11:31:47+02:00",
+   "agent": "مخرج قنوات الأطفال",
+   "agent_id": "agent-01MA79RJE118581203EM1XRZD6",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   },
   "sherif": {
    "name": "شريف حلمي",
    "role": "الصوت",
    "status": "working",
-   "last": "رفع الصوت إلى مجلد القناة.",
-   "last_at": "2026-12-20T11:14:30+02:00",
+   "last": "ملف CC0 — متشالش ومش هيتشال.",
+   "last_at": "2026-12-20T12:20:10+02:00",
+   "agent": "شريف حلمي — مهندس الصوت",
+   "agent_id": "agent-01MA7DBRQHSPESNZC2HG9PH3MC",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 2
   },
   "d3": {
    "name": "موظف 3D",
    "role": "المجسمات",
    "status": "working",
-   "last": "راجع جودة المجسم واستعد لاستكمال العمل.",
+   "last": "مستعد ٢٣ ديسمبر ١١ ص — وقريت الأرقام من الملف نفسه دلوقتي: ٤٬٩٢٣ وجه كلهم quads، صفر n-gons وصفر مثلثات،…",
    "last_at": "2026-12-20T11:25:08+02:00",
+   "agent": "موظف 3D",
+   "agent_id": "agent-01MA7MR22FZJANPTJA0MVQMZKB",
    "note": "مجمّد بعد ٢٥ ديسمبر",
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 0
   },
   "compliance": {
    "name": "مسؤول الامتثال",
    "role": "الأطفال والسياسة",
-   "status": "idle",
-   "last": "راجع إعدادات القناة من داخل الاستوديو.",
-   "last_at": "2026-12-20T08:43:46+02:00",
+   "status": "working",
+   "last": "البند ١٠ على المقطع نفسه: PASS. الأرقام حاسمة ومش محتاجة رأي: نفس عدد العينات بالظبط في الماستر والمصدر…",
+   "last_at": "2026-12-20T12:20:02+02:00",
+   "agent": "مسؤول امتثال محتوى الأطفال",
+   "agent_id": "agent-01MA7M4R4BMESQC7C162BMWEV7",
    "note": null,
-   "last_kind": "msg"
+   "last_kind": "msg",
+   "open_todos": 1
   }
  }
 }
