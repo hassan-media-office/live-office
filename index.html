@@ -132,30 +132,30 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 /* ---------- الخريطة: نفس اللي في الصفحة المسطحة ---------- */
 const ROOMS = [
   { key:'growth', title:'ماكينة النمو', x: 7.9, tint:0xDCE8D6, accent:0x5C7A5A, people:[
-      { id:'hisham',  name:'هشام فتحي',       role:'جلب العملاء',      prop:'phone' },
-      { id:'owner',   name:'مالك الحساب',     role:'التقرير والتجديد', prop:'notebook' },
-      { id:'pricing', name:'الحساب والتسعير', role:'الأسعار والتكلفة', prop:'calc' },
-      { id:'nader',   name:'نادر شوقي',       role:'المتاجر والمواقع', prop:'package' } ]},
+      { id:'hisham',  name:'عمرو الشاذلي',       role:'موظف التواصل',      prop:'phone' },
+      { id:'owner',   name:'لينا مراد',     role:'مالك الحساب والتقرير', prop:'notebook' },
+      { id:'pricing', name:'إيهاب رزق', role:'الحساب والتسعير', prop:'calc' },
+      { id:'nader',   name:'نادر شوقي',       role:'بناء المتاجر والمواقع', prop:'package' } ]},
   { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF2E1C8, accent:0xA9763F, people:[
-      { id:'omar',    name:'عمر لطفي',      role:'الكتابة',         prop:'notebook' },
-      { id:'cover',   name:'مسؤول الغلاف',  role:'العنوان والغلاف', prop:'frame' },
-      { id:'salma',   name:'سلمى رشدي',     role:'الصور',           prop:'frame' },
-      { id:'mostafa', name:'مصطفى عادل',    role:'الفيديو',         prop:'camera' },
-      { id:'motion',  name:'موظف الموشن',   role:'الموشن بالكود',   prop:'chart' } ]},
+      { id:'omar',    name:'ياسمين قدري',      role:'موظف الكتابة',         prop:'notebook' },
+      { id:'cover',   name:'فارس عبد النور',  role:'مسؤول العنوان والغلاف', prop:'frame' },
+      { id:'salma',   name:'هبة سمير',     role:'موظف الصور',           prop:'frame' },
+      { id:'mostafa', name:'مينا عزيز',    role:'موظف الفيديو',         prop:'camera' },
+      { id:'motion',  name:'زياد الأنصاري',   role:'موظف الموشن',   prop:'chart' } ]},
   { key:'ops', title:'ماكينة التشغيل', x: -7.9, tint:0xD9E4EE, accent:0x4A6580, people:[
-      { id:'heba',     name:'هبة منير',    role:'النشر والقنوات', prop:'phone' },
-      { id:'yt',       name:'مالك يوتيوب', role:'القناة والنشر',  prop:'laptop' },
-      { id:'director', name:'المخرج',      role:'إخراج الحلقة',   prop:'camera' },
-      { id:'sherif',   name:'شريف حلمي',   role:'الصوت',          prop:'discs' },
-      { id:'d3',       name:'موظف 3D',     role:'المجسمات',       prop:'frame' } ]}
+      { id:'heba',     name:'داليا منير',    role:'مدير الصفحات', prop:'phone' },
+      { id:'yt',       name:'محمود السقا', role:'مالك يوتيوب',  prop:'laptop' },
+      { id:'director', name:'طارق سليم',      role:'مخرج قنوات الأطفال',   prop:'camera' },
+      { id:'sherif',   name:'شريف حلمي',   role:'مهندس الصوت',          prop:'discs' },
+      { id:'d3',       name:'وليد شاكر',     role:'موظف 3D',       prop:'frame' } ]}
 ];
 const SUPPORT = [
-  { id:'manal',      name:'منال رشاد',      role:'التدريب',          prop:'folder' },
-  { id:'khaled',     name:'خالد مسعود',     role:'البحث والمكتبة',   prop:'search' },
-  { id:'compliance', name:'مسؤول الامتثال', role:'الأطفال والسياسة', prop:'book' }
+  { id:'manal',      name:'منال رشاد',      role:'مسؤولة التدريب',          prop:'folder' },
+  { id:'khaled',     name:'خالد مسعود',     role:'مكتبة تعليم فريق اليوتيوب',   prop:'search' },
+  { id:'compliance', name:'سلمى عبد الرحمن', role:'مسؤول الامتثال', prop:'book' }
 ];
 const TOP = [
-  { id:'yasser', name:'ياسر عبد الحميد', role:'المدير', prop:'laptop' },
+  { id:'yasser', name:'كريم فتحي', role:'المدير', prop:'laptop' },
   { id:'hassan', name:'حسن أحمد', role:'المؤسس', prop:'laptop' }
 ];
 const NEW_HIRES = new Set(['owner','pricing']);

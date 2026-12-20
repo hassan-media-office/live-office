@@ -11,25 +11,25 @@ CAIRO = timezone(timedelta(hours=2))
 # ومش على الخريطة، و٢ جداد (مالك الحساب والتقرير، الحساب والتسعير).
 # الشخص -> الوكيل الحقيقي اللي وراه (أو None لو مفيش وكيل)
 ROSTER = [
-    ("yasser",  "ياسر عبد الحميد", "المدير",              "agent-01MA5VGSXG2JX8JWNVPRMHX524"),
+    ("yasser",  "كريم فتحي", "المدير",              "agent-01MA5VGSXG2JX8JWNVPRMHX524"),
     ("mona",    "منى حجازي",       "البوابة",             "agent-01MA7P34GWHM94149QZ5617Y41"),
-    ("manal",   "منال رشاد",       "التدريب",             "agent-01MA7FSPADV7JPFS857RJN435R"),
-    ("khaled",  "خالد مسعود",      "البحث والمكتبة",      "agent-01MA7M740KFPESNY67QZWD8RAH"),
-    ("hisham",  "هشام فتحي",       "جلب العملاء",         "agent-01MA6K2T4HXAPXG3TRQTFNH6FB"),
-    ("owner",   "مالك الحساب",     "التقرير والتجديد",    "agent-01MA99Y6D4VSDQ058RMQ55WRHR"),
-    ("pricing", "الحساب والتسعير", "الأسعار والتكلفة",    "agent-01MA99Y71RFVCFGTK8VGFFBG4R"),
-    ("nader",   "نادر شوقي",       "المتاجر والمواقع",    "agent-01MA7FB65SH0ECRKYYV2E6V2TM"),
-    ("omar",    "عمر لطفي",        "الكتابة",             "agent-01MA6H6RFQY0D7GSKNZWJY956T"),
-    ("cover",   "مسؤول الغلاف",    "العنوان والغلاف",     "agent-01MA7M4MD7ZRACTYP8NKNCEYGF"),
-    ("salma",   "سلمى رشدي",       "الصور",               "agent-01MA5VREN7G1M4XNBC205EF2JX"),
-    ("mostafa", "مصطفى عادل",      "الفيديو",             "agent-01MA5VRGP90GBGQHW3VGY15SYZ"),
-    ("motion",  "موظف الموشن",     "الموشن بالكود",       "agent-01MA5WGKGZBCMRQ6M0DEKBG303"),
-    ("heba",    "هبة منير",        "النشر والقنوات",      "agent-01MA5VK9CFMC80DPEFP6SSE1KF"),
-    ("yt",      "مالك يوتيوب",     "القناة والنشر",       "agent-01MA7M4GP8XN69ZQNPVNFHCGCY"),
-    ("director","المخرج",          "إخراج الحلقة",        "agent-01MA79RJE118581203EM1XRZD6"),
-    ("sherif",  "شريف حلمي",       "الصوت",               "agent-01MA7DBRQHSPESNZC2HG9PH3MC"),
-    ("d3",      "موظف 3D",         "المجسمات",            "agent-01MA7MR22FZJANPTJA0MVQMZKB"),
-    ("compliance","مسؤول الامتثال","الأطفال والسياسة",    "agent-01MA7M4R4BMESQC7C162BMWEV7"),
+    ("manal",   "منال رشاد",       "مسؤولة التدريب",             "agent-01MA7FSPADV7JPFS857RJN435R"),
+    ("khaled",  "خالد مسعود",      "مكتبة تعليم فريق اليوتيوب",      "agent-01MA7M740KFPESNY67QZWD8RAH"),
+    ("hisham",  "عمرو الشاذلي",       "موظف التواصل",         "agent-01MA6K2T4HXAPXG3TRQTFNH6FB"),
+    ("owner",   "لينا مراد",     "مالك الحساب والتقرير",    "agent-01MA99Y6D4VSDQ058RMQ55WRHR"),
+    ("pricing", "إيهاب رزق", "الحساب والتسعير",    "agent-01MA99Y71RFVCFGTK8VGFFBG4R"),
+    ("nader",   "نادر شوقي",       "بناء المتاجر والمواقع",    "agent-01MA7FB65SH0ECRKYYV2E6V2TM"),
+    ("omar",    "ياسمين قدري",        "موظف الكتابة",             "agent-01MA6H6RFQY0D7GSKNZWJY956T"),
+    ("cover",   "فارس عبد النور",    "مسؤول العنوان والغلاف",     "agent-01MA7M4MD7ZRACTYP8NKNCEYGF"),
+    ("salma",   "هبة سمير",       "موظف الصور",               "agent-01MA5VREN7G1M4XNBC205EF2JX"),
+    ("mostafa", "مينا عزيز",      "موظف الفيديو",             "agent-01MA5VRGP90GBGQHW3VGY15SYZ"),
+    ("motion",  "زياد الأنصاري",     "موظف الموشن",       "agent-01MA5WGKGZBCMRQ6M0DEKBG303"),
+    ("heba",    "داليا منير",        "مدير الصفحات",      "agent-01MA5VK9CFMC80DPEFP6SSE1KF"),
+    ("yt",      "محمود السقا",     "مالك يوتيوب",       "agent-01MA7M4GP8XN69ZQNPVNFHCGCY"),
+    ("director","طارق سليم",          "مخرج قنوات الأطفال",        "agent-01MA79RJE118581203EM1XRZD6"),
+    ("sherif",  "شريف حلمي",       "مهندس الصوت",               "agent-01MA7DBRQHSPESNZC2HG9PH3MC"),
+    ("d3",      "وليد شاكر",         "موظف 3D",            "agent-01MA7MR22FZJANPTJA0MVQMZKB"),
+    ("compliance","سلمى عبد الرحمن","مسؤول الامتثال",    "agent-01MA7M4R4BMESQC7C162BMWEV7"),
 ]
 
 # ملاحظات ثابتة على الدور (بتتعرض كشارة على الكارت)
@@ -70,6 +70,14 @@ def clean_line(t):
     i = t.find('http')
     if i != -1:
         t = t[:i].rstrip(' -–—:،,·').strip()
+    t = re.sub(r'(?i)\b[^\s"/]+\.(?:png|jpe?g|webp|mp4|mov|wav|mp3|pdf|txt|md|csv|json|docx|xlsx|pptx)\b', '', t)
+    t = re.sub(r'(?i)\b(?:agent|todo|chatevent|ingressevent|phonemsg|imsgmsg|phonereact|wareact)-[A-Z0-9-]+\b', '', t)
+    t = re.sub(r'\b[A-Za-z0-9_-]{11}\b', '', t)
+    t = re.sub(r'\b[0-9a-f]{16,}\b', '', t, flags=re.I)
+    t = re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', '', t)
+    t = re.sub(r'(?<!\w)(?:\+|00)?[0-9٠-٩][0-9٠-٩\s().-]{8,}[0-9٠-٩](?!\w)', '', t)
+    t = re.sub(r'(?i)\b(?:www\.)?[\w-]+(?:\.[\w-]+)+(?:/[^\s]*)?', '', t)
+    t = re.sub(r'\s+', ' ', t).strip()
     return t
 
 def last_said(text):
@@ -126,14 +134,12 @@ def main():
     people = {}
     for pid, name, role, aid in ROSTER:
         rec = {"name": name, "role": role, "status": "noagent",
-               "last": "", "last_at": None, "agent": None, "agent_id": aid,
-               "note": NOTES.get(pid)}
+               "last": "", "last_at": None, "note": NOTES.get(pid)}
         a = by_id.get(aid) if aid else None
         if not a:
             rec["last"] = "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه."
             people[pid] = rec
             continue
-        rec["agent"] = a.get('name')
         todos = a.get('linked_todos') or []
         last_at = parse_ts(a.get('last_active'))
         msg, msg_ts = said.get(aid, (None, None))
@@ -175,18 +181,15 @@ def main():
         title = (todos[0].get('title') or "") if todos else ""
         if msg:
             rec["last"] = msg
-        elif title and len(ARABIC.findall(title)) >= 6:
-            rec["last"] = title
+        elif title and len(ARABIC.findall(clean_line(title))) >= 6:
+            rec["last"] = clean_line(title)
         else:
             rec["last"] = "آخر تقرير كان بالإنجليزي — الدور: " + role
         rec["last_at"] = last_at.astimezone(CAIRO).isoformat() if last_at else None
-        rec["open_todos"] = len(todos)
         people[pid] = rec
 
     out = {
         "generated_at": now.isoformat(),
-        "generated_label": now.strftime('%Y-%m-%d %H:%M'),
-        "source": "حالة وكلاء الفريق ومهامهم المفتوحة من المنصة (tools tasks + todos)",
         "people": people,
     }
     with open('data.json', 'w', encoding='utf-8') as f:
