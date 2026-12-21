@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-21T09:22:40.499389+02:00",
+ "generated_at": "2026-12-21T11:31:31.564802+02:00",
  "people": {
   "yasser": {
    "name": "كريم فتحي",
    "role": "المدير",
-   "status": "idle",
+   "status": "working",
    "last": "كريم فتحي — المدير",
-   "last_at": "2026-12-21T07:23:06+02:00",
+   "last_at": "2026-12-21T10:44:15+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "mona": {
    "name": "منى حجازي",
    "role": "البوابة",
-   "status": "working",
+   "status": "idle",
    "last": "منى حجازي — البوابة",
-   "last_at": "2026-12-21T09:06:47+02:00",
+   "last_at": "2026-12-21T09:57:21+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "manal": {
    "name": "منال رشاد",
    "role": "مسؤولة التدريب",
-   "status": "idle",
+   "status": "working",
    "last": "منال رشاد — مسؤولة التدريب",
-   "last_at": "2026-12-21T02:06:17+02:00",
+   "last_at": "2026-12-21T11:13:37+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -40,9 +40,9 @@
   "hisham": {
    "name": "عمرو الشاذلي",
    "role": "موظف التواصل",
-   "status": "idle",
+   "status": "working",
    "last": "عمرو الشاذلي — التواصل",
-   "last_at": "2026-12-21T02:07:03+02:00",
+   "last_at": "2026-12-21T10:42:54+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -76,7 +76,7 @@
   "omar": {
    "name": "ياسمين قدري",
    "role": "موظف الكتابة",
-   "status": "working",
+   "status": "idle",
    "last": "ياسمين قدري — موظف الكتابة",
    "last_at": "2026-12-21T09:11:48+02:00",
    "note": null,
@@ -87,7 +87,7 @@
    "role": "مسؤول العنوان والغلاف",
    "status": "working",
    "last": "فارس عبد النور — مسؤول العنوان والغلاف",
-   "last_at": "2026-12-21T08:37:44+02:00",
+   "last_at": "2026-12-21T11:29:36+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -96,23 +96,23 @@
    "role": "موظف الصور",
    "status": "working",
    "last": "هبة سمير — موظف الصور",
-   "last_at": "2026-12-21T08:43:44+02:00",
+   "last_at": "2026-12-21T10:58:04+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "mostafa": {
    "name": "مينا عزيز",
    "role": "موظف الفيديو",
-   "status": "idle",
+   "status": "working",
    "last": "مينا عزيز — موظف الفيديو",
-   "last_at": "2026-12-21T07:50:13+02:00",
+   "last_at": "2026-12-21T11:03:13+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "motion": {
    "name": "زياد الأنصاري",
    "role": "موظف الموشن",
-   "status": "working",
+   "status": "idle",
    "last": "زياد الأنصاري — موظف الموشن",
    "last_at": "2026-12-21T08:31:25+02:00",
    "note": null,
@@ -123,7 +123,7 @@
    "role": "مدير الصفحات",
    "status": "working",
    "last": "داليا منير — صفحات",
-   "last_at": "2026-12-21T08:37:43+02:00",
+   "last_at": "2026-12-21T11:17:04+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -132,7 +132,7 @@
    "role": "مالك يوتيوب",
    "status": "working",
    "last": "محمود السقا · مالك يوتيوب",
-   "last_at": "2026-12-21T08:58:53+02:00",
+   "last_at": "2026-12-21T11:24:05+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -141,14 +141,14 @@
    "role": "مخرج قنوات الأطفال",
    "status": "working",
    "last": "طارق سليم — مخرج قنوات الأطفال",
-   "last_at": "2026-12-21T09:21:58+02:00",
+   "last_at": "2026-12-21T11:15:33+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "sherif": {
    "name": "شريف حلمي",
    "role": "مهندس الصوت",
-   "status": "working",
+   "status": "idle",
    "last": "شريف حلمي — مهندس الصوت",
    "last_at": "2026-12-21T08:53:25+02:00",
    "note": null,
@@ -165,9 +165,9 @@
   "compliance": {
    "name": "سلمى عبد الرحمن",
    "role": "مسؤول الامتثال",
-   "status": "idle",
+   "status": "working",
    "last": "سلمى عبد الرحمن — مسؤول الامتثال",
-   "last_at": "2026-12-21T02:00:49+02:00",
+   "last_at": "2026-12-21T11:07:11+02:00",
    "note": null,
    "last_kind": "msg"
   }
