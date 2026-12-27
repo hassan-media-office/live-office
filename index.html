@@ -131,18 +131,18 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 /* ---------- الخريطة: نفس اللي في الصفحة المسطحة ---------- */
 const ROOMS = [
-  { key:'growth', title:'ماكينة النمو', x: 7.9, tint:0xDCE8D6, accent:0x5C7A5A, people:[
+  { key:'growth', title:'ماكينة النمو', x: 7.9, tint:0xC7DEBC, accent:0x4F7350, people:[
       { id:'hisham',  name:'عمرو الشاذلي',       role:'موظف التواصل',      prop:'phone' },
       { id:'owner',   name:'لينا مراد',     role:'مالك الحساب والتقرير', prop:'notebook' },
       { id:'pricing', name:'إيهاب رزق', role:'الحساب والتسعير', prop:'calc' },
       { id:'nader',   name:'نادر شوقي',       role:'بناء المتاجر والمواقع', prop:'package' } ]},
-  { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF2E1C8, accent:0xA9763F, people:[
+  { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF0D3A6, accent:0xA9763F, people:[
       { id:'omar',    name:'ياسمين قدري',      role:'موظف الكتابة',         prop:'notebook' },
       { id:'cover',   name:'فارس عبد النور',  role:'مسؤول العنوان والغلاف', prop:'frame' },
       { id:'salma',   name:'هبة سمير',     role:'موظف الصور',           prop:'frame' },
       { id:'mostafa', name:'مينا عزيز',    role:'موظف الفيديو',         prop:'camera' },
       { id:'motion',  name:'زياد الأنصاري',   role:'موظف الموشن',   prop:'chart' } ]},
-  { key:'ops', title:'ماكينة التشغيل', x: -7.9, tint:0xD9E4EE, accent:0x4A6580, people:[
+  { key:'ops', title:'ماكينة التشغيل', x: -7.9, tint:0xBED5E8, accent:0x3D5C7A, people:[
       { id:'heba',     name:'داليا منير',    role:'مدير الصفحات', prop:'phone' },
       { id:'yt',       name:'محمود السقا', role:'مالك يوتيوب',  prop:'laptop' },
       { id:'director', name:'طارق سليم',      role:'مخرج قنوات الأطفال',   prop:'camera' },
@@ -195,11 +195,11 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 12.8 : 14.8, halfD = small ? 13.4 : 13.9;
+  const halfW = small ? 12.4 : 13.2, halfD = small ? 12.4 : 11.4;
   const pitch = THREE.MathUtils.degToRad(small ? 62 : 46);
   const dH = halfW / tanH;
-  const dV = (halfD * Math.cos(pitch) + 1.6) / tanV;
-  const d = Math.max(dH, dV) * (small ? 1.0 : 1.04);
+  const dV = (halfD * Math.cos(pitch) + 1.7) / tanV;
+  const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
   camera.updateProjectionMatrix();
@@ -208,7 +208,7 @@ function fitView(){
 fitView();
 
 scene.add(new THREE.HemisphereLight(0xFFF7EA, 0x9C9184, 1.05));
-const sun = new THREE.DirectionalLight(0xFFFFFF, 1.15);
+const sun = new THREE.DirectionalLight(0xFFFFFF, 1.35);
 sun.position.set(9, 16, 11);
 scene.add(sun);
 const fill = new THREE.DirectionalLight(0xFFFFFF, 0.35);
@@ -369,21 +369,21 @@ function makeFigureSpec(S, accent){
     const jm = MAT(S.suitC || 0x333B4A);
     const sm = MAT(S.shirtC || 0xF2F0EA);
     // قميص فاتح في نص الصدر
-    const shp = new THREE.Mesh(new THREE.BoxGeometry(0.13*sw, 0.44*h, 0.11), sm);
+    const shp = new THREE.Mesh(new THREE.BoxGeometry(0.145*sw, 0.44*h, 0.10), sm);
     shp.position.set(0, 0.60*h, 0.135); g.add(shp);
     // جناب الجاكيت
     [-1, 1].forEach(sx => {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(0.115*sw, 0.52*h, 0.30), jm);
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.125*sw, 0.52*h, 0.26), jm);
       p.position.set(sx*0.135*sw, 0.585*h, 0.0); g.add(p);
     });
     // لافيال الجاكيت
     [-1, 1].forEach(sx => {
-      const lp = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.21, 0.05), jm);
-      lp.position.set(sx*0.052, 0.735*h, 0.152); lp.rotation.z = sx*0.42; g.add(lp);
+      const lp = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.22, 0.05), jm);
+      lp.position.set(sx*0.068, 0.735*h, 0.158); lp.rotation.z = sx*0.42; g.add(lp);
     });
     // كرافاتة
     if (S.tie){
-      const t = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.04), MAT(S.tie));
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.24, 0.04), MAT(S.tie));
       t.position.set(0, 0.635*h, 0.195); g.add(t);
     }
     // منديل جيب
@@ -473,6 +473,7 @@ function makeDesk(accent, noagent, noScreen){
   face.rotation.y = 0.55; g.add(face);
   // كيبورد وأوراق وكوباية
   g.add(box(0.34,0.018,0.14,0,0.14,0.775,0.14,mat(0x4A453F)));
+  g.add(box(0.26,0.028,0.20,0,0.46,0.762,0.14,mat(accent)));
   g.add(box(0.26,0.012,0.20,0,0.50,0.772,0.02,mat(0xFBF6EA)));
   const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.038,0.09,10), mat(0xF2ECE0));
   cup.position.set(0.62,0.815,0.22); g.add(cup);
@@ -560,6 +561,9 @@ function addPerson(p, x, z, accent, opts={}){
   const desk = makeDesk(accent, noagent);
   desk.position.set(x, y0, z + 0.25);
   scene.add(desk);
+  const shd = new THREE.Mesh(new THREE.CircleGeometry(0.72, 18),
+    new THREE.MeshBasicMaterial({ color:0x3A3730, transparent:true, opacity:0.10 }));
+  shd.rotation.x = -Math.PI/2; shd.position.set(x, 0.012 + y0, z + 0.10); scene.add(shd);
   const prop = makeProp(p.prop, accent, noagent);
   prop.position.set(x + 0.56, -0.09 + y0, z + 0.10);
   scene.add(prop);
@@ -617,6 +621,14 @@ ROOMS.forEach(room => {
   t.style.fontSize = '14px'; t.style.fontWeight = '700'; t.style.opacity = '0.9'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
   const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.55); scene.add(o);
+  // شريط لون على أرضية القسم (على الحرف اللي ورا)
+  const stripe = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 0.34), mat(room.accent));
+  stripe.rotation.x = -Math.PI/2; stripe.position.set(room.x, 0.022, -6.72); scene.add(stripe);
+  // وحافة رفيعة على الجناب
+  [-3.75, 3.75].forEach(dx => {
+    const sd = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 6.8), mat(room.accent));
+    sd.rotation.x = -Math.PI/2; sd.position.set(room.x + dx, 0.022, -3.3); scene.add(sd);
+  });
   roomLabels.push(o);
   const COLS = 3;
   room.people.forEach((p, i) => {
@@ -633,16 +645,15 @@ ROOMS.forEach(room => {
 function pendant(x, z, y, col){
   const g2 = new THREE.Group();
   g2.add(box(0.025, 1.1, 0.025, 0, 0, 0.55, 0, mat(0x9AA0A8)));
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.40, 0.28, 16, 1, true), mat(col));
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.22, 16, 1, true), mat(col));
   shade.position.y = 0.0; g2.add(shade);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0xFFF6DF }));
   bulb.position.y = -0.09; g2.add(bulb);
   g2.position.set(x, y, z); scene.add(g2);
   return g2;
 }
-ROOMS.forEach(r => { pendant(r.x - 1.9, -3.3, 2.45, 0xF2F2F4); pendant(r.x + 1.9, -3.3, 2.45, 0xF2F2F4); });
-pendant(0, 2.9, 2.45, 0xF2F2F4);
-pendant(0, -9.3, 2.55, 0xF2F2F4);
+ROOMS.forEach(r => { pendant(r.x - 1.9, -3.3, 2.75, 0xF2F2F4); pendant(r.x + 1.9, -3.3, 2.75, 0xF2F2F4); });
+pendant(0, 2.9, 2.75, 0xF2F2F4);
 
 const glassM = new THREE.MeshLambertMaterial({ color:0xCFE0E6, transparent:true, opacity:0.20, side:THREE.DoubleSide });
 [-3.95, 3.95].forEach(gx => {
@@ -661,7 +672,7 @@ function plant(x, z){
 plant(-11.6, -6.9); plant(11.6, -6.9); plant(11.6, 1.2); plant(-11.6, 1.2);
 
 /* ---------- الدعم ---------- */
-const supRug = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 3.4), mat(0xE7DEEC));
+const supRug = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 3.4), mat(0xDBCEE4));
 supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 2.9); scene.add(supRug);
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
@@ -677,9 +688,9 @@ addPerson(TOP[0], 0, -9.3, 0x3B4A6B);
 
 /* أوضة المؤسس — أكبر أوضة في المكتب، في الضهر، ومش بتحجب التيم */
 const officeWall = mat(0xE8E9EC);
-const rugBig = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 5.6), mat(0xD6CBB8));
+const rugBig = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 5.6), mat(0xE3E6EA));
 rugBig.rotation.x = -Math.PI/2; rugBig.position.set(0, 0.014, -13.6); scene.add(rugBig);
-const rugTrim = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 4.4), mat(0xC6B9A2));
+const rugTrim = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 4.4), mat(0xD3D7DD));
 rugTrim.rotation.x = -Math.PI/2; rugTrim.position.set(0, 0.02, -13.6); scene.add(rugTrim);
 // حيطة ورا + حيطة على كل جنب
 scene.add(box(11.2, 3.1, 0.24, 0, 0, 1.55, -16.4, officeWall));
@@ -689,23 +700,24 @@ scene.add(box(0.24, 2.4, 5.6, 0,  5.6, 1.2, -13.6, officeWall));
 scene.add(box(0.26, 1.1, 0.26, 0, -4.2, 0.55, -10.95, officeWall));
 scene.add(box(0.26, 1.1, 0.26, 0,  4.2, 0.55, -10.95, officeWall));
 // منصة عالية للمؤسس — عشان يبان إنه الرئيس من أول نظرة
-const daisM = mat(0xCBB894);
+const daisM = mat(0xD7DBE0);
 // المنصة: كتلة واحدة سميكة بدرجة واحدة قدامها
 scene.add(box(6.4, 0.32, 3.9, 0, 0, 0.16, -14.35, daisM));
 scene.add(box(6.4, 0.16, 0.60, 0, 0, 0.08, -12.10, daisM));
 const bossLight = new THREE.PointLight(0xFFE9BE, 0.55, 12, 1.6);
 bossLight.position.set(0, 5.4, -14.0); scene.add(bossLight);
 // لافتة ذهبية على الحيطة اللي وراه
-scene.add(box(3.4, 0.62, 0.09, 0, -3.35, 2.25, -16.25, mat(0xC9A55E)));
-scene.add(box(3.1, 0.46, 0.06, 0, -3.35, 2.25, -16.18, mat(0x7A5A28)));
+scene.add(box(3.2, 0.58, 0.09, 0, -3.7, 2.55, -16.25, mat(0xC9A55E)));
+scene.add(box(2.9, 0.42, 0.06, 0, -3.7, 2.55, -16.18, mat(0x7A5A28)));
 
 // مكتب المؤسس — أكبر مكتب في المكتب
 const bigDesk = makeDesk(0x2B2723, false, true);
 bigDesk.scale.setScalar(2.8);
-bigDesk.position.set(0, 0.38, -14.1); scene.add(bigDesk);
+bigDesk.position.set(0, 0.32, -14.1); scene.add(bigDesk);
+bigDesk.add(box(1.44, 0.58, 0.05, 0, 0, 0.42, 0.265, mat(0xE4E6E9)));
 const bigChair = makeChair(0x2B2723, false);
 bigChair.scale.setScalar(3.5);
-bigChair.position.set(0, 0.38, -15.05); scene.add(bigChair);
+bigChair.position.set(0, 0.32, -15.05); scene.add(bigChair);
 // لوحة الاسم على المكتب
 const pcv = document.createElement('canvas'); pcv.width = 320; pcv.height = 112;
 const pctx = pcv.getContext('2d');
@@ -716,6 +728,9 @@ pctx.fillText('حسن أحمد', 160, 58);
 const ptex = new THREE.CanvasTexture(pcv);
 const plateSide = mat(0xC9A55E);
 const plateFront = new THREE.MeshLambertMaterial({ map: ptex });
+const bossShadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2),
+  new THREE.MeshBasicMaterial({ color:0x2E2B26, transparent:true, opacity:0.09 }));
+bossShadow.rotation.x = -Math.PI/2; bossShadow.position.set(0, 0.331, -14.25); scene.add(bossShadow);
 const plate = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.34, 0.05),
   [plateSide, plateSide, plateSide, plateSide, plateFront, plateSide]);
 plate.position.set(0, 2.70, -13.34); plate.rotation.x = -0.12; scene.add(plate);
@@ -743,7 +758,7 @@ pot.position.set(-4.7, 0.16, -11.6); scene.add(pot);
   const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), mat(0x5C7A5A));
   leaf.position.set(-4.7+dx, dy, -11.6+dz); leaf.scale.y = 1.3; scene.add(leaf);
 });
-addPerson(TOP[1], 0, -14.62, 0x2B2723, { figScale: 3.2, deskScale: 0, y: 0.38, lblY: 1.34 });
+addPerson(TOP[1], 0, -14.62, 0x2B2723, { figScale: 3.2, deskScale: 0, y: 0.26, lblY: 1.34 });
 const bossLabel = document.createElement('div');
 bossLabel.className = 'lbl';
 bossLabel.style.background = 'transparent';
@@ -753,7 +768,7 @@ bossLabel.style.fontSize = '16px';
 bossLabel.style.fontWeight = '700';
 bossLabel.textContent = 'مكتب المؤسس';
 const bossO = new CSS2DObject(bossLabel);
-bossO.position.set(-3.35, 2.25, -16.1);
+bossO.position.set(-3.7, 2.55, -16.1);
 scene.add(bossO);
 
 /* ---------- البوابة ---------- */
