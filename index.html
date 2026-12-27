@@ -164,8 +164,8 @@ const GATE = { id:'mona', name:'منى حجازي', role:'البوابة', prop:
 
 /* ---------- الأساس ---------- */
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xE9E0D0);
-scene.fog = new THREE.Fog(0xEFE7D8, innerWidth < 700 ? 60 : 30, innerWidth < 700 ? 130 : 58);
+scene.background = new THREE.Color(0xF3F4F6);
+scene.fog = new THREE.Fog(0xF3F4F6, innerWidth < 700 ? 60 : 30, innerWidth < 700 ? 130 : 58);
 
 const small = innerWidth < 700;
 const camera = new THREE.PerspectiveCamera(small ? 62 : 45, innerWidth/innerHeight, 0.1, 200);
@@ -238,7 +238,7 @@ function makeFigureSpec(S, accent){
   const sw = S.sw || 1;                // عرض الكتف
   const tw = S.tw || 1;                // عرض الجسم
   const skinM = MAT(S.skin);
-  const shirtM = MAT(S.shirt || accent);
+  const shirtM = MAT(S.suit ? (S.suitC || 0x333B4A) : (S.shirt || accent));
   const hairM = MAT(S.hairC || 0x2A2320);
   const dark = MAT(0x2F2A26);
 
@@ -365,7 +365,33 @@ function makeFigureSpec(S, accent){
     const t = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.04), MAT(S.tie));
     t.position.set(0, 0.66*h, 0.175); g.add(t);
   }
-  if (S.vest){
+  if (S.suit){
+    const jm = MAT(S.suitC || 0x333B4A);
+    const sm = MAT(S.shirtC || 0xF2F0EA);
+    // قميص فاتح في نص الصدر
+    const shp = new THREE.Mesh(new THREE.BoxGeometry(0.13*sw, 0.44*h, 0.11), sm);
+    shp.position.set(0, 0.60*h, 0.135); g.add(shp);
+    // جناب الجاكيت
+    [-1, 1].forEach(sx => {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.115*sw, 0.52*h, 0.30), jm);
+      p.position.set(sx*0.135*sw, 0.585*h, 0.0); g.add(p);
+    });
+    // لافيال الجاكيت
+    [-1, 1].forEach(sx => {
+      const lp = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.21, 0.05), jm);
+      lp.position.set(sx*0.052, 0.735*h, 0.152); lp.rotation.z = sx*0.42; g.add(lp);
+    });
+    // كرافاتة
+    if (S.tie){
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.04), MAT(S.tie));
+      t.position.set(0, 0.635*h, 0.195); g.add(t);
+    }
+    // منديل جيب
+    if (S.pocket){
+      const pk = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.03), MAT(S.pocketC || 0xE8DCC0));
+      pk.position.set(0.12*sw, 0.70*h, 0.172); pk.rotation.z = 0.22; g.add(pk);
+    }
+  } else if (S.vest){
     const vm = MAT(S.vest);
     [-1, 1].forEach(sx => {
       const v = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.42, 0.26), vm);
@@ -398,8 +424,8 @@ const SPECS = {
   sherif:    { h:0.93, sw:0.90, tw:0.90, skin:0xE9C29C, hair:'bald', collar:true, glasses:'round', head:0.95, mouth:'small' },
   d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03, mouth:'line' },
   khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04, mouth:'smile' },
-  yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown' },
-  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x2B3A5A, head:1.02, headLong:0.05, mouth:'smile' },
+  yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown', suit:true, suitC:0x39414F, shirtC:0xF1EEE6, pocket:true, pocketC:0xE6DCC6 },
+  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x1C2230, shirtC:0xF7F5EF, pocket:true, pocketC:0xE8DCC0 },
 
   /* ---- الموظفات — كلهم بالحجاب، وكل واحدة لون وستايل حجاب مختلف ---- */
   mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98, mouth:'small' },
@@ -415,21 +441,21 @@ const BOX = new THREE.BoxGeometry(1,1,1);
 const box = (w,h,d,c,x,y,z,m) => { const b = new THREE.Mesh(BOX, m || mat(c)); b.scale.set(w,h,d); b.position.set(x,y,z); return b; };
 
 /* ---------- الأرض والحيطان ---------- */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 26), mat(0xF4EDDF));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 26), mat(0xE9EBEF));
 floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -4.1);
 scene.add(floor);
 
-const wallM = mat(0xE9DFCC);
+const wallM = mat(0xEDEEF1);
 function wall(w,d,x,z){ const m = box(w,0.42,d,0,x,0.21,z,wallM); scene.add(m); }
 wall(27,0.35,0,-17.0); wall(27,0.35,0,8.9); wall(0.35,26,-14.2,-4.1); wall(0.35,26,13.4,-4.1);
-const backWall = box(17,1.4,0.3,0,0,0.7,-16.8, mat(0xEDE2CE)); scene.add(backWall);
+const backWall = box(17,1.4,0.3,0,0,0.7,-16.8, mat(0xF0F1F4)); scene.add(backWall);
 
 /* ---------- أدوات ---------- */
 function makeDesk(accent, noagent, noScreen){
   const g = new THREE.Group();
-  const wood = mat(noagent ? 0xD8D2C6 : 0xD9C39C);
-  const edge = mat(noagent ? 0xC6C0B4 : 0xC2A87E);
-  const metal = mat(0x9C958C);
+  const wood = mat(noagent ? 0xF2F2F0 : 0xF6F6F4);
+  const edge = mat(noagent ? 0xE0E1E4 : 0xDDDEE1);
+  const metal = mat(0xB4B8BE);
   const dark = mat(0x33302C);
   g.add(box(1.52,0.055,0.70,0,0,0.74,0,wood));                 // السطح
   g.add(box(1.52,0.09,0.035,0,0,0.685,0.335,edge));            // الحرف القدامي
@@ -441,7 +467,7 @@ function makeDesk(accent, noagent, noScreen){
   if (noScreen){ g.add(box(0.34,0.018,0.14,0,0.14,0.775,0.14,mat(0x4A453F))); g.add(box(0.26,0.012,0.20,0,0.50,0.772,0.02,mat(0xFBF6EA))); return g; }
   g.add(box(0.30,0.025,0.20,0,mx,0.775,-0.10,dark));           // قاعدة الشاشة
   g.add(box(0.05,0.14,0.05,0,mx,0.82,-0.10,dark));             // عمود
-  const scr = box(0.50,0.30,0.035,0,mx,0.99,-0.10,dark);       // الشاشة
+  const scr = box(0.60,0.35,0.035,0,mx,1.00,-0.10,dark);       // الشاشة
   scr.rotation.y = 0.55; g.add(scr);
   const face = box(0.44,0.25,0.012,0,mx,0.99,-0.083,mat(noagent ? 0xA9A29A : 0x54697E));
   face.rotation.y = 0.55; g.add(face);
@@ -602,6 +628,38 @@ ROOMS.forEach(room => {
   });
 });
 
+
+/* ---------- لمسات مودرن: لمبات معلّقة، بارتشنات زجاج، نباتات ---------- */
+function pendant(x, z, y, col){
+  const g2 = new THREE.Group();
+  g2.add(box(0.025, 1.1, 0.025, 0, 0, 0.55, 0, mat(0x9AA0A8)));
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.40, 0.28, 16, 1, true), mat(col));
+  shade.position.y = 0.0; g2.add(shade);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0xFFF6DF }));
+  bulb.position.y = -0.09; g2.add(bulb);
+  g2.position.set(x, y, z); scene.add(g2);
+  return g2;
+}
+ROOMS.forEach(r => { pendant(r.x - 1.9, -3.3, 2.45, 0xF2F2F4); pendant(r.x + 1.9, -3.3, 2.45, 0xF2F2F4); });
+pendant(0, 2.9, 2.45, 0xF2F2F4);
+pendant(0, -9.3, 2.55, 0xF2F2F4);
+
+const glassM = new THREE.MeshLambertMaterial({ color:0xCFE0E6, transparent:true, opacity:0.20, side:THREE.DoubleSide });
+[-3.95, 3.95].forEach(gx => {
+  scene.add(box(0.035, 1.35, 6.6, 0, gx, 0.68, -3.3, glassM));
+  scene.add(box(0.07, 1.45, 0.07, 0, gx, 0.72, -6.55, mat(0xB4B8BE)));
+  scene.add(box(0.07, 1.45, 0.07, 0, gx, 0.72, -0.05, mat(0xB4B8BE)));
+});
+function plant(x, z){
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.15, 0.34, 12), mat(0xD9DADF));
+  p.position.set(x, 0.17, z); scene.add(p);
+  [[0,0.62,0,0.30],[0.16,0.55,0.10,0.22],[-0.16,0.58,-0.08,0.20]].forEach(([dx,dy,dz,r]) => {
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), mat(0x6F8F6A));
+    leaf.position.set(x + dx, dy, z + dz); leaf.scale.y = 1.25; scene.add(leaf);
+  });
+}
+plant(-11.6, -6.9); plant(11.6, -6.9); plant(11.6, 1.2); plant(-11.6, 1.2);
+
 /* ---------- الدعم ---------- */
 const supRug = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 3.4), mat(0xE7DEEC));
 supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 2.9); scene.add(supRug);
@@ -618,7 +676,7 @@ SUPPORT.forEach((p, i) => {
 addPerson(TOP[0], 0, -9.3, 0x3B4A6B);
 
 /* أوضة المؤسس — أكبر أوضة في المكتب، في الضهر، ومش بتحجب التيم */
-const officeWall = mat(0xDCCFB8);
+const officeWall = mat(0xE8E9EC);
 const rugBig = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 5.6), mat(0xD6CBB8));
 rugBig.rotation.x = -Math.PI/2; rugBig.position.set(0, 0.014, -13.6); scene.add(rugBig);
 const rugTrim = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 4.4), mat(0xC6B9A2));
