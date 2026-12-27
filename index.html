@@ -12,8 +12,8 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#EFE7D8;color:var(--ink);
     font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;-webkit-font-smoothing:antialiased}
-  #scene{position:fixed;inset:0}
-  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  #scene{position:fixed;left:0;right:0;bottom:0;top:var(--push,0px)}
+  #labels{position:fixed;left:0;right:0;bottom:0;top:var(--push,0px);pointer-events:none;overflow:hidden}
   .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;line-height:1.2;color:#2B2723;
     background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:8px;padding:2px 8px 3px;
     box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translateY(-2px);
@@ -190,7 +190,9 @@ controls.maxPolarAngle = 1.32;
 controls.rotateSpeed = 0.6;
 
 function fitView(){
-  const aspect = innerWidth / innerHeight;
+  const vw = (renderer && renderer.domElement && renderer.domElement.clientWidth) || innerWidth;
+  const vh = (renderer && renderer.domElement && renderer.domElement.clientHeight) || innerHeight;
+  const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
   const halfW = small ? 12.8 : 14.8, halfD = small ? 13.4 : 13.9;
@@ -610,11 +612,10 @@ scene.add(box(0.24, 2.4, 5.6, 0,  5.6, 1.2, -13.6, officeWall));
 scene.add(box(0.26, 1.1, 0.26, 0, -4.2, 0.55, -10.95, officeWall));
 scene.add(box(0.26, 1.1, 0.26, 0,  4.2, 0.55, -10.95, officeWall));
 // منصة عالية للمؤسس — عشان يبان إنه الرئيس من أول نظرة
-const daisM = mat(0xD8C9AE);
-scene.add(box(6.6, 0.18, 4.2, 0, 0, 0.09, -14.3, daisM));
-scene.add(box(5.8, 0.20, 3.5, 0, 0, 0.28, -14.4, mat(0xCFBE9F)));
-scene.add(box(6.6, 0.05, 0.10, 0, 0, 0.19, -12.19, mat(0xC9A55E)));
-scene.add(box(5.8, 0.05, 0.10, 0, 0, 0.39, -12.64, mat(0xC9A55E)));
+const daisM = mat(0xCBB894);
+// المنصة: كتلة واحدة سميكة بدرجة واحدة قدامها
+scene.add(box(6.4, 0.32, 3.9, 0, 0, 0.16, -14.35, daisM));
+scene.add(box(6.4, 0.16, 0.60, 0, 0, 0.08, -12.10, daisM));
 const bossLight = new THREE.PointLight(0xFFE9BE, 0.55, 12, 1.6);
 bossLight.position.set(0, 5.4, -14.0); scene.add(bossLight);
 // لافتة ذهبية على الحيطة اللي وراه
@@ -629,8 +630,19 @@ const bigChair = makeChair(0x2B2723, false);
 bigChair.scale.setScalar(3.5);
 bigChair.position.set(0, 0.38, -15.05); scene.add(bigChair);
 // لوحة الاسم على المكتب
-const plate = box(1.15, 0.17, 0.05, 0, 0, 1.32, -13.68, mat(0xC9A55E));
-plate.rotation.x = -0.35; scene.add(plate);
+const pcv = document.createElement('canvas'); pcv.width = 320; pcv.height = 112;
+const pctx = pcv.getContext('2d');
+pctx.fillStyle = '#7A5A28'; pctx.fillRect(0, 0, 320, 112);
+pctx.fillStyle = '#F3DCA6'; pctx.font = 'bold 44px sans-serif';
+pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
+pctx.fillText('حسن أحمد', 160, 58);
+const ptex = new THREE.CanvasTexture(pcv);
+const plateSide = mat(0xC9A55E);
+const plateFront = new THREE.MeshLambertMaterial({ map: ptex });
+const plate = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.34, 0.05),
+  [plateSide, plateSide, plateSide, plateSide, plateFront, plateSide]);
+plate.position.set(0, 2.70, -13.34); plate.rotation.x = -0.12; scene.add(plate);
+scene.add(box(0.30, 0.05, 0.30, 0, 0, 2.555, -13.34, plateSide));
 // رف كتب ورا
 const shelf = box(2.6, 1.15, 0.34, 0, -3.5, 0.58, -16.1, mat(0xB99C74)); scene.add(shelf);
 [0.25, 0.55, 0.85].forEach(y => { for (let i=0;i<9;i++){
@@ -813,7 +825,8 @@ function apply(d){
   if (mins > STALE_MIN){
     el.classList.add('stale'); banner.hidden = false;
     banner.textContent = 'البيانات قديمة: آخر تحديث كان ' + fmtAgo(iso) + '. اللي تحت مش لحظة دلوقتي.';
-  } else { el.classList.remove('stale'); banner.hidden = true; }
+    layoutScene();
+  } else { el.classList.remove('stale'); banner.hidden = true; layoutScene(); }
   if (selected) setSelected(selected);
 }
 
@@ -871,12 +884,17 @@ function animate(){
   labelRenderer.render(scene, camera);
 }
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  labelRenderer.setSize(innerWidth, innerHeight);
+function layoutScene(){
+  const bn = document.getElementById('banner');
+  const push = (bn && !bn.hidden) ? Math.max(0, Math.round(bn.getBoundingClientRect().bottom) + 6) : 0;
+  document.documentElement.style.setProperty('--push', push + 'px');
+  const vw = innerWidth, vh = Math.max(180, innerHeight - push);
+  camera.aspect = vw / vh; camera.updateProjectionMatrix();
+  renderer.setSize(vw, vh);
+  labelRenderer.setSize(vw, vh);
   fitView();
-});
+}
+addEventListener('resize', layoutScene);
 
 /* ---------- تشغيل ---------- */
 try {
