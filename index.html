@@ -412,17 +412,33 @@ function makeFigureSpec(S, accent){
   /* دراعات */
   let l, r;
   if (S.deskHands){
-    // قاعد على المكتب: دراع مايل لقدام، ساعد مستوي على السطح، وإيد باينة
+    // دراع واحد متصل: كتف → كوع → ساعد على المكتب → إيد (كم واحد متصل + يد بلون البشرة)
     const sleeveM = S.suit ? MAT(S.suitC || 0x333B4A) : shirtM;
-    const hy = (S.handY != null ? S.handY : 0.70);
-    const hz = (S.handZ != null ? S.handZ : 0.30);
+    const seg = (a, b, w, mm) => {
+      const dir = new THREE.Vector3().subVectors(b, a);
+      const len = dir.length();
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, len + w*0.5, w), mm);
+      m.position.copy(a).addScaledVector(dir, 0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize());
+      g.add(m);
+      return m;
+    };
+    const hy = (S.handY != null ? S.handY : 0.73);
+    const hz = (S.handZ != null ? S.handZ : 0.28);
     [-1, 1].forEach(sx => {
-      const u = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.32, 0.088), sleeveM);
-      u.position.set(sx*0.185*sw, 0.70*h, 0.05); u.rotation.x = -0.85; g.add(u);
-      const f = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.072, 0.36), sleeveM);
-      f.position.set(sx*0.185*sw, hy, hz - 0.10); g.add(f);
-      const hd = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.052, 0.13), skinM);
-      hd.position.set(sx*0.185*sw, hy - 0.005, hz + 0.15); g.add(hd);
+      const X = sx*0.185*sw;
+      const S0 = new THREE.Vector3(X*0.80, 0.800*h, 0.01);   // جوه الكتف
+      const E  = new THREE.Vector3(X*1.08, 0.605*h, 0.20);   // كوع
+      const W  = new THREE.Vector3(X*0.96, hy + 0.02, hz);   // رسغ على السطح
+      seg(S0, E, 0.096, sleeveM);
+      seg(E, W, 0.096, sleeveM);
+      const el = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 6), sleeveM);
+      el.position.copy(E); g.add(el);
+      const cuff = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.026, 0.10), sleeveM);
+      cuff.position.set(W.x, W.y - 0.01, W.z + 0.01); g.add(cuff);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.050, 10, 8), skinM);
+      hd.scale.set(1.0, 0.46, 1.85);
+      hd.position.set(W.x, hy - 0.012, hz + 0.125); g.add(hd);
     });
     const dummy = new THREE.Mesh(new THREE.BoxGeometry(0.001,0.001,0.001), sleeveM);
     dummy.visible = false; g.add(dummy); l = dummy; r = dummy;
@@ -453,7 +469,7 @@ const SPECS = {
   d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03, mouth:'line' },
   khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04, mouth:'smile' },
   yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown', suit:true, suitC:0x39414F, shirtC:0xF1EEE6, pocket:true, pocketC:0xE6DCC6 },
-  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x2B3550, shirtC:0xF9F7F2, pocket:true, pocketC:0xE8DCC0, deskHands:true, handY:0.71, handZ:0.30 },
+  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x2B3550, shirtC:0xF9F7F2, pocket:true, pocketC:0xE8DCC0, deskHands:true, handY:0.73, handZ:0.26 },
 
   /* ---- الموظفات — كلهم بالحجاب، وكل واحدة لون وستايل حجاب مختلف ---- */
   mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98, mouth:'small' },
