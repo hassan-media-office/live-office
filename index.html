@@ -180,7 +180,7 @@ const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labe
 labelRenderer.setSize(innerWidth, innerHeight);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.4, -4.3);
+controls.target.set(2.6, 0.4, -4.3);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false;
 controls.minDistance = small ? 9 : 7;
@@ -195,7 +195,7 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 13.6 : 14.60, halfD = small ? 12.4 : 11.4;
+  const halfW = small ? 15.6 : 16.40, halfD = small ? 12.2 : 11.40;
   const pitch = THREE.MathUtils.degToRad(small ? 62 : 46);
   const dH = halfW / tanH;
   const dV = (halfD * Math.cos(pitch) + 2.5) / tanV;
@@ -774,21 +774,18 @@ bigDesk.add(box(1.44, 0.58, 0.05, 0, 0, 0.42, 0.265, mat(0xE4E6E9)));
 const lapM = mat(0x33373E), lapScr = mat(0x9DB4C6), lapKey = mat(0x5A6069);
 // لاب توب مفتوح: دكة فيها كيبورد + شاشة واقفة مايلة لورا
 const LX = -0.36;
-bigDesk.add(box(0.44,0.022,0.32, 0, LX, 0.780, 0.03, lapM));            // دكة اللاب توب
-for (let r=0;r<4;r++) for (let c=0;c<11;c++)                            // مفاتيح باينة
-  bigDesk.add(box(0.028,0.010,0.022, 0, LX-0.165+c*0.033, 0.793, -0.045+r*0.031, lapKey));
-bigDesk.add(box(0.12,0.008,0.07, 0, LX, 0.791, 0.115, lapKey));         // ماوس باد
-bigDesk.add(box(0.44,0.026,0.026, 0, LX, 0.788, -0.135, mat(0x22252A))); // مفصلات
-const lapHingeY = 0.792, lapHingeZ = -0.135, lapAng = -0.34, lapH = 0.30;
+bigDesk.add(box(0.26,0.014,0.19, 0, LX, 0.776, 0.02, lapM));            // دكة اللاب توب
+bigDesk.add(box(0.19,0.004,0.07, 0, LX, 0.784, 0.045, lapKey));          // الكيبورد
+bigDesk.add(box(0.06,0.005,0.04, 0, LX, 0.783, -0.045, lapKey));         // ماوس باد
+bigDesk.add(box(0.26,0.018,0.018, 0, LX, 0.786, -0.086, mat(0x22252A))); // مفصلات
+const lapHingeY = 0.789, lapHingeZ = -0.086, lapAng = -0.34, lapH = 0.175;
 const lapCY = lapHingeY + (lapH/2)*Math.cos(lapAng), lapCZ = lapHingeZ - (lapH/2)*Math.sin(lapAng);
-const lapLid = box(0.44,lapH,0.018, 0, LX, lapCY, lapCZ, lapM); lapLid.rotation.x = lapAng; bigDesk.add(lapLid);
-const lapFace = box(0.39,lapH-0.06,0.008, 0, LX, lapCY, lapCZ+0.014, lapScr); lapFace.rotation.x = lapAng; bigDesk.add(lapFace);
-// كيبورد وماوس وورق على مكتب المؤسس
-bigDesk.add(box(0.34,0.020,0.12, 0, 0.02, 0.778, 0.13, mat(0x33302C)));
-bigDesk.add(box(0.055,0.026,0.09, 0, 0.26, 0.780, 0.12, mat(0x33302C)));
-bigDesk.add(box(0.18,0.012,0.14, 0, 0.42, 0.776, 0.00, mat(0xEDEAE3)));
+const lapLid = box(0.26,lapH,0.012, 0, LX, lapCY, lapCZ, lapM); lapLid.rotation.x = lapAng; bigDesk.add(lapLid);
+const lapFace = box(0.22,lapH-0.035,0.006, 0, LX, lapCY, lapCZ+0.009, lapScr); lapFace.rotation.x = lapAng; bigDesk.add(lapFace);
+// ورق وكوباية على مكتب المؤسس
+bigDesk.add(box(0.13,0.010,0.10, 0, 0.16, 0.774, 0.06, mat(0xEDEAE3)));
 const bossCup = new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.036,0.10,10), mat(0xC9A55E));
-bossCup.position.set(0.56,0.818,0.16); bigDesk.add(bossCup);
+bossCup.position.set(0.34,0.800,0.16); bigDesk.add(bossCup);
 const bigChair = makeChair(0x2B2723, false);
 bigChair.scale.setScalar(3.5);
 bigChair.position.set(0, 0.32, -15.45); scene.add(bigChair);
@@ -806,10 +803,10 @@ const plateFront = new THREE.MeshLambertMaterial({ map: ptex });
 const bossShadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2),
   new THREE.MeshBasicMaterial({ color:0x2E2B26, transparent:true, opacity:0.09 }));
 bossShadow.rotation.x = -Math.PI/2; bossShadow.position.set(0, 0.331, -14.25); scene.add(bossShadow);
-const plate = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.52, 0.06),
+const plate = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.17, 0.035),
   [plateSide, plateSide, plateSide, plateSide, plateFront, plateSide]);
-plate.position.set(-1.25, 2.70, -13.24); plate.rotation.x = -0.14; scene.add(plate);
-scene.add(box(0.44, 0.06, 0.34, 0, -1.25, 2.42, -13.24, plateSide));
+plate.position.set(2.30, 2.66, -13.30); plate.rotation.x = -0.26; plate.rotation.y = -0.18; scene.add(plate);
+scene.add(box(0.30, 0.035, 0.14, 0, 2.30, 2.44, -13.30, plateSide));
 // رف كتب ورا
 // مكتبة بعرض الحيطة كلها ورا مكتب المؤسس
 const bcW = 9.6, bcH = 2.72, bcM = mat(0xB99C74), bcIn = mat(0x8E7550);
@@ -908,13 +905,19 @@ scene.add(box(3.98, 1.45, 0.16, 0, -7.72, 0.72, -12.86, officeWall));
 scene.add(box(0.03, 1.15, 3.40, 0, -9.61, 0.60, -14.55, mat(0xE4EDF0)));
 scene.add(box(3.90, 1.15, 0.03, 0, -7.72, 0.60, -16.15, mat(0xE4EDF0)));
 // الباب: فتحة + قويم واضح + ضرفة مفتوحة على أوضته
-scene.add(box(0.34, 2.18, 0.10, 0, -5.60, 1.09, -15.14, mat(0xFBFAF6)));
-scene.add(box(0.34, 2.18, 0.10, 0, -5.60, 1.09, -13.76, mat(0xFBFAF6)));
-scene.add(box(0.34, 0.14, 1.50, 0, -5.60, 2.11, -14.45, mat(0xFBFAF6)));
-scene.add(box(0.10, 2.02, 1.10, 0, -5.60, 1.01, -14.45, mat(0xA9AEB4)));
-const doorLeaf = box(0.06, 1.98, 1.06, 0, -5.16, 1.02, -14.72, mat(0xB98E5F));
-doorLeaf.rotation.y = 1.02; scene.add(doorLeaf);
-scene.add(box(0.07, 0.05, 0.18, 0, -4.78, 1.02, -14.44, frameM));
+const drM = mat(0xFBFAF6);
+scene.add(box(0.36, 2.22, 0.18, 0, -5.60, 1.11, -15.20, drM));   // قايم الباب
+scene.add(box(0.36, 2.22, 0.18, 0, -5.60, 1.11, -13.70, drM));
+scene.add(box(0.36, 0.18, 1.68, 0, -5.60, 2.14, -14.45, drM));   // عتبة فوق
+scene.add(box(0.34, 0.025, 1.44, 0, -5.60, 0.014, -14.45, stoneL));
+scene.add(box(0.06, 2.06, 1.30, 0, -5.60, 1.03, -14.45, mat(0x8E9499)));  // الفتحة
+const doorLeaf = box(1.00, 1.96, 0.045, 0, -6.10, 1.00, -15.02, mat(0xB98E5F));
+scene.add(doorLeaf);
+scene.add(box(0.78, 1.68, 0.012, 0, -6.10, 1.00, -14.996, mat(0xA87F52)));
+scene.add(box(0.78, 1.68, 0.012, 0, -6.10, 1.00, -15.044, mat(0xA87F52)));
+scene.add(box(0.09, 0.05, 0.05, 0, -6.52, 1.02, -14.99, frameM));          // إيد الباب
+scene.add(box(0.05, 0.10, 0.03, 0, -5.62, 1.58, -15.02, steelM));          // مفصلة
+scene.add(box(0.05, 0.10, 0.03, 0, -5.62, 0.48, -15.02, steelM));
 // مرحاض: حوض + تانك + غطا
 const wcM = mat(0xF7F7F5);
 const wcBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.15, 0.36, 14), wcM);
@@ -969,9 +972,13 @@ scene.add(box(0.40, 0.03, 0.03, 0, -10.45, 0.74, -15.52, steelM));
   b.position.set(bx, 0.93, bz); scene.add(b);
 });
 // تلاجة قايمة
-scene.add(box(0.78, 1.90, 0.72, 0, -12.95, 0.95, -12.55, mat(0xEDEFF1)));
-scene.add(box(0.03, 0.84, 0.03, 0, -12.58, 1.40, -12.55, mat(0xA9AEB4)));
-scene.add(box(0.03, 0.58, 0.03, 0, -12.58, 0.62, -12.55, mat(0xA9AEB4)));
+scene.add(box(0.72, 1.95, 0.88, 0, -13.05, 0.975, -14.45, mat(0xE9EDF0)));
+scene.add(box(0.03, 0.80, 0.04, 0, -12.68, 1.44, -14.20, mat(0x9AA0A8)));
+scene.add(box(0.03, 0.52, 0.04, 0, -12.68, 0.66, -14.20, mat(0x9AA0A8)));
+scene.add(box(0.03, 0.03, 0.86, 0, -12.68, 1.00, -14.45, mat(0xD7DBE0)));
+// شفاط فوق البوتاجاز
+scene.add(box(0.74, 0.22, 0.50, 0, -10.45, 1.86, -15.86, mat(0xC9CDD3)));
+scene.add(box(0.26, 0.70, 0.26, 0, -10.45, 2.28, -15.86, mat(0xC9CDD3)));
 const kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.12,0.20,10), steelM);
 kettle.position.set(-11.35,1.02,-15.95); scene.add(kettle);
 scene.add(box(0.30,0.03,0.22, 0, -11.90, 0.94, -15.78, mat(0xC8A87A)));
@@ -981,15 +988,14 @@ const poolGlassM = new THREE.MeshLambertMaterial({ color:0xD9EDF4, transparent:t
 const mullM = mat(0xBFC4CB);
 const gz0 = -16.2, gz1 = 8.4, gH = 2.20, gY = 1.52;
 scene.add(box(0.05, gH, gz1-gz0, 0, 13.50, gY, (gz0+gz1)/2, poolGlassM));
-for (let z = gz0; z <= gz1 + 0.01; z += 2.60) scene.add(box(0.07, gH+0.04, 0.07, 0, 13.50, gY, z, mullM));
-scene.add(box(0.06, 0.05, gz1-gz0, 0, 13.50, 1.10, (gz0+gz1)/2, mullM));
-scene.add(box(0.07, 0.06, gz1-gz0, 0, 13.50, gY+gH/2, (gz0+gz1)/2, mullM));
-scene.add(box(0.07, 0.05, gz1-gz0, 0, 13.50, gY-gH/2, (gz0+gz1)/2, mullM));
+scene.add(box(0.22, 0.10, gz1-gz0, 0, 13.50, 0.05, (gz0+gz1)/2, mullM));      // سيل أسفل الزجاج
+scene.add(box(0.22, 0.10, gz1-gz0, 0, 13.50, gY+gH/2, (gz0+gz1)/2, mullM));  // كاب فوق الزجاج
+
 
 /* ===== تراس + حمام سباحة + نافورة (بره الزجاج) ===== */
-const poolW = 4.1, poolL = 8.2, poolX = 15.95, poolZ = -7.40;
-const deck = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 24.4), stoneM);
-deck.rotation.x = -Math.PI/2; deck.position.set(poolX + 0.10, 0.006, -4.1); scene.add(deck);
+const poolW = 3.9, poolL = 8.0, poolX = 15.50, poolZ = -7.40;
+const deck = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 24.4), stoneM);
+deck.rotation.x = -Math.PI/2; deck.position.set(poolX + 0.25, 0.006, -4.1); scene.add(deck);
 const poolIn = new THREE.Mesh(new THREE.PlaneGeometry(poolW, poolL), mat(0x8FD0E6));
 poolIn.rotation.x = -Math.PI/2; poolIn.position.set(poolX, 0.020, poolZ); scene.add(poolIn);
 const water = new THREE.Mesh(new THREE.PlaneGeometry(poolW - 0.1, poolL - 0.1), waterM);
@@ -1000,21 +1006,21 @@ scene.add(box(0.22, 0.10, poolL + 0.44, 0, poolX - poolW/2 - 0.11, 0.05, poolZ, 
 scene.add(box(0.22, 0.10, poolL + 0.44, 0, poolX + poolW/2 + 0.11, 0.05, poolZ, stoneL));
 // نافورة: حوض سفلي + حوض أعلى أصغر + مية بتنزل
 const fnt = new THREE.Group(); fnt.position.set(poolX, 0.03, poolZ); scene.add(fnt);
-const fb = new THREE.Mesh(new THREE.CylinderGeometry(1.00, 1.12, 0.34, 20), stoneL); fb.position.y = 0.17; fnt.add(fb);
-const fbIn = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.06, 20), waterM); fbIn.position.y = 0.34; fnt.add(fbIn);
-const fcol = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 0.80, 14), stoneL); fcol.position.y = 0.74; fnt.add(fcol);
-const fu = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.40, 0.20, 18), stoneL); fu.position.y = 1.22; fnt.add(fu);
-const fuIn = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 0.05, 18), waterM); fuIn.position.y = 1.33; fnt.add(fuIn);
-const fallM = new THREE.MeshLambertMaterial({ color:0xD3F0FB, transparent:true, opacity:0.55, side:THREE.DoubleSide });
-const curtain = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.86, 0.86, 20, 1, true), fallM);
-curtain.position.y = 0.80; fnt.add(curtain);
-const splash = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.03, 20), new THREE.MeshBasicMaterial({ color:0xEAF7FC, transparent:true, opacity:0.55 }));
-splash.position.y = 0.375; fnt.add(splash);
-const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.50, 8), fallM); jet.position.y = 1.55; fnt.add(jet);
-const jetTop = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), new THREE.MeshBasicMaterial({ color:0xEAF7FC }));
-jetTop.position.y = 1.83; fnt.add(jetTop);
+const fb = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.65, 0.22, 24), stoneL); fb.position.y = 0.11; fnt.add(fb);
+const fbIn = new THREE.Mesh(new THREE.CylinderGeometry(1.44, 1.44, 0.05, 24), waterM); fbIn.position.y = 0.23; fnt.add(fbIn);
+const fcol = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.10, 0.82, 12), stoneL); fcol.position.y = 0.62; fnt.add(fcol);
+const fu = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.26, 0.16, 18), stoneL); fu.position.y = 1.02; fnt.add(fu);
+const fuIn = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.04, 18), waterM); fuIn.position.y = 1.10; fnt.add(fuIn);
+const fallM = new THREE.MeshLambertMaterial({ color:0xCFEDF9, transparent:true, opacity:0.30, side:THREE.DoubleSide });
+const curtain = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.45, 0.56, 20, 1, true), fallM);
+curtain.position.y = 0.76; fnt.add(curtain);
+const splash = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.60, 0.02, 24), new THREE.MeshBasicMaterial({ color:0xEAF7FC, transparent:true, opacity:0.40 }));
+splash.position.y = 0.255; fnt.add(splash);
+const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.022, 0.30, 8), fallM); jet.position.y = 1.30; fnt.add(jet);
+const jetTop = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ color:0xEAF7FC }));
+jetTop.position.y = 1.48; fnt.add(jetTop);
 // نباتات على التراس
-plant(18.45, 2.60); plant(14.15, 2.20);
+plant(18.05, 2.60); plant(14.05, 2.20);
 
 /* ===== ديكور حيطان: أشكال مجردة بدون أي نص ===== */
 scene.add(box(0.22, 2.25, 15.8, 0, -13.42, 1.12, -1.40, mat(0xEDEEF1)));
@@ -1067,10 +1073,12 @@ hallRugIn.rotation.x = -Math.PI/2; hallRugIn.position.set(-9.55, 0.018, -10.35);
 plant(-7.55, -12.10); plant(-9.05, -12.10);
 // كرسيين + طاولة صغيرة
 function armchair(x, z, col){
-  scene.add(box(0.64,0.12,0.62, 0, x, 0.36, z, mat(col)));
-  scene.add(box(0.64,0.52,0.10, 0, x, 0.62, z-0.26, mat(col)));
-  [[-0.25,-0.23],[0.25,-0.23],[-0.25,0.23],[0.25,0.23]].forEach(([dx,dz]) =>
-    scene.add(box(0.05,0.34,0.05, 0, x+dx, 0.17, z+dz, mat(0x8C867E))));
+  scene.add(box(0.62,0.26,0.60, 0, x, 0.36, z, mat(col)));            // القعدة
+  scene.add(box(0.62,0.56,0.12, 0, x, 0.60, z-0.26, mat(col)));        // الضهر
+  scene.add(box(0.10,0.44,0.60, 0, x-0.28, 0.50, z, mat(col)));        // مسند
+  scene.add(box(0.10,0.44,0.60, 0, x+0.28, 0.50, z, mat(col)));
+  [[-0.24,-0.24],[0.24,-0.24],[-0.24,0.24],[0.24,0.24]].forEach(([dx,dz]) =>
+    scene.add(box(0.06,0.24,0.06, 0, x+dx, 0.12, z+dz, mat(0x8C867E))));  // رجلين على الأرض
 }
 armchair(-11.40, -9.20, 0x8E9B8E); armchair(-10.10, -11.05, 0x8E9B8E);
 const cofT = new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.06,16), mat(0xC9A55E));
