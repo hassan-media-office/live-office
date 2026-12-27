@@ -276,8 +276,27 @@ function makeFigureSpec(S, accent){
     const b = new THREE.Mesh(new THREE.BoxGeometry(hs*0.30, hs*0.06, hs*0.08), browM);
     b.position.set(sx*hs*0.36, 1.02*h, fz*0.95); g.add(b);
   });
-  const nose = new THREE.Mesh(new THREE.BoxGeometry(hs*0.16, hs*0.24, hs*0.2), MAT(shade(S.skin, -0.12)));
-  nose.position.set(0, 0.975*h, fz); g.add(nose);
+  // منخير: نتوء صغير باين من بعيد
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(hs*0.13, 10, 8), MAT(shade(S.skin, -0.16)));
+  nose.scale.set(0.95, 1.15, 0.95); nose.position.set(0, 0.960*h, hs*0.93); g.add(nose);
+
+  // بوق: خط بسيط مقروء — لكل واحد شكل
+  const mouthM = MAT(0x7A4038);
+  const mt = S.mouth || 'line';
+  const my = 0.905*h, mz = hs*0.99;
+  if (mt === 'smile' || mt === 'grin'){
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(hs*(mt === 'grin' ? 0.30 : 0.24), hs*0.055, 6, 14, Math.PI*0.95), mouthM);
+    arc.rotation.z = Math.PI; arc.position.set(0, my + hs*0.10, mz); g.add(arc);
+  } else if (mt === 'small'){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(hs*0.24, hs*0.075, hs*0.07), mouthM);
+    m.position.set(0, my, mz); g.add(m);
+  } else if (mt === 'frown'){
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(hs*0.22, hs*0.05, 6, 14, Math.PI*0.9), mouthM);
+    arc.position.set(0, my - hs*0.08, mz); g.add(arc);
+  } else {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(hs*0.40, hs*0.065, hs*0.07), mouthM);
+    m.position.set(0, my, mz); g.add(m);
+  }
 
   /* دقن / شنب */
   if (S.beard){
@@ -368,28 +387,28 @@ function makeFigureSpec(S, accent){
 /* مواصفات الـ٢٠ شخص — كل واحد مختلف في البنية والطول والجلد والشعر/الحجاب والنظارة والدقن والهدوم */
 const SPECS = {
   /* ---- الرجالة ---- */
-  hisham:    { h:1.00, sw:1.02, tw:1.00, skin:0xE0B48C, hair:'short', hairC:0x241E1A, collar:true, tie:0x3E4B63, glasses:'square', headLong:0.04 },
-  pricing:   { h:0.97, sw:0.94, tw:0.96, skin:0xC98F63, hair:'short', hairC:0x1E1915, vest:0x3A3A3F, beard:'mustache', head:0.97 },
-  nader:     { h:1.05, sw:1.10, tw:1.08, skin:0xE6BE97, hair:'curly', hairC:0x1A1512, collar:true, beard:'full', beardC:0x1A1512, head:1.02 },
-  cover:     { h:1.02, sw:0.96, tw:0.94, skin:0xD8A87E, hair:'short', hairC:0x3A2A1E, glasses:'round', collar:true, tie:0x7A4A3A, headLong:0.07 },
-  mostafa:   { h:0.95, sw:1.04, tw:1.05, skin:0xB57A4E, hair:'short', hairC:0x140F0C, beard:'full', beardC:0x140F0C, vest:0x2E3A46, head:1.03 },
-  motion:    { h:1.04, sw:0.92, tw:0.92, skin:0xEFC9A4, hair:'curly', hairC:0x2C2018, collar:true, headLong:0.05, head:0.96 },
-  yt:        { h:1.01, sw:1.06, tw:1.04, skin:0xC48A5C, hair:'short', hairC:0x221A14, beard:'mustache', collar:true, tie:0x2F4A3A, head:1.02 },
-  director:  { h:1.06, sw:1.08, tw:1.06, skin:0xD9A97E, hair:'short', hairC:0x2A1F18, beard:'full', beardC:0x2A1F18, glasses:'square', vest:0x4A3B32, head:1.0 },
-  sherif:    { h:0.93, sw:0.90, tw:0.90, skin:0xE9C29C, hair:'bald', collar:true, glasses:'round', head:0.95 },
-  d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03 },
-  khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04 },
-  yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04 },
-  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x2B3A5A, head:1.02, headLong:0.05 },
+  hisham:    { h:1.00, sw:1.02, tw:1.00, skin:0xE0B48C, hair:'short', hairC:0x241E1A, collar:true, tie:0x3E4B63, glasses:'square', headLong:0.04, mouth:'line' },
+  pricing:   { h:0.97, sw:0.94, tw:0.96, skin:0xC98F63, hair:'short', hairC:0x1E1915, vest:0x3A3A3F, beard:'mustache', head:0.97, mouth:'small' },
+  nader:     { h:1.05, sw:1.10, tw:1.08, skin:0xE6BE97, hair:'curly', hairC:0x1A1512, collar:true, beard:'full', beardC:0x1A1512, head:1.02, mouth:'smile' },
+  cover:     { h:1.02, sw:0.96, tw:0.94, skin:0xD8A87E, hair:'short', hairC:0x3A2A1E, glasses:'round', collar:true, tie:0x7A4A3A, headLong:0.07, mouth:'line' },
+  mostafa:   { h:0.95, sw:1.04, tw:1.05, skin:0xB57A4E, hair:'short', hairC:0x140F0C, beard:'full', beardC:0x140F0C, vest:0x2E3A46, head:1.03, mouth:'grin' },
+  motion:    { h:1.04, sw:0.92, tw:0.92, skin:0xEFC9A4, hair:'curly', hairC:0x2C2018, collar:true, headLong:0.05, head:0.96, mouth:'smile' },
+  yt:        { h:1.01, sw:1.06, tw:1.04, skin:0xC48A5C, hair:'short', hairC:0x221A14, beard:'mustache', collar:true, tie:0x2F4A3A, head:1.02, mouth:'line' },
+  director:  { h:1.06, sw:1.08, tw:1.06, skin:0xD9A97E, hair:'short', hairC:0x2A1F18, beard:'full', beardC:0x2A1F18, glasses:'square', vest:0x4A3B32, head:1.0, mouth:'frown' },
+  sherif:    { h:0.93, sw:0.90, tw:0.90, skin:0xE9C29C, hair:'bald', collar:true, glasses:'round', head:0.95, mouth:'small' },
+  d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03, mouth:'line' },
+  khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04, mouth:'smile' },
+  yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown' },
+  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x2B3A5A, head:1.02, headLong:0.05, mouth:'smile' },
 
   /* ---- الموظفات — كلهم بالحجاب، وكل واحدة لون وستايل حجاب مختلف ---- */
-  mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98 },
-  heba:      { h:0.97, sw:0.92, tw:0.93, skin:0xDCAE83, hijab:true, hijabC:0x2F4A5A, hijabTrim:0x6E93A6, head:0.97 },
-  omar:      { h:1.02, sw:0.90, tw:0.92, skin:0xEBC5A0, hijab:true, hijabC:0x8A3A44, hijabTrim:0xC98A8A, glasses:'round', head:0.96 },
-  salma:     { h:0.99, sw:0.96, tw:0.96, skin:0xD8A87E, hijab:true, hijabC:0xB98A2E, hijabTrim:0xE0C078, head:1.0 },
-  owner:     { h:1.03, sw:0.95, tw:0.94, skin:0xE9C29C, hijab:true, hijabC:0x3F5E4E, hijabTrim:0x86A894, glasses:'square', head:0.99 },
-  manal:     { h:0.95, sw:0.93, tw:0.94, skin:0xC48A5C, hijab:true, hijabC:0x6B4A3A, hijabTrim:0xA98466, head:1.01 },
-  compliance:{ h:1.01, sw:0.91, tw:0.92, skin:0xE3B48F, hijab:true, hijabC:0x2E2E38, hijabTrim:0x77778A, glasses:'square', head:0.98 },
+  mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98, mouth:'small' },
+  heba:      { h:0.97, sw:0.92, tw:0.93, skin:0xDCAE83, hijab:true, hijabC:0x2F4A5A, hijabTrim:0x6E93A6, head:0.97, mouth:'smile' },
+  omar:      { h:1.02, sw:0.90, tw:0.92, skin:0xEBC5A0, hijab:true, hijabC:0x8A3A44, hijabTrim:0xC98A8A, glasses:'round', head:0.96, mouth:'line' },
+  salma:     { h:0.99, sw:0.96, tw:0.96, skin:0xD8A87E, hijab:true, hijabC:0xB98A2E, hijabTrim:0xE0C078, head:1.0, mouth:'smile' },
+  owner:     { h:1.03, sw:0.95, tw:0.94, skin:0xE9C29C, hijab:true, hijabC:0x3F5E4E, hijabTrim:0x86A894, glasses:'square', head:0.99, mouth:'small' },
+  manal:     { h:0.95, sw:0.93, tw:0.94, skin:0xC48A5C, hijab:true, hijabC:0x6B4A3A, hijabTrim:0xA98466, head:1.01, mouth:'line' },
+  compliance:{ h:1.01, sw:0.91, tw:0.92, skin:0xE3B48F, hijab:true, hijabC:0x2E2E38, hijabTrim:0x77778A, glasses:'square', head:0.98, mouth:'line' },
 };
 
 const BOX = new THREE.BoxGeometry(1,1,1);
