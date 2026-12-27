@@ -195,7 +195,7 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 15.6 : 16.40, halfD = small ? 12.2 : 11.40;
+  const halfW = small ? 17.6 : 18.70, halfD = small ? 13.4 : 13.30;
   const pitch = THREE.MathUtils.degToRad(small ? 62 : 46);
   const dH = halfW / tanH;
   const dV = (halfD * Math.cos(pitch) + 2.5) / tanV;
