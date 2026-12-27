@@ -131,7 +131,7 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 /* ---------- الخريطة: نفس اللي في الصفحة المسطحة ---------- */
 const ROOMS = [
-  { key:'growth', title:'ماكينة النمو', x: 7.9, tint:0xC7DEBC, accent:0x4F7350, people:[
+  { key:'growth', title:'ماكينة النمو', x: 8.8, tint:0xC7DEBC, accent:0x4F7350, people:[
       { id:'hisham',  name:'عمرو الشاذلي',       role:'موظف التواصل',      prop:'phone' },
       { id:'owner',   name:'لينا مراد',     role:'مالك الحساب والتقرير', prop:'notebook' },
       { id:'pricing', name:'إيهاب رزق', role:'الحساب والتسعير', prop:'calc' },
@@ -142,7 +142,7 @@ const ROOMS = [
       { id:'salma',   name:'هبة سمير',     role:'موظف الصور',           prop:'frame' },
       { id:'mostafa', name:'مينا عزيز',    role:'موظف الفيديو',         prop:'camera' },
       { id:'motion',  name:'زياد الأنصاري',   role:'موظف الموشن',   prop:'chart' } ]},
-  { key:'ops', title:'ماكينة التشغيل', x: -7.9, tint:0xBED5E8, accent:0x3D5C7A, people:[
+  { key:'ops', title:'ماكينة التشغيل', x: -8.8, tint:0xBED5E8, accent:0x3D5C7A, people:[
       { id:'heba',     name:'داليا منير',    role:'مدير الصفحات', prop:'phone' },
       { id:'yt',       name:'محمود السقا', role:'مالك يوتيوب',  prop:'laptop' },
       { id:'director', name:'طارق سليم',      role:'مخرج قنوات الأطفال',   prop:'camera' },
@@ -386,6 +386,16 @@ function makeFigureSpec(S, accent){
       const t = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.24, 0.04), MAT(S.tie));
       t.position.set(0, 0.635*h, 0.195); g.add(t);
     }
+    // كتف الجاكيت — يوضّح الشكل
+    [-1, 1].forEach(sx => {
+      const spd = new THREE.Mesh(new THREE.BoxGeometry(0.155*sw, 0.10, 0.29), jm);
+      spd.position.set(sx*0.175*sw, 0.775*h, 0.005); spd.rotation.z = sx*0.10; g.add(spd);
+    });
+    // زراير
+    [0.60, 0.52].forEach(yy => {
+      const bt = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.02), MAT(0x14161C));
+      bt.position.set(0.012, yy*h, 0.185); g.add(bt);
+    });
     // منديل جيب
     if (S.pocket){
       const pk = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.03), MAT(S.pocketC || 0xE8DCC0));
@@ -400,9 +410,27 @@ function makeFigureSpec(S, accent){
   }
 
   /* دراعات */
-  const armGeo = new THREE.BoxGeometry(0.075, 0.34, 0.075);
-  const l = new THREE.Mesh(armGeo, shirtM); l.position.set(0.205*sw, 0.62*h, 0.06); l.rotation.x = -0.55; g.add(l);
-  const r = new THREE.Mesh(armGeo, shirtM); r.position.set(-0.205*sw, 0.62*h, 0.06); r.rotation.x = -0.55; g.add(r);
+  let l, r;
+  if (S.deskHands){
+    // قاعد على المكتب: دراع مايل لقدام، ساعد مستوي على السطح، وإيد باينة
+    const sleeveM = S.suit ? MAT(S.suitC || 0x333B4A) : shirtM;
+    const hy = (S.handY != null ? S.handY : 0.70);
+    const hz = (S.handZ != null ? S.handZ : 0.30);
+    [-1, 1].forEach(sx => {
+      const u = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.32, 0.088), sleeveM);
+      u.position.set(sx*0.185*sw, 0.70*h, 0.05); u.rotation.x = -0.85; g.add(u);
+      const f = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.072, 0.36), sleeveM);
+      f.position.set(sx*0.185*sw, hy, hz - 0.10); g.add(f);
+      const hd = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.052, 0.13), skinM);
+      hd.position.set(sx*0.185*sw, hy - 0.005, hz + 0.15); g.add(hd);
+    });
+    const dummy = new THREE.Mesh(new THREE.BoxGeometry(0.001,0.001,0.001), sleeveM);
+    dummy.visible = false; g.add(dummy); l = dummy; r = dummy;
+  } else {
+    const armGeo = new THREE.BoxGeometry(0.075, 0.34, 0.075);
+    l = new THREE.Mesh(armGeo, shirtM); l.position.set(0.205*sw, 0.62*h, 0.06); l.rotation.x = -0.55; g.add(l);
+    r = new THREE.Mesh(armGeo, shirtM); r.position.set(-0.205*sw, 0.62*h, 0.06); r.rotation.x = -0.55; g.add(r);
+  }
 
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34, 14), new THREE.MeshBasicMaterial({ color:0, transparent:true, opacity:0.07 }));
   shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.012; g.add(shadow);
@@ -425,7 +453,7 @@ const SPECS = {
   d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03, mouth:'line' },
   khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04, mouth:'smile' },
   yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown', suit:true, suitC:0x39414F, shirtC:0xF1EEE6, pocket:true, pocketC:0xE6DCC6 },
-  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x1C2230, shirtC:0xF7F5EF, pocket:true, pocketC:0xE8DCC0 },
+  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x2B3550, shirtC:0xF9F7F2, pocket:true, pocketC:0xE8DCC0, deskHands:true, handY:0.71, handZ:0.30 },
 
   /* ---- الموظفات — كلهم بالحجاب، وكل واحدة لون وستايل حجاب مختلف ---- */
   mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98, mouth:'small' },
@@ -441,13 +469,19 @@ const BOX = new THREE.BoxGeometry(1,1,1);
 const box = (w,h,d,c,x,y,z,m) => { const b = new THREE.Mesh(BOX, m || mat(c)); b.scale.set(w,h,d); b.position.set(x,y,z); return b; };
 
 /* ---------- الأرض والحيطان ---------- */
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 26), mat(0xE9EBEF));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(27, 26), mat(0xE3E6EB));
 floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -4.1);
 scene.add(floor);
 
 const wallM = mat(0xEDEEF1);
 function wall(w,d,x,z){ const m = box(w,0.42,d,0,x,0.21,z,wallM); scene.add(m); }
-wall(27,0.35,0,-17.0); wall(27,0.35,0,8.9); wall(0.35,26,-14.2,-4.1); wall(0.35,26,13.4,-4.1);
+wall(27,0.35,0,-17.0); wall(27,0.35,0,8.9); wall(0.35,26,-13.5,-4.1); wall(0.35,26,13.5,-4.1);
+// بيز على حدود الأرضية — يثبّت حواف المبنى
+const skirt = mat(0xC6CAD1);
+scene.add(box(26.4,0.10,0.14, 0, 0, 0.05, -16.80, skirt));
+scene.add(box(26.4,0.10,0.14, 0, 0, 0.05,   8.72, skirt));
+scene.add(box(0.14,0.10,25.4, 0, -13.26, 0.05, -4.1, skirt));
+scene.add(box(0.14,0.10,25.4, 0,  13.26, 0.05, -4.1, skirt));
 const backWall = box(17,1.4,0.3,0,0,0.7,-16.8, mat(0xF0F1F4)); scene.add(backWall);
 
 /* ---------- أدوات ---------- */
@@ -614,21 +648,16 @@ function addPerson(p, x, z, accent, opts={}){
 /* ---------- الأوض ---------- */
 const roomLabels = [];
 ROOMS.forEach(room => {
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(7.7, 7.0), mat(room.tint));
-  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -3.3); scene.add(rug);
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 7.1), mat(room.tint));
+  rug.rotation.x = -Math.PI/2; rug.position.set(room.x, 0.01, -3.25); scene.add(rug);
   const t = document.createElement('div');
   t.className = 'lbl'; t.style.background = 'transparent'; t.style.border = '0'; t.style.boxShadow = 'none';
   t.style.fontSize = '14px'; t.style.fontWeight = '700'; t.style.opacity = '0.9'; t.style.color = '#' + room.accent.toString(16).padStart(6,'0');
   t.textContent = room.title;
   const o = new CSS2DObject(t); o.position.set(room.x, 0.95, 0.55); scene.add(o);
   // شريط لون على أرضية القسم (على الحرف اللي ورا)
-  const stripe = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 0.34), mat(room.accent));
+  const stripe = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 0.30), mat(room.accent));
   stripe.rotation.x = -Math.PI/2; stripe.position.set(room.x, 0.022, -6.72); scene.add(stripe);
-  // وحافة رفيعة على الجناب
-  [-3.75, 3.75].forEach(dx => {
-    const sd = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 6.8), mat(room.accent));
-    sd.rotation.x = -Math.PI/2; sd.position.set(room.x + dx, 0.022, -3.3); scene.add(sd);
-  });
   roomLabels.push(o);
   const COLS = 3;
   room.people.forEach((p, i) => {
@@ -656,7 +685,7 @@ ROOMS.forEach(r => { pendant(r.x - 1.9, -3.3, 2.75, 0xF2F2F4); pendant(r.x + 1.9
 pendant(0, 2.9, 2.75, 0xF2F2F4);
 
 const glassM = new THREE.MeshLambertMaterial({ color:0xCFE0E6, transparent:true, opacity:0.20, side:THREE.DoubleSide });
-[-3.95, 3.95].forEach(gx => {
+[-4.4, 4.4].forEach(gx => {
   scene.add(box(0.035, 1.35, 6.6, 0, gx, 0.68, -3.3, glassM));
   scene.add(box(0.07, 1.45, 0.07, 0, gx, 0.72, -6.55, mat(0xB4B8BE)));
   scene.add(box(0.07, 1.45, 0.07, 0, gx, 0.72, -0.05, mat(0xB4B8BE)));
@@ -672,8 +701,8 @@ function plant(x, z){
 plant(-11.6, -6.9); plant(11.6, -6.9); plant(11.6, 1.2); plant(-11.6, 1.2);
 
 /* ---------- الدعم ---------- */
-const supRug = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 3.4), mat(0xDBCEE4));
-supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 2.9); scene.add(supRug);
+const supRug = new THREE.Mesh(new THREE.PlaneGeometry(26.4, 4.3), mat(0xDBCEE4));
+supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 2.45); scene.add(supRug);
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
 supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='الدعم والمراجعة';
