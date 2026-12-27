@@ -959,6 +959,11 @@ ctG.add(box(0.52,0.04,0.52, 0, 0, 0.14, 0, ctWood));            // رف سفلي
   ctG.add(box(0.05,0.44,0.05, 0, dx, 0.22, dz, ctLeg)));        // ٤ ساقين
 ctG.add(box(0.22,0.03,0.16, 0, -0.10, 0.485, 0.04, mat(0xF2EEE4)));  // كتاب
 ctG.add(box(0.10,0.12,0.10, 0, 0.16, 0.53, -0.12, mat(0xC9A55E)));   // فازة
+// سجادة صغيرة تحت مجموعة الضيوف تلمّهم كوحدة
+const gRugEdge = new THREE.Mesh(new THREE.PlaneGeometry(3.76,1.16), mat(0xB2A78F));
+gRugEdge.rotation.x = -Math.PI/2; gRugEdge.position.set(0, 0.3225, -12.90); scene.add(gRugEdge);
+const gRug = new THREE.Mesh(new THREE.PlaneGeometry(3.56,0.96), mat(0xD9D0BC));
+gRug.rotation.x = -Math.PI/2; gRug.position.set(0, 0.3245, -12.90); scene.add(gRug);
 // نباتة
 const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.16,0.32,10), mat(0xB9A98C));
 pot.position.set(-4.7, 0.16, -11.6); scene.add(pot);
