@@ -538,7 +538,7 @@ function makeDesk(accent, noagent, noScreen, plain){
     g.add(box(0.055,0.72,0.055,0,dx,0.36,dz,metal)));          // الأرجل
   g.add(box(1.40,0.04,0.05,0,0,0.30,0.29,metal));              // وصلة تحت
   // شاشة على جنب — مش سادة قدام الوش
-  const mx = -0.50;
+  const mx = -0.12;
   if (noScreen){
     if (plain) return g;
     g.add(box(0.34,0.018,0.14,0,0.14,0.775,0.14,mat(0x4A453F))); g.add(box(0.26,0.012,0.20,0,0.50,0.772,0.02,mat(0xFBF6EA)));
@@ -549,7 +549,7 @@ function makeDesk(accent, noagent, noScreen, plain){
   g.add(box(0.06,0.028,0.10,0,0.36,0.778,0.10,mat(0x3A3530)));
   g.add(box(0.26,0.022,0.14,0,mx,0.786,-0.32,dark));           // قاعدة الشاشة
   g.add(box(0.06,0.13,0.05,0,mx,0.855,-0.33,dark));            // عمود
-  const scrG = new THREE.Group(); scrG.position.set(mx, 1.05, -0.30); scrG.rotation.y = Math.PI - 1.02; g.add(scrG);
+  const scrG = new THREE.Group(); scrG.position.set(mx, 1.02, -0.30); scrG.rotation.y = Math.PI - 0.36; g.add(scrG);
   const scr = box(0.54,0.33,0.03,0,0,0,0,dark); scrG.add(scr);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.50,0.29), screenM); face.position.z = 0.017; scrG.add(face);
   scrG.rotation.x = -0.07;
@@ -654,11 +654,11 @@ function addPerson(p, x, z, accent, opts={}){
   scene.add(prop);
 
   const chair = makeChair(accent, noagent);
-  chair.position.set(x, y0, z - 0.30); chair.scale.setScalar(1.0);
+  chair.position.set(x, y0, z - 0.30); chair.scale.setScalar(1.0); chair.rotation.y = -0.18;
   scene.add(chair);
 
-  const lookYaw = (opts.headYaw != null) ? opts.headYaw : (opts.deskScale === 0 ? 0 : -0.85);
-  const lookPitch = (opts.headPitch != null) ? opts.headPitch : (opts.deskScale === 0 ? 0 : 0.10);
+  const lookYaw = (opts.headYaw != null) ? opts.headYaw : (opts.deskScale === 0 ? 0 : -0.42);
+  const lookPitch = (opts.headPitch != null) ? opts.headPitch : (opts.deskScale === 0 ? 0 : 0.12);
   const fig = makeFigure(accent, noagent, Object.assign({}, SPECS[p.id], { deskHands: true, headYaw: lookYaw, headPitch: lookPitch }));
   fig.group.position.set(x, 0.06 + y0, z - 0.30);
   const fsc = 1.18 * (opts.figScale || 1);
@@ -669,8 +669,8 @@ function addPerson(p, x, z, accent, opts={}){
   prop.scale.setScalar(1.0);
 
   const orb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color:0x8A8578 }));
-  orb.position.set(x - 0.62, 0.88 + y0, z + 0.55);
-  if (noagent) orb.visible = false;
+  orb.position.set(x + 0.60, 0.80 + y0, z + 0.10);
+  orb.visible = false;
   scene.add(orb);
 
   const lbl = makeLabel(p.name, p.role, NEW_HIRES.has(p.id), noagent);
@@ -727,7 +727,7 @@ ROOMS.forEach(room => {
 /* ---------- لمسات مودرن: لمبات معلّقة، بارتشنات زجاج، نباتات ---------- */
 function pendant(x, z, y, col){
   const g2 = new THREE.Group();
-  g2.add(box(0.025, 1.1, 0.025, 0, 0, 0.55, 0, mat(0x9AA0A8)));
+  g2.add(box(0.025, 1.45, 0.025, 0, 0, 0.725, 0, mat(0x9AA0A8)));
   const shade = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.22, 16, 1, true), mat(col));
   shade.position.y = 0.0; g2.add(shade);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0xFFF6DF }));
@@ -765,6 +765,20 @@ SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
   addPerson(p, (col-1)*4.7, 2.9 + row*2.2, 0x6E6478, { stagger: col });
 });
+// موظف الذاكرة — مكتب في الدعم والمراجعة
+addPerson({ id:'memory', name:'موظف الذاكرة', role:'ذاكرة الشركة', prop:'book' }, -9.4, 2.9, 0x6E6478);
+// مكاتب فاضية بحالة «تعيين جديد»
+function emptyDesk(x, z){
+  const d = makeDesk(0x6E6478, true);
+  d.position.set(x, 0, z + 0.25); d.scale.setScalar(0.96); scene.add(d);
+  const ch = makeChair(0x6E6478, true);
+  ch.position.set(x, 0, z - 0.30); scene.add(ch);
+  const el = document.createElement('div'); el.className = 'lbl';
+  el.innerHTML = '<span class="nm">تعيين جديد</span><span class="rl">مكتب فاضي</span>';
+  const o = new CSS2DObject(el); o.position.set(x, 1.55, z); scene.add(o);
+}
+emptyDesk(9.4, 2.9);
+emptyDesk(5.0, 5.0);
 
 /* ---------- فوق: المدير + مكتب المؤسس ---------- */
 addPerson(TOP[0], 0, -9.3, 0x3B4A6B);
@@ -1044,7 +1058,7 @@ gateNote.style.color = '#8C6B33';
 gateNote.style.fontSize = '11px';
 gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
 const gateO = new CSS2DObject(gateNote);
-gateO.position.set(-5.4, 2.05, gateZ);
+gateO.position.set(2.05, 1.95, gateZ + 0.30);
 scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
@@ -1289,6 +1303,11 @@ artPanel(17.05, 1.50, 7.95, 2.40, 1.10, 'z', 'circle', 0xC9A55E);
   scene.add(box(0.70, 0.09, 0.09, 0, cx, 2.34, mz0+0.10, mat(0x2B2E33)));
   const cam = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), mat(0x1A1C1F));
   cam.position.set(cx, 2.34, mz0+0.16); scene.add(cam);
+  const mtEl = document.createElement('div'); mtEl.className = 'lbl';
+  mtEl.style.background = 'transparent'; mtEl.style.border = '0'; mtEl.style.boxShadow = 'none';
+  mtEl.style.fontSize = '13px'; mtEl.style.fontWeight = '700'; mtEl.style.color = '#3D5C7A';
+  mtEl.textContent = 'قاعة الاجتماعات';
+  const mtO = new CSS2DObject(mtEl); mtO.position.set(cx, 2.95, cz - 1.1); scene.add(mtO);
 })();
 
 /* ===== ممر واستراحة بين بلوك الحمام/المطبخ والمكاتب ===== */
@@ -1298,6 +1317,24 @@ const hallRugIn = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 2.3), mat(0xDED3C2
 hallRugIn.rotation.x = -Math.PI/2; hallRugIn.position.set(-9.55, 0.018, -10.35); scene.add(hallRugIn);
 // كونسول على حيطة الحمام + لمبة
 plant(-7.55, -12.10); plant(-9.05, -12.10);
+// ركن قهوة صغير في الاستراحة
+scene.add(box(1.30, 0.06, 0.55, 0, -9.55, 0.72, -11.55, mat(0x8C7A63)));
+scene.add(box(0.07, 0.70, 0.07, 0, -10.12, 0.35, -11.32, mat(0x6E5B4A)));
+scene.add(box(0.07, 0.70, 0.07, 0, -8.98, 0.35, -11.32, mat(0x6E5B4A)));
+scene.add(box(0.07, 0.70, 0.07, 0, -10.12, 0.35, -11.78, mat(0x6E5B4A)));
+scene.add(box(0.07, 0.70, 0.07, 0, -8.98, 0.35, -11.78, mat(0x6E5B4A)));
+scene.add(box(0.36, 0.46, 0.34, 0, -9.90, 0.98, -11.55, mat(0x3A3F46)));   // ماكينة القهوة
+scene.add(box(0.10, 0.05, 0.06, 0, -9.90, 1.24, -11.55, mat(0xB4B8BE)));
+scene.add(box(0.22, 0.03, 0.22, 0, -9.90, 0.86, -11.42, mat(0x8A8F96)));
+[[-0.30],[0.02],[0.30]].forEach(([dx]) => {
+  const cu = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.075, 10), mat(0xF2ECE0));
+  cu.position.set(-9.10 + dx, 0.79, -11.55); scene.add(cu);
+});
+const brEl = document.createElement('div'); brEl.className = 'lbl';
+brEl.style.background = 'transparent'; brEl.style.border = '0'; brEl.style.boxShadow = 'none';
+brEl.style.fontSize = '13px'; brEl.style.fontWeight = '700'; brEl.style.color = '#8C6B33';
+brEl.textContent = 'الاستراحة — ركن القهوة';
+const brO = new CSS2DObject(brEl); brO.position.set(-9.55, 1.55, -10.35); scene.add(brO);
 // كرسيين + طاولة صغيرة
 function armchair(x, z, col){
   scene.add(box(0.62,0.26,0.60, 0, x, 0.36, z, mat(col)));            // القعدة
