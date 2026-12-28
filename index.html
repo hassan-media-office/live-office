@@ -1771,6 +1771,8 @@ function declutter(){
   document.querySelectorAll('#labels .lbl').forEach(el => {
     if (el.classList.contains('show') || el.classList.contains('sel')) return;
     el.style.visibility = '';
+    el.style.setProperty('--dy', '0px');
+    el.style.setProperty('--dx', '0px');
     const r = el.getBoundingClientRect();
     if (r.width < 2) return;
     items.push({ el, r, empty: el.dataset.empty === '1', z: el.dataset.z !== undefined ? parseFloat(el.dataset.z) : -999 });
