@@ -483,7 +483,7 @@ const SPECS = {
   d3:        { h:1.03, sw:0.98, tw:0.98, skin:0xB07A50, hair:'short', hairC:0x1C1712, collar:true, tie:0x6B5A3E, headLong:0.03, mouth:'line' },
   khaled:    { h:0.99, sw:1.00, tw:1.02, skin:0xCF9A6E, hair:'short', hairC:0x241D17, beard:'mustache', glasses:'square', collar:true, head:1.04, mouth:'smile' },
   yasser:    { h:1.07, sw:1.12, tw:1.10, skin:0xD3A075, hair:'short', hairC:0x1F1A15, beard:'full', beardC:0x1F1A15, collar:true, tie:0x8A2F2A, head:1.03, headLong:0.04, mouth:'frown', suit:true, suitC:0x39414F, shirtC:0xF1EEE6, pocket:true, pocketC:0xE6DCC6 },
-  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x2B3550, shirtC:0xF9F7F2, pocket:true, pocketC:0xE8DCC0, deskHands:true, handY:0.628, handZ:0.339, handLX:-0.075, handRX:0.075 },
+  hassan:    { h:1.10, sw:1.08, tw:1.06, skin:0xC98F63, hair:'short', hairC:0x1B1613, beard:'full', beardC:0x1B1613, collar:true, tie:0x7E2430, head:1.02, headLong:0.05, mouth:'smile', suit:true, suitC:0x2B3550, shirtC:0xF9F7F2, pocket:true, pocketC:0xE8DCC0, deskHands:true, handY:0.533, handZ:0.339, handLX:-0.075, handRX:0.075 },
 
   /* ---- الموظفات — كلهم بالحجاب، وكل واحدة لون وستايل حجاب مختلف ---- */
   mona:      { h:1.00, sw:0.94, tw:0.95, skin:0xE7BE97, hijab:true, hijabC:0x5B4B7A, hijabTrim:0x8E7BB0, head:0.98, mouth:'small' },
@@ -793,12 +793,12 @@ const bossLight = new THREE.PointLight(0xFFE9BE, 0.55, 12, 1.6);
 bossLight.position.set(0, 5.4, -14.0); scene.add(bossLight);
 // لافتة ذهبية على الحيطة اللي وراه
 // لافتة ذهبية على الحيطة الورا فوق المكتبة
-const signA = box(3.30, 0.60, 0.10, 0, -2.85, 3.52, -16.26, mat(0xC9A55E)); scene.add(signA);
-const signB = box(3.02, 0.42, 0.06, 0, -2.85, 3.52, -16.19, mat(0x7A5A28)); scene.add(signB);
+const signA = box(3.30, 0.42, 0.10, 0, 0, 3.92, -16.26, mat(0xC9A55E)); scene.add(signA);
+const signB = box(3.02, 0.30, 0.06, 0, 0, 3.92, -16.19, mat(0x7A5A28)); scene.add(signB);
 
 // مكتب المؤسس — أكبر مكتب في المكتب
 const bigDesk = makeDesk(0x2B2723, false, true, true);
-bigDesk.scale.set(2.17, 2.8, 1.57);
+bigDesk.scale.set(2.17, 2.40, 1.57);
 bigDesk.position.set(0, 0.32, -14.1); scene.add(bigDesk);
 bigDesk.add(box(1.44, 0.58, 0.05, 0, 0, 0.42, 0.265, mat(0xE4E6E9)));
 // لابتوب مفتوح على مكتبه
@@ -843,8 +843,8 @@ const bossShadow = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 2.2),
 bossShadow.rotation.x = -Math.PI/2; bossShadow.position.set(0, 0.331, -14.25); scene.add(bossShadow);
 const plate = new THREE.Mesh(new THREE.BoxGeometry(1.10, 0.39, 0.055),
   [plateSide, plateSide, plateSide, plateSide, plateFront, plateSide]);
-plate.position.set(1.02, 2.60, -13.62); plate.rotation.x = -0.22; plate.rotation.y = -0.16; scene.add(plate);
-scene.add(box(0.62, 0.035, 0.26, 0, 1.02, 2.405, -13.62, plateSide));
+plate.position.set(1.02, 2.39, -13.62); plate.rotation.x = -0.22; plate.rotation.y = -0.16; scene.add(plate);
+scene.add(box(0.62, 0.035, 0.26, 0, 1.02, 2.195, -13.62, plateSide));
 // مكتبة مودرن ورا مكتب المؤسس: جزئين يمين وشمال وبينهم برواز — خشب غامق + نحاسي + ليد مخفي
 const bcH = 2.72, bcZ = -16.16, bcIn = -16.12;
 const wlM = mat(0x3A2E26), wlDk = mat(0x2B221C), bcBack = mat(0x1E1814), brsM = mat(0xB08D4A);
@@ -953,23 +953,23 @@ function shelfUnit(cx, w){
   });
   return { L, R };
 }
-const GAP = 2.80, UNW = (9.60 - GAP) / 2;
+const GAP = 3.40, UNW = (9.60 - GAP) / 2;
 shelfUnit(-(GAP/2 + UNW/2), UNW);
 shelfUnit( (GAP/2 + UNW/2), UNW);
 // البرواز في المسافة اللي بين الجزئين — على الحيطة في النص
-const picZ = -16.26;
+const picZ = -16.20;
 scene.add(box(GAP, bcH, 0.04, 0, 0, bcH/2 + 0.02, -16.34, bcBack));
-scene.add(box(2.62, 2.42, 0.07, 0, 0, 2.55, picZ, brsM));
-scene.add(box(2.46, 2.26, 0.05, 0, 0, 2.55, picZ + 0.035, mat(0x241C17)));
-scene.add(box(2.30, 2.10, 0.03, 0, 0, 2.55, picZ + 0.055, mat(0xEDE8DC)));
+scene.add(box(2.94, 1.15, 0.06, 0, 0, 2.875, picZ, brsM));
+scene.add(box(2.80, 1.02, 0.04, 0, 0, 2.875, picZ + 0.032, mat(0x241C17)));
+scene.add(box(2.66, 0.88, 0.02, 0, 0, 2.875, picZ + 0.050, mat(0xEDE8DC)));
 const artM1 = mat(0x8C6E4F), artM2 = mat(0x3B4A3E), artM3 = mat(0xC9A55E);
-const art1 = new THREE.Mesh(new THREE.CircleGeometry(0.30, 24), artM1);
-art1.position.set(-0.93, 3.06, picZ + 0.072); scene.add(art1);
-const art2 = new THREE.Mesh(new THREE.CircleGeometry(0.19, 20), artM3);
-art2.position.set(0.90, 2.90, picZ + 0.072); scene.add(art2);
-scene.add(box(0.44, 0.07, 0.014, 0, -0.86, 2.70, picZ + 0.072, artM2));
-scene.add(box(0.40, 0.06, 0.014, 0, 0.90, 3.22, picZ + 0.072, artM2));
-scene.add(box(0.34, 0.05, 0.014, 0, 0.84, 2.60, picZ + 0.072, artM3));
+const artZ = picZ + 0.066;
+scene.add(box(2.34, 0.09, 0.012, 0, 0, 2.62, artZ, artM2));
+scene.add(box(2.34, 0.05, 0.012, 0, 0, 2.78, artZ, artM3));
+scene.add(box(1.58, 0.15, 0.012, 0, -0.32, 3.00, artZ, artM1));
+scene.add(box(0.045, 0.74, 0.012, 0, -0.98, 2.88, artZ, artM2));
+scene.add(box(0.30, 0.30, 0.012, 0, 0.86, 3.00, artZ, artM3));
+scene.add(box(0.62, 0.035, 0.012, 0, 0.55, 3.16, artZ, artM2));
 // كنبة ضيوف على اليمين
 const sofa = box(1.9, 0.34, 0.8, 0, 3.6, 0.22, -13.2, mat(0x6E6478)); scene.add(sofa);
 scene.add(box(1.9, 0.5, 0.18, 0, 3.6, 0.5, -13.55, mat(0x7A7084)));
@@ -1009,7 +1009,7 @@ pot.position.set(-4.7, 0.16, -11.6); scene.add(pot);
   const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), mat(0x5C7A5A));
   leaf.position.set(-4.7+dx, dy, -11.6+dz); leaf.scale.y = 1.3; scene.add(leaf);
 });
-addPerson(TOP[1], 0, -15.05, 0x2B2723, { figScale: 2.72, deskScale: 0, y: 0.55, lblY: 1.34 });
+addPerson(TOP[1], 0, -15.05, 0x2B2723, { figScale: 2.72, deskScale: 0, y: 0.55, lblY: 1.12 });
 const bossLabel = document.createElement('div');
 bossLabel.className = 'lbl';
 bossLabel.style.background = 'transparent';
@@ -1019,7 +1019,7 @@ bossLabel.style.fontSize = '16px';
 bossLabel.style.fontWeight = '700';
 bossLabel.textContent = 'مكتب المؤسس';
 const bossO = new CSS2DObject(bossLabel);
-bossO.position.set(-2.85, 3.52, -16.08);
+bossO.position.set(0, 3.92, -16.10);
 scene.add(bossO);
 
 /* ---------- البوابة ---------- */
