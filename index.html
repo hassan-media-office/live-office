@@ -229,7 +229,9 @@ function fitView(){
   const halfW = small ? 16.4 : 17.20, halfD = small ? 13.4 : 13.30;
   const dH = halfW / tanH;
   const dV = (halfD * Math.sin(pitch) + 3.2) / tanV;
-  const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
+  let d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
+  const pushPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--push')) || 0;
+  if (pushPx > 0) d *= innerHeight / Math.max(220, innerHeight - pushPx);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   controls.target.set(2.6, 0.85, -3.7);
   camera.position.copy(controls.target).addScaledVector(dir, d);
@@ -1680,7 +1682,7 @@ function stateChip(d,id,now=Date.now()){
   else if (source === 'written_record') iso = d && d.written_record_at;
   else iso = d && (d.last_activity_at || d.last_at);
   const t = clockCairo(iso);
-  return t ? st.label + ' · ' + t : st.label;
+  return st.label + ' · ' + (t ? t + ' · ' : '') + (source === 'employee_ack' ? 'إقرار الموظف' : (source === 'written_record' ? 'سجل مكتوب' : 'محسوب'));
 }
 function stateLine(d,id,now=Date.now()){
   const state = statusFor(id,d,now);
