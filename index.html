@@ -1132,6 +1132,7 @@ addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A);
 const gateNote = document.createElement('div');
 gateNote.className = 'lbl sign';
 gateNote.dataset.empty = '1';
+gateNote.style.display = 'none';
 gateNote.style.background = 'rgba(255,248,236,.92)';
 gateNote.style.borderColor = '#D9BE8A';
 gateNote.style.color = '#8C6B33';
@@ -1142,8 +1143,9 @@ gateNote.style.textAlign = 'center';
 gateNote.style.lineHeight = '1.25';
 gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
 const gateO = new CSS2DObject(gateNote);
-gateO.position.set(2.05, 0.34, gateZ + 1.20);
+gateO.position.set(2.05, 0.03, gateZ + 1.20);
 gateNote.dataset.z = String(gateZ + 1.20);
+gateO.visible = false;
 scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
