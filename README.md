@@ -45,6 +45,6 @@
 
 الصفحة والبيانات عامّتان. لا تضف روابط خاصة أو معلومات اتصال أو بيانات عملاء. لا تُخزّن بيانات دخول أو مفاتيح نشر في هذا المستودع.
 
-- الصفحة: https://hassan-media-office.github.io/live-office/
-- النسخة المسطحة: https://hassan-media-office.github.io/live-office/flat.html
-- البيانات: https://hassan-media-office.github.io/live-office/data.json
+- [الصفحة الرئيسية](https://hassan-media-office.github.io/live-office/)
+- [النسخة المسطحة](https://hassan-media-office.github.io/live-office/flat.html)
+- [ملف البيانات](https://hassan-media-office.github.io/live-office/data.json)
