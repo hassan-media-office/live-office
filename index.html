@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#2B2723; --muted:#7C7367; --line:#E5DCCB; --card:#FFFDF9; --ok:#2F7D5C; --idle:#8A8578; --bad:#B4453C; --wait:#B77B22; --new:#E08A2E; --frozen:#6E4AA5; }
+  :root{ --ink:#2B2723; --muted:#7C7367; --line:#E5DCCB; --card:#FFFDF9; --ok:#2F7D5C; --idle:#8A8578; --bad:#B4453C; --wait:#B77B22; --new:#E08A2E; }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#EFE7D8;color:var(--ink);
     font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;-webkit-font-smoothing:antialiased}
@@ -18,22 +18,15 @@
     background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:8px;padding:2px 8px 3px;
     box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translateY(-2px);
     display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}
-  .lbl .nm{font-size:12px;font-weight:700}
-  .lbl .rl{font-weight:400;font-size:10px;color:#6E6659}
-  .lbl.show,.lbl:hover,.lbl.sel{z-index:1000!important;background:rgba(255,253,249,1);box-shadow:0 4px 14px -3px rgba(43,39,35,.55);outline:2px solid rgba(90,67,140,.45)}
-  .lbl.show .nm,.lbl:hover .nm,.lbl.sel .nm{font-size:14px}
-  .lbl.show .rl,.lbl:hover .rl,.lbl.sel .rl{font-size:11px}
+  .lbl .nm{font-size:11px;font-weight:700}
+  .lbl .rl{font-weight:400;font-size:9px;color:#6E6659}
   .lat{font-family:'Segoe UI',Arial,'Helvetica Neue',sans-serif;font-weight:700;letter-spacing:.3px}
   .lbl.new{border-color:#E8B074;box-shadow:0 0 0 2px rgba(224,138,46,.18)}
   .lbl.noagent{color:#8A8175;border-style:dashed;background:rgba(250,247,241,.9)}
   .lbl.blocked{border-color:#E4B0A9}
-  .lbl.frozen{border:2px solid #A88ACB;color:#4E3475;background:rgba(246,240,255,.98)}
+  .lbl.frozen{border-style:dashed;color:#6B665C}
   .lbl.unsure{border-color:#C9A55E;color:#8C6B33;background:rgba(255,248,236,.95)}
   .lbl.susp{border-style:dashed;border-color:#B9B3A8;color:#7A746A;background:rgba(250,248,244,.92)}
-  .lbl.working{border-color:#BFDCCB}
-  .lbl.waiting{border-color:#E5C47E}
-  .lbl.idle{border-color:#D8D2C5}
-  .lbl.uncertain{border:2px solid #9FB5C9;color:#37536F;background:rgba(239,246,252,.98)}
   .lbl.sel{outline:2px solid #2B2723}
 
   .hud{position:fixed;top:0;right:0;left:0;padding:12px 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
@@ -72,9 +65,7 @@
   .p-waiting{background:#FBF0DB;color:#8C5C11;border-color:#EFD9AE}
   .p-none{background:transparent;color:#8A8175;border:1px dashed #C9BFAC}
   .p-new{background:#FCE7CD;color:#8F4E12;border-color:#EFC79B}
-  .p-frozen{background:#EEE6F8;color:#4E3475;border-color:#C8B3E3}
-  .p-uncertain{background:#E7EEF5;color:#37536F;border-color:#BED0E0}
-  .p-founder{background:#2B2723;color:#F7F2E9;border-color:#2B2723}
+  .p-frozen{background:#E9E5DC;color:#6B665C;border-color:#D5CFC2}
   .p-note{background:#F2EFE8;color:#6E685C;border-color:#DED8CA}
 
   #hint{position:fixed;bottom:14px;right:14px;background:rgba(255,253,249,.9);border:1px solid var(--line);
@@ -101,17 +92,16 @@
 <div class="hud">
   <div class="title">
     <h1>مكتب الشركة</h1>
-    <div class="sub" id="teamSummary">٢٢ دور في الروستر الرسمي — الحالة بتتقرا من آخر رسالة أو مخرج.</div>
+    <div class="sub">١٩ دور في التيم بعد إعادة الهيكلة — ٤ أدوار اتقفلت أو اتدمجت، و٢ جداد. الحالة بتتقرا من آخر شغل كل وكيل، مش من حالة التاسك</div>
   </div>
   <div class="refresh" id="refresh"><span class="live-dot"></span><span>بجيب آخر تحديث…</span></div>
   <div class="legend">
     <span><i class="dot" style="background:#2F7D5C"></i>شغال دلوقتي</span>
     <span><i class="dot" style="background:#8A8578"></i>فاضي</span>
-    <span><i class="dot" style="background:#B77B22"></i>مستني</span>
+    <span><i class="dot" style="background:#B77B22"></i>مستني منك</span>
     <span><i class="dot" style="background:#B4453C"></i>متعطل</span>
     <span><i class="dot" style="background:#E08A2E"></i>تعيين جديد</span>
-    <span><i class="dot" style="background:#6E4AA5"></i>مجمّد</span>
-    <span><i class="dot" style="background:#5D7892"></i>مش متأكد</span>
+    <span><i class="dot" style="background:#8C867A"></i>مجمّد</span>
   </div>
 </div>
 
@@ -145,33 +135,31 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 const ROOMS = [
   { key:'growth', title:'ماكينة النمو', x: 8.8, tint:0xC7DEBC, accent:0x4F7350, people:[
       { id:'hisham',  name:'عمرو الشاذلي',       role:'موظف التواصل',      prop:'phone' },
-      { id:'owner',   name:'لينا مراد',     role:'مالك الحساب والتقرير', prop:'notebook' },
-      { id:'pricing', name:'إيهاب رزق', role:'الحساب والتسعير', prop:'calc' },
-      { id:'amir',    name:'أمير صابر',       role:'الحساب والتسعير (مقترح) · مش متأكد', prop:'calc', flag:'unsure' } ]},
+      { id:'amir',    name:'أمير صابر',       role:'الحساب والتسعير (مقترح) · مش متأكد', prop:'calc', flag:'unsure' } ],
+    empties:[[7.43,-4.8],[10.18,-4.8]] },
   { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF0D3A6, accent:0xA9763F, people:[
       { id:'omar',    name:'ياسمين قدري',      role:'موظف الكتابة',         prop:'notebook' },
       { id:'cover',   name:'فارس عبد النور',  role:'مسؤول العنوان والغلاف', prop:'frame' },
       { id:'salma',   name:'هبة سمير',     role:'موظف الصور',           prop:'frame' },
-      { id:'mostafa', name:'مينا عزيز',    role:'موظف الفيديو',         prop:'camera' },
-      { id:'motion',  name:'زياد الأنصاري',   role:'موظف الموشن',   prop:'chart' } ]},
+      { id:'mostafa', name:'مينا عزيز',    role:'موظف الفيديو',         prop:'camera' } ],
+    empties:[[-2.75,-4.8]] },
   { key:'ops', title:'ماكينة التشغيل', x: -8.8, tint:0xBED5E8, accent:0x3D5C7A, people:[
       { id:'heba',     name:'داليا منير',    role:'مدير الصفحات', prop:'phone' },
       { id:'yt',       name:'محمود السقا', role:'مالك يوتيوب',  prop:'laptop' },
       { id:'director', name:'طارق سليم',      role:'مخرج قنوات الأطفال',   prop:'camera' },
       { id:'sherif',   name:'شريف حلمي',   role:'مهندس الصوت',          prop:'discs' },
-      { id:'d3',       name:'وليد شاكر',     role:'موظف 3D',       prop:'frame' } ]}
+      { id:'d3',       name:'موظف 3D',       role:'موظف 3D',       prop:'frame' } ]}
 ];
 const SUPPORT = [
   { id:'manal',      name:'منال رشاد',      role:'مسؤولة التدريب',          prop:'folder' },
-  { id:'khaled',     name:'خالد مسعود',     role:'مكتبة تعليم فريق اليوتيوب',   prop:'search' },
-  { id:'compliance', name:'سلمى عبد الرحمن', role:'مسؤول الامتثال', prop:'book' }
+  { id:'khaled',     name:'خالد مسعود',     role:'مكتبة تعليم فريق اليوتيوب',   prop:'search' }
 ];
 const TOP = [
   { id:'yasser', name:'كريم فتحي', role:'المدير', prop:'laptop' },
   { id:'hassan', name:'حسن أحمد', role:'المؤسس', prop:'laptop' }
 ];
 const NEW_HIRES = new Set(['owner','pricing']);
-const FROZEN = new Set(['iman','nader','sherifadel','rana','freelance']);
+const FROZEN = new Set(['d3']);
 const GATE = { id:'mona', name:'منى حجازي', role:'البوابة', prop:'clipboard' };
 
 /* ---------- الأساس ---------- */
@@ -734,6 +722,7 @@ ROOMS.forEach(room => {
     const rec = addPerson(p, px, pz, room.accent, { stagger: i });
     if (p.flag) rec.label.el.classList.add(p.flag);
   });
+  (room.empties || []).forEach(([ex, ez]) => emptyDesk(ex, ez));
 });
 
 
@@ -811,6 +800,7 @@ function emptyDesk(x, z){
   el.innerHTML = '<span class="nm">تعيين جديد</span><span class="rl">مكتب فاضي</span>';
   const o = new CSS2DObject(el); o.position.set(x, 1.55, z); scene.add(o);
 }
+emptyDesk(4.7, 2.9);
 emptyDesk(9.4, 2.9);
 emptyDesk(9.2, 4.5);
 
@@ -1402,23 +1392,21 @@ function pick(ev){
 function setSelected(id){
   if (selected && PEOPLE.get(selected)) PEOPLE.get(selected).label.el.classList.remove('sel');
   selected = id;
-  const panel = document.getElementById('panel');
   const p = PEOPLE.get(id);
-  if (!p){ panel.hidden = true; panel.dataset.personId = ''; return; }
+  if (!p){ document.getElementById('panel').hidden = true; return; }
   p.label.el.classList.add('sel');
   const d = p.data || {};
-  const st = STATUS[statusFor(id, d)] || STATUS.unknown;
-  panel.dataset.personId = id;
-  const title = document.getElementById('pname');
-  title.replaceChildren();
+  const st = STATUS[d.status] || STATUS.idle;
+  const panel = document.getElementById('panel');
+  document.getElementById('pname').innerHTML = '';
   const nm = document.createElement('span'); latinize(nm, p.name);
   const pill = document.createElement('span'); pill.className = 'pill ' + st.pill; pill.textContent = st.label;
-  title.append(nm, pill);
-  if (NEW_HIRES.has(id)){ const n = document.createElement('span'); n.className='pill p-new'; n.textContent='تعيين جديد'; title.append(n); }
-  if (d.note){ const n2 = document.createElement('span'); n2.className='pill p-note'; n2.textContent = d.note; title.append(n2); }
+  document.getElementById('pname').append(nm, pill);
+  if (NEW_HIRES.has(id)){ const n = document.createElement('span'); n.className='pill p-new'; n.textContent='تعيين جديد'; document.getElementById('pname').append(n); }
+  if (d.note){ const n2 = document.createElement('span'); n2.className='pill p-note'; n2.textContent = d.note; document.getElementById('pname').append(n2); }
   document.getElementById('prole').textContent = p.role;
-  document.getElementById('plast').textContent = d.last || (id === 'hassan' ? 'القرارات والموافقات بتعدّي عليك.' : '—');
-  document.getElementById('pwhen').textContent = (p.data || id === 'hassan') ? whenText(d, id) : '';
+  document.getElementById('plast').textContent = d.last || '—';
+  document.getElementById('pwhen').textContent = p.data ? whenText(d) : '';
   panel.hidden = false;
 }
 
@@ -1433,8 +1421,7 @@ renderer.domElement.addEventListener('pointermove', ev => {
 });
 renderer.domElement.addEventListener('pointerdown', ev => {
   if (ev.pointerType === 'touch') return;
-  const id = pick(ev);
-  setSelected(id);
+  const id = pick(ev); if (id) setSelected(id);
 });
 let touchStart = null;
 renderer.domElement.addEventListener('touchstart', ev => { touchStart = { x:ev.touches[0].clientX, y:ev.touches[0].clientY, t:Date.now() }; }, { passive:true });
@@ -1444,7 +1431,7 @@ renderer.domElement.addEventListener('touchend', ev => {
   const moved = Math.hypot(t.clientX - touchStart.x, t.clientY - touchStart.y);
   if (moved < 12 && Date.now() - touchStart.t < 500){
     const id = pick({ clientX:t.clientX, clientY:t.clientY });
-    setSelected(id);
+    if (id) setSelected(id);
   }
   touchStart = null;
 }, { passive:true });
@@ -1455,15 +1442,12 @@ const STATUS = {
   working:{ cls:'working', label:'شغال دلوقتي', pill:'p-working' },
   idle:{ cls:'idle', label:'فاضي', pill:'p-idle' },
   blocked:{ cls:'blocked', label:'متعطل', pill:'p-blocked' },
-  waiting:{ cls:'waiting', label:'مستني', pill:'p-waiting' },
-  frozen:{ cls:'frozen', label:'مجمّد', pill:'p-frozen' },
-  uncertain:{ cls:'uncertain', label:'مش متأكد', pill:'p-uncertain' },
+  waiting:{ cls:'waiting', label:'مستني منك', pill:'p-waiting' },
+  frozen:{ cls:'idle', label:'مجمّد', pill:'p-frozen' },
   unknown:{ cls:'idle', label:'غير معروف', pill:'p-none' },
-  noagent:{ cls:'noagent', label:'اسم بلا وكيل', pill:'p-none' },
-  founder:{ cls:'founder', label:'صاحب الشركة', pill:'p-founder' }
+  noagent:{ cls:'noagent', label:'اسم بلا وكيل', pill:'p-none' }
 };
-const STALE_MIN = 60, OLD_MIN = 360, WORKING_MIN = 30, WAITING_MAX = 180;
-let pageData = null;
+const STALE_MIN = 135, OLD_MIN = 360;
 
 function fmtAgo(iso){
   if (!iso) return null;
@@ -1479,26 +1463,9 @@ function clockCairo(iso){
   try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{ hour:'2-digit', minute:'2-digit', timeZone:'Africa/Cairo' }).format(new Date(iso)); }
   catch(e){ return ''; }
 }
-function statusFor(id, d, now=Date.now()){
-  if (id === 'hassan') return 'founder';
-  if (FROZEN.has(id) || (d && d.status === 'frozen')) return 'frozen';
-  if (!d) return 'unknown';
-  if (d.status === 'uncertain') return 'uncertain';
-  if (d.status === 'noagent') return 'noagent';
-  const t = d.last_at ? new Date(d.last_at).getTime() : NaN;
-  if (!Number.isFinite(t)) return 'unknown';
-  const age = Math.max(0, (now - t) / 60000);
-  if (age < WORKING_MIN) return 'working';
-  if (age <= WAITING_MAX) return 'waiting';
-  return 'idle';
-}
-function whenText(d, id){
-  const state = statusFor(id, d);
-  if (state === 'founder') return 'المؤسس، خارج ستاتوس الموظفين';
-  if (state === 'frozen') return 'الدور موقوف';
-  if (state === 'uncertain') return 'مش متأكد';
-  if (state === 'noagent') return 'الاسم ده بلا وكيل — مش متحسب ضمن الفريق';
-  if (state === 'unknown' || !d.last_at) return 'غير معروف — مفيش دليل على آخر شغل';
+function whenText(d){
+  if (d.status === 'noagent') return 'الاسم ده بلا وكيل — مش متحسب ضمن الفريق';
+  if (d.status === 'unknown' || !d.last_at) return 'غير معروف — مفيش دليل على آخر شغل';
   const a = fmtAgo(d.last_at);
   const kind = (d.last_kind === 'file') ? 'آخر ملف ' : 'آخر رسالة ';
   const base = kind + clockCairo(d.last_at) + (a ? ' (' + a + ')' : '');
@@ -1506,64 +1473,26 @@ function whenText(d, id){
   return (mins > OLD_MIN) ? ('بيانات قديمة — ' + base) : base;
 }
 
-function refreshStatuses(){
-  const now = Date.now();
-  const colors = { working:0x2F7D5C, waiting:0xB77B22, idle:0x8A8578, frozen:0x6E4AA5, uncertain:0x5D7892, noagent:0x8A8175, unknown:0x8A8578, founder:0x2B2723 };
-  PEOPLE.forEach(p => {
-    const state = statusFor(p.id, p.data, now);
-    const st = STATUS[state] || STATUS.unknown;
-    p.displayStatus = state;
-    p.label.el.classList.remove('working','idle','blocked','waiting','frozen','uncertain','noagent','founder');
-    p.label.el.classList.add(st.cls);
-    if (p.orb) p.orb.material.color.setHex(colors[state] || colors.unknown);
-  });
-  if (selected) setSelected(selected);
-}
-
-function paintRefresh(d){
-  const el = document.getElementById('refresh');
-  const banner = document.getElementById('banner');
-  const iso = d && d.generated_at;
-  if (!iso){
-    el.classList.add('stale');
-    el.querySelector('span:last-child').textContent = 'مش قادر أجيب آخر تحديث';
-    banner.hidden = false;
-    banner.textContent = 'مش قادر أتحقق من وقت البيانات.';
-    return;
-  }
-  const updated = new Date(iso).getTime();
-  if (!Number.isFinite(updated)){
-    el.classList.add('stale');
-    el.querySelector('span:last-child').textContent = 'وقت التحديث غير صالح';
-    banner.hidden = false;
-    banner.textContent = 'مش قادر أتحقق من وقت البيانات.';
-    return;
-  }
-  const stale = (Date.now() - updated) / 60000 > STALE_MIN;
-  const wasStale = el.classList.contains('stale');
-  const wasBannerHidden = banner.hidden;
-  const timeLabel = clockCairo(iso);
-  el.querySelector('span:last-child').innerHTML = (stale ? '<b>بيانات قديمة</b> · ' : '') + 'آخر تحديث للبيانات: <b>' + timeLabel + '</b>';
-  el.classList.toggle('stale', stale);
-  banner.hidden = !stale;
-  if (stale) banner.textContent = 'بيانات قديمة: آخر تحديث للبيانات ' + timeLabel + '، مرّ عليها أكتر من ساعة.';
-  if (wasStale !== stale || wasBannerHidden !== !stale) layoutScene();
-}
-
 function apply(d){
-  pageData = d;
   const people = d.people || {};
   Object.keys(people).forEach(id => {
-    const p = PEOPLE.get(id);
-    if (p) p.data = people[id];
+    const p = PEOPLE.get(id); if (!p) return;
+    p.data = people[id];
+    p.label.el.classList.toggle('blocked', people[id].status === 'blocked');
+    p.label.el.classList.toggle('frozen', people[id].status === 'frozen');
   });
-  const summary = document.getElementById('teamSummary');
-  if (summary){
-    const count = Object.keys(people).length;
-    summary.textContent = new Intl.NumberFormat('ar-EG-u-nu-arab').format(count) + ' دور في الروستر الرسمي — الحالة بتتقرا من آخر رسالة أو مخرج.';
-  }
-  refreshStatuses();
-  paintRefresh(d);
+  const iso = d.generated_at;
+  const el = document.getElementById('refresh');
+  const banner = document.getElementById('banner');
+  if (!iso){ el.classList.add('stale'); el.querySelector('span:last-child').textContent = 'مش قادر أجيب آخر تحديث'; return; }
+  const mins = (Date.now() - new Date(iso).getTime())/60000;
+  el.querySelector('span:last-child').innerHTML = 'آخر تحديث: <b>' + clockCairo(iso) + '</b> — ' + fmtAgo(iso);
+  if (mins > STALE_MIN){
+    el.classList.add('stale'); banner.hidden = false;
+    banner.textContent = 'البيانات قديمة: آخر تحديث كان ' + fmtAgo(iso) + '. اللي تحت مش لحظة دلوقتي.';
+    layoutScene();
+  } else { el.classList.remove('stale'); banner.hidden = true; layoutScene(); }
+  if (selected) setSelected(selected);
 }
 
 function load(){
@@ -1585,7 +1514,7 @@ function animate(){
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
   PEOPLE.forEach(p => {
-    const st = p.displayStatus || statusFor(p.id, p.data);
+    const st = p.data ? p.data.status : (p.noagent ? 'noagent' : 'idle');
     const g = p.group;
     g.position.y = 0; g.rotation.y = 0;
     if (p.arms){
@@ -1602,7 +1531,7 @@ function animate(){
       g.rotation.y = Math.atan2(dx, dz);
     }
     if (p.orb && p.orb.visible){
-      p.orb.material.color.setHex(st === 'working' ? 0x2F7D5C : st === 'waiting' ? 0xB77B22 : st === 'blocked' ? 0xB4453C : st === 'frozen' ? 0x6E4AA5 : st === 'uncertain' ? 0x5D7892 : st === 'founder' ? 0x2B2723 : 0x8A8578);
+      p.orb.material.color.setHex(st === 'working' ? 0x2F7D5C : st === 'waiting' ? 0xB77B22 : st === 'blocked' ? 0xB4453C : 0x8A8578);
       p.orb.position.y = 0.88 + (st === 'working' ? Math.sin(t*3)*0.02 : 0);
     }
     if (p.marker){
@@ -1637,7 +1566,6 @@ try {
   animate();
   load();
   setInterval(load, 3*60*1000);
-  setInterval(() => { if (pageData){ refreshStatuses(); paintRefresh(pageData); } }, 60*1000);
   setTimeout(() => document.getElementById('loading').classList.add('gone'), 350);
 } catch(e){
   document.getElementById('fallback').style.display = 'flex';
