@@ -793,14 +793,13 @@ const bossLight = new THREE.PointLight(0xFFE9BE, 0.55, 12, 1.6);
 bossLight.position.set(0, 5.4, -14.0); scene.add(bossLight);
 // لافتة ذهبية على الحيطة اللي وراه
 // لافتة ذهبية على الحيطة الورا فوق المكتبة
-const signA = box(3.30, 0.42, 0.10, 0, 0, 3.92, -16.26, mat(0xC9A55E)); scene.add(signA);
-const signB = box(3.02, 0.30, 0.06, 0, 0, 3.92, -16.19, mat(0x7A5A28)); scene.add(signB);
+const signA = box(2.70, 0.40, 0.10, 0, 0, 3.95, -16.26, mat(0xC9A55E)); scene.add(signA);
+const signB = box(2.44, 0.28, 0.06, 0, 0, 3.95, -16.19, mat(0x7A5A28)); scene.add(signB);
 
 // مكتب المؤسس — أكبر مكتب في المكتب
 const bigDesk = makeDesk(0x2B2723, false, true, true);
 bigDesk.scale.set(2.17, 2.40, 1.57);
 bigDesk.position.set(0, 0.32, -14.1); scene.add(bigDesk);
-bigDesk.add(box(1.44, 0.58, 0.05, 0, 0, 0.42, 0.265, mat(0xE4E6E9)));
 // لابتوب مفتوح على مكتبه
 const lapM = mat(0x33373E), lapScr = mat(0x9DB4C6), lapKey = mat(0x5A6069);
 // لاب توب مفتوح: دكة فيها كيبورد + شاشة واقفة مايلة لورا
@@ -959,17 +958,17 @@ shelfUnit( (GAP/2 + UNW/2), UNW);
 // البرواز في المسافة اللي بين الجزئين — على الحيطة في النص
 const picZ = -16.20;
 scene.add(box(GAP, bcH, 0.04, 0, 0, bcH/2 + 0.02, -16.34, bcBack));
-scene.add(box(2.94, 1.15, 0.06, 0, 0, 2.875, picZ, brsM));
-scene.add(box(2.80, 1.02, 0.04, 0, 0, 2.875, picZ + 0.032, mat(0x241C17)));
-scene.add(box(2.66, 0.88, 0.02, 0, 0, 2.875, picZ + 0.050, mat(0xEDE8DC)));
+scene.add(box(3.10, 1.50, 0.06, 0, 0, 2.75, picZ, brsM));
+scene.add(box(2.96, 1.36, 0.04, 0, 0, 2.75, picZ + 0.032, mat(0x241C17)));
+scene.add(box(2.82, 1.22, 0.02, 0, 0, 2.75, picZ + 0.050, mat(0xEDE8DC)));
 const artM1 = mat(0x8C6E4F), artM2 = mat(0x3B4A3E), artM3 = mat(0xC9A55E);
 const artZ = picZ + 0.066;
-scene.add(box(2.34, 0.09, 0.012, 0, 0, 2.62, artZ, artM2));
-scene.add(box(2.34, 0.05, 0.012, 0, 0, 2.78, artZ, artM3));
-scene.add(box(1.58, 0.15, 0.012, 0, -0.32, 3.00, artZ, artM1));
-scene.add(box(0.045, 0.74, 0.012, 0, -0.98, 2.88, artZ, artM2));
-scene.add(box(0.30, 0.30, 0.012, 0, 0.86, 3.00, artZ, artM3));
-scene.add(box(0.62, 0.035, 0.012, 0, 0.55, 3.16, artZ, artM2));
+scene.add(box(2.50, 0.10, 0.012, 0, 0, 2.32, artZ, artM2));
+scene.add(box(2.50, 0.06, 0.012, 0, 0, 2.52, artZ, artM3));
+scene.add(box(1.70, 0.18, 0.012, 0, -0.35, 2.78, artZ, artM1));
+scene.add(box(0.05, 0.95, 0.012, 0, -1.06, 2.75, artZ, artM2));
+scene.add(box(0.36, 0.36, 0.012, 0, 0.92, 2.90, artZ, artM3));
+scene.add(box(0.70, 0.04, 0.012, 0, 0.60, 3.12, artZ, artM2));
 // كنبة ضيوف على اليمين
 const sofa = box(1.9, 0.34, 0.8, 0, 3.6, 0.22, -13.2, mat(0x6E6478)); scene.add(sofa);
 scene.add(box(1.9, 0.5, 0.18, 0, 3.6, 0.5, -13.55, mat(0x7A7084)));
@@ -1015,7 +1014,7 @@ bossLabel.className = 'lbl';
 bossLabel.style.background = 'transparent';
 bossLabel.style.borderColor = 'transparent';
 bossLabel.style.color = '#F3DCA6';
-bossLabel.style.fontSize = '16px';
+bossLabel.style.fontSize = '14px';
 bossLabel.style.fontWeight = '700';
 bossLabel.textContent = 'مكتب المؤسس';
 const bossO = new CSS2DObject(bossLabel);
