@@ -19,7 +19,7 @@
     background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:7px;padding:1px 5px 2px;
     box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform-origin:50% 100%;transform:translate(-50%,-100%) translateY(calc(-44px + var(--dy,0px))) translateX(var(--dx,0px)) scale(var(--sc,1));
     display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
-  .lbl .nm{font-size:10px;font-weight:700;line-height:1.35}
+  .lbl .nm{font-size:9px;font-weight:700;line-height:1.28}
   .lbl .txt{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:normal}
   .lbl .dot{width:7px;height:7px;border-radius:50%;background:#8A8578;flex:0 0 auto}
   .lbl.working .dot{background:#2F7D5C}
@@ -33,7 +33,7 @@
   .lbl.unsure .dot{background:#C9A55E}
   .lbl.susp .dot{background:#B9B3A8}
   .lbl .rl{display:none;font-weight:400;font-size:8px;color:#6E6659;max-width:190px;white-space:normal;text-align:center}
-  .lbl .state{font-weight:700;font-size:8.5px;white-space:nowrap;line-height:1.2}
+  .lbl .state{font-weight:700;font-size:7.5px;white-space:nowrap;line-height:1.2}
   .lbl .source{display:none;font-weight:400;font-size:7.5px;color:#6E6659;max-width:210px;white-space:normal;text-align:center;line-height:1.2}
   .lbl.show .rl,.lbl:hover .rl,.lbl.sel .rl{display:block}
   .lbl.show .source,.lbl:hover .source,.lbl.sel .source{display:block}
@@ -656,12 +656,7 @@ function makeFigure(accent, noagent, spec){
 }
 
 function latinize(el, text){
-  const i = text.indexOf('3D');
-  el.textContent = '';
-  if (i === -1){ el.textContent = text; return; }
-  el.append(document.createTextNode(text.slice(0, i)));
-  const s = document.createElement('span'); s.className = 'lat'; s.textContent = '3D';
-  el.append(s, document.createTextNode(text.slice(i + 2)));
+  el.textContent = text;
 }
 
 function makeLabel(name, role, isNew, noagent){
@@ -1672,6 +1667,20 @@ function sourceLine(d,id,now=Date.now()){
   if (d && d.ack_state === 'rejected') line += ' · إقرار مرفوض؛ الحالة من المصدر الأعلى';
   return line;
 }
+function chipTime(iso, now){
+  if (!iso) return '';
+  const t = new Date(iso).getTime();
+  if (!Number.isFinite(t)) return '';
+  const clock = clockCairo(iso);
+  if (!clock) return '';
+  const key = ms => { try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms)); } catch(e){ return ''; } };
+  const k = key(t), today = key(now);
+  if (k === today) return clock;
+  if (k === key(now - 86400000)) return 'أمس ' + clock;
+  let day = '';
+  try { day = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'}).format(new Date(t)); } catch(e){ day = ''; }
+  return (day ? day + ' ' : '') + clock;
+}
 function stateChip(d,id,now=Date.now()){
   const state = statusFor(id,d,now);
   const st = STATUS[state] || STATUS.unknown;
@@ -1681,7 +1690,7 @@ function stateChip(d,id,now=Date.now()){
   if (source === 'employee_ack') iso = d && d.acknowledgement_at;
   else if (source === 'written_record') iso = d && d.written_record_at;
   else iso = d && (d.last_activity_at || d.last_at);
-  const t = clockCairo(iso);
+  const t = chipTime(iso, now);
   return st.label + ' · ' + (t ? t + ' · ' : '') + (source === 'employee_ack' ? 'إقرار الموظف' : (source === 'written_record' ? 'سجل مكتوب' : 'محسوب'));
 }
 function stateLine(d,id,now=Date.now()){
@@ -1815,65 +1824,49 @@ function declutter(){
   });
   items.sort((a, b) => (a.empty ? 1 : 0) - (b.empty ? 1 : 0) || b.z - a.z);
   const kept = [];
-  const hit = (r, k) => !(r.right < k.r.left - 14 || r.left > k.r.right + 14 ||
-                          r.bottom < k.r.top - 12 || r.top > k.r.bottom + 12);
-  const tries = [[0,0],[-40,0],[40,0],[-40,-18],[40,-18],[0,-18],[-78,0],[78,0],[-78,-18],[78,-18]];
+  const hit = (r, k) => !(r.right < k.r.left - 10 || r.left > k.r.right + 10 ||
+                          r.bottom < k.r.top - 6 || r.top > k.r.bottom + 6);
+  const offs = [];
+  for (const dy2 of [0,-18,-36,-54,-72,-90,-108]) for (const dx2 of [0,-36,36,-70,70,-100,100,-130,130]) offs.push([dx2, dy2]);
+  const cands = [];
+  for (const sc2 of [1, 0.9, 0.82, 0.74, 0.66, 0.58]) for (const [ddx, ddy] of offs) cands.push([ddx, ddy, sc2]);
   for (const it of items){
-    const r0 = it.r;
-    const cx = (r0.left + r0.right) / 2, w0 = r0.width, h0 = r0.height, bot = r0.bottom;
-    let ok = false, bx = 0, by = 0, sc = 1, fr = null;
-    for (const s of [1, 0.9, 0.84]){
-      const w = w0 * s, h = h0 * s;
-      for (const [tx, ty] of tries){
-        const r = { left: cx - w/2 + tx, right: cx + w/2 + tx, top: bot - h + ty, bottom: bot + ty };
-        if (!kept.some(kk => hit(r, kk))){ fr = r; bx = tx; by = ty; sc = s; ok = true; break; }
-      }
-      if (ok) break;
+    let chosen = null;
+    for (const [ddx, ddy, dsc] of cands){
+      it.el.style.setProperty('--dx', ddx + 'px');
+      it.el.style.setProperty('--dy', ddy + 'px');
+      it.el.style.setProperty('--sc', String(dsc));
+      const q = it.el.getBoundingClientRect();
+      const r = { left:q.left, right:q.right, top:q.top, bottom:q.bottom };
+      if (r.left < 14 || r.right > window.innerWidth - 14) continue;
+      if (!kept.some(kk => hit(r, kk))){ chosen = { r, ddx, ddy, dsc }; break; }
     }
-    if (!ok){
-      if (it.empty){ it.el.style.visibility = 'hidden'; continue; }
-      sc = 0.84; bx = 0; by = -18;
-      const w = w0 * sc, h = h0 * sc;
-      fr = { left: cx - w/2, right: cx + w/2, top: bot - h - 18, bottom: bot - 18 };
-    }
-    it.r = fr;
-    it.el.style.setProperty('--sc', sc);
-    it.el.style.setProperty('--dy', by + 'px');
-    it.el.style.setProperty('--dx', bx + 'px');
-    kept.push(it);
-    const vw = window.innerWidth, pad = 16;
-    if (it.r.left < pad){ bx += pad - it.r.left; it.r.left += pad - it.r.left; it.r.right += pad - it.r.left; it.el.style.setProperty('--dx', bx + 'px'); }
-    else if (it.r.right > vw - pad){ const d = (vw - pad) - it.r.right; bx += d; it.r.left += d; it.r.right += d; it.el.style.setProperty('--dx', bx + 'px'); }
-  }
-  // تصحيح نهائي بقياس حقيقي (لو الخط لسه اتحمّل أو الكاميرا لسه بتستقر)
-  const placed = [];
-  for (let round = 0; round < 3; round++){
-    let moved = false;
-    for (const it of items){
-      if (it.el.style.visibility === 'hidden') continue;
-      let r = it.el.getBoundingClientRect();
-      it.r = { left:r.left, right:r.right, top:r.top, bottom:r.bottom };
-      const clash = placed.find(k => hit(it.r, k));
-      if (clash){
-        if (it.empty){ it.el.style.visibility = 'hidden'; continue; }
-        const cur = parseFloat(it.el.style.getPropertyValue('--dx')) || 0;
-        const dir = ((it.r.left + it.r.right) / 2) < ((clash.r.left + clash.r.right) / 2) ? -1 : 1;
-        let nx = cur + dir * 42;
-        const vw2 = window.innerWidth;
-        it.el.style.setProperty('--dx', nx + 'px');
-        r = it.el.getBoundingClientRect();
-        if (r.left < 14 || r.right > vw2 - 14){
-          nx = cur - dir * 42;
-          it.el.style.setProperty('--dx', nx + 'px');
-          r = it.el.getBoundingClientRect();
+    if (!chosen && !it.empty){
+      let best = null, bestArea = Infinity;
+      for (const [ddx, ddy, dsc] of cands){
+        it.el.style.setProperty('--dx', ddx + 'px');
+        it.el.style.setProperty('--dy', ddy + 'px');
+        it.el.style.setProperty('--sc', String(dsc));
+        const q = it.el.getBoundingClientRect();
+        const r = { left:q.left, right:q.right, top:q.top, bottom:q.bottom };
+        if (r.left < 14 || r.right > window.innerWidth - 14) continue;
+        let area = 0;
+        for (const kk of kept){
+          const ix = Math.min(r.right, kk.r.right) - Math.max(r.left, kk.r.left);
+          const iy = Math.min(r.bottom, kk.r.bottom) - Math.max(r.top, kk.r.top);
+          if (ix > 0 && iy > 0) area += ix * iy;
         }
-        it.r = { left:r.left, right:r.right, top:r.top, bottom:r.bottom };
-        moved = true;
+        if (area < bestArea){ bestArea = area; best = { r, ddx, ddy, dsc }; }
+        if (area === 0) break;
       }
-      placed.push(it);
+      chosen = best;
     }
-    if (!moved) break;
-    placed.length = 0;
+    if (!chosen){ it.el.style.visibility = 'hidden'; continue; }
+    it.r = chosen.r;
+    it.el.style.setProperty('--dx', chosen.ddx + 'px');
+    it.el.style.setProperty('--dy', chosen.ddy + 'px');
+    it.el.style.setProperty('--sc', String(chosen.dsc));
+    kept.push(it);
   }
 }
 
