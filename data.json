@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-28T09:25:15.622669+02:00",
+ "generated_at": "2026-12-28T11:22:12.019950+02:00",
  "people": {
   "yasser": {
    "name": "كريم فتحي",
    "role": "المدير",
    "status": "working",
    "last": "كريم فتحي — المدير",
-   "last_at": "2026-12-28T08:55:11+02:00",
+   "last_at": "2026-12-28T11:07:56+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -24,16 +24,16 @@
    "role": "مسؤولة التدريب",
    "status": "working",
    "last": "تدريب مكثف لكل الموظفين بنتايج مقاسة",
-   "last_at": "2026-12-28T09:16:14+02:00",
+   "last_at": "2026-12-28T11:03:41+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "khaled": {
    "name": "خالد مسعود",
    "role": "مكتبة تعليم فريق اليوتيوب",
-   "status": "idle",
-   "last": "خالد مسعود — مسؤول كوبونات يوديمي",
-   "last_at": "2026-12-28T01:24:10+02:00",
+   "status": "waiting",
+   "last": "متابعة الدور: مكتبة تعليم فريق اليوتيوب",
+   "last_at": "2026-12-28T10:41:57+02:00",
    "note": null,
    "last_kind": "msg"
   },
@@ -46,35 +46,35 @@
    "note": null,
    "last_kind": "msg"
   },
-  "owner": {
-   "name": "لينا مراد",
-   "role": "مالك الحساب والتقرير",
-   "status": "noagent",
-   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+  "ahmeds": {
+   "name": "أحمد سامي",
+   "role": "مراجعة الميديا باير",
+   "status": "uncertain",
+   "last": "مش متأكد.",
    "last_at": null,
-   "note": "دور جديد"
+   "note": null
   },
-  "pricing": {
-   "name": "إيهاب رزق",
-   "role": "الحساب والتسعير",
-   "status": "noagent",
-   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+  "amir": {
+   "name": "أمير صابر",
+   "role": "الحساب والتسعير (مقترح)",
+   "status": "uncertain",
+   "last": "مش متأكد.",
    "last_at": null,
-   "note": "دور جديد"
+   "note": null
   },
   "nader": {
    "name": "نادر شوقي",
    "role": "بناء المتاجر والمواقع",
-   "status": "noagent",
-   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+   "status": "frozen",
+   "last": "الدور موقوف.",
    "last_at": null,
    "note": null
   },
   "omar": {
    "name": "ياسمين قدري",
    "role": "موظف الكتابة",
-   "status": "working",
-   "last": "المية إيميل: الشيتين جاهزين، الإرسال مستني كلمة حسن",
+   "status": "waiting",
+   "last": "متابعة الدور: موظف الكتابة",
    "last_at": "2026-12-28T09:02:06+02:00",
    "note": null,
    "last_kind": "msg"
@@ -82,42 +82,42 @@
   "cover": {
    "name": "فارس عبد النور",
    "role": "مسؤول العنوان والغلاف",
-   "status": "unknown",
-   "last": "آخر تقرير كان بالإنجليزي — الدور: مسؤول العنوان والغلاف",
-   "last_at": null,
+   "status": "idle",
+   "last": "فارس عبد النور — مسؤول العنوان والغلاف",
+   "last_at": "2026-12-24T10:17:42+02:00",
    "note": null,
-   "last_kind": null
+   "last_kind": "msg"
   },
   "salma": {
    "name": "هبة سمير",
    "role": "موظف الصور",
-   "status": "idle",
+   "status": "waiting",
    "last": "هبة سمير — موظف الصور",
-   "last_at": "2026-12-28T07:23:38+02:00",
+   "last_at": "2026-12-28T10:25:14+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "mostafa": {
    "name": "مينا عزيز",
    "role": "موظف الفيديو",
-   "status": "idle",
+   "status": "working",
    "last": "مينا عزيز — موظف الفيديو",
-   "last_at": "2026-12-28T01:29:27+02:00",
+   "last_at": "2026-12-28T10:52:16+02:00",
    "note": null,
    "last_kind": "msg"
   },
-  "motion": {
-   "name": "زياد الأنصاري",
-   "role": "موظف الموشن",
-   "status": "noagent",
-   "last": "الدور متعرّف، ومفيش وكيل متسجّل عليه لسه.",
+  "iman": {
+   "name": "إيمان فؤاد",
+   "role": "الموارد البشرية (مع المدير مؤقتًا)",
+   "status": "frozen",
+   "last": "الدور موقوف.",
    "last_at": null,
    "note": null
   },
   "heba": {
    "name": "داليا منير",
    "role": "مدير الصفحات",
-   "status": "working",
+   "status": "waiting",
    "last": "داليا منير — مدير الصفحات",
    "last_at": "2026-12-28T09:22:13+02:00",
    "note": null,
@@ -126,47 +126,71 @@
   "yt": {
    "name": "محمود السقا",
    "role": "مالك يوتيوب",
-   "status": "idle",
+   "status": "working",
    "last": "محمود السقا · مالك يوتيوب",
-   "last_at": "2026-12-28T05:57:40+02:00",
+   "last_at": "2026-12-28T11:03:00+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "director": {
    "name": "طارق سليم",
    "role": "مخرج قنوات الأطفال",
-   "status": "unknown",
-   "last": "آخر تقرير كان بالإنجليزي — الدور: مخرج قنوات الأطفال",
-   "last_at": null,
+   "status": "working",
+   "last": "طارق سليم — مخرج قنوات الأطفال",
+   "last_at": "2026-12-28T11:01:10+02:00",
    "note": null,
-   "last_kind": null
+   "last_kind": "msg"
   },
   "sherif": {
    "name": "شريف حلمي",
    "role": "مهندس الصوت",
-   "status": "working",
+   "status": "waiting",
    "last": "شريف حلمي — مهندس الصوت",
    "last_at": "2026-12-28T08:26:07+02:00",
    "note": null,
    "last_kind": "msg"
   },
   "d3": {
-   "name": "وليد شاكر",
+   "name": "موظف 3D",
    "role": "موظف 3D",
-   "status": "frozen",
+   "status": "idle",
    "last": "آخر تقرير كان بالإنجليزي — الدور: موظف 3D",
-   "last_at": null,
-   "note": "مجمّد بعد ٢٥ ديسمبر",
-   "last_kind": null
-  },
-  "compliance": {
-   "name": "سلمى عبد الرحمن",
-   "role": "مسؤول الامتثال",
-   "status": "unknown",
-   "last": "آخر تقرير كان بالإنجليزي — الدور: مسؤول الامتثال",
-   "last_at": null,
+   "last_at": "2026-12-23T15:05:30+02:00",
    "note": null,
-   "last_kind": null
+   "last_kind": "msg"
+  },
+  "sherifadel": {
+   "name": "شريف عادل",
+   "role": "متدرب",
+   "status": "frozen",
+   "last": "الدور موقوف.",
+   "last_at": null,
+   "note": null
+  },
+  "rana": {
+   "name": "رنا مجدي",
+   "role": "الردود (مقترح تروح لعمرو)",
+   "status": "frozen",
+   "last": "الدور موقوف.",
+   "last_at": null,
+   "note": null
+  },
+  "memory": {
+   "name": "موظف الذاكرة",
+   "role": "سجل التعليمات",
+   "status": "working",
+   "last": "آخر تقرير كان بالإنجليزي — الدور: سجل التعليمات",
+   "last_at": "2026-12-28T11:01:12+02:00",
+   "note": null,
+   "last_kind": "msg"
+  },
+  "freelance": {
+   "name": "موظف الفريلانس",
+   "role": "بروفايلات خمسات ومستقل",
+   "status": "frozen",
+   "last": "الدور موقوف.",
+   "last_at": null,
+   "note": null
   }
  }
 }
