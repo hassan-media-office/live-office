@@ -219,10 +219,10 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 16.4 : 17.20, halfD = small ? 13.4 : 13.30;
+  const halfW = small ? 16.2 : 16.80, halfD = small ? 12.4 : 12.00;
   const pitch = THREE.MathUtils.degToRad(small ? 36 : 30);
   const dH = halfW / tanH;
-  const dV = (halfD * Math.sin(pitch) + 3.2) / tanV;
+  const dV = (halfD * Math.sin(pitch) + 0.8) / tanV;
   const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
