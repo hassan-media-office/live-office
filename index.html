@@ -1670,6 +1670,18 @@ function sourceLine(d,id,now=Date.now()){
   if (d && d.ack_state === 'rejected') line += ' · إقرار مرفوض؛ الحالة من المصدر الأعلى';
   return line;
 }
+function stateChip(d,id,now=Date.now()){
+  const state = statusFor(id,d,now);
+  const st = STATUS[state] || STATUS.unknown;
+  if (state === 'founder') return st.label;
+  const source = sourceFor(d,now);
+  let iso = null;
+  if (source === 'employee_ack') iso = d && d.acknowledgement_at;
+  else if (source === 'written_record') iso = d && d.written_record_at;
+  else iso = d && (d.last_activity_at || d.last_at);
+  const t = clockCairo(iso);
+  return t ? st.label + ' · ' + t : st.label;
+}
 function stateLine(d,id,now=Date.now()){
   const state = statusFor(id,d,now);
   const st = STATUS[state] || STATUS.unknown;
@@ -1702,7 +1714,7 @@ function refreshStatuses(){
       el.classList.add(st.cls);
       const stateEl = el.querySelector('.state');
       const sourceEl = el.querySelector('.source');
-      if (stateEl) stateEl.textContent = st.label;
+      if (stateEl) stateEl.textContent = stateChip(p.data,p.id,now);
       if (sourceEl) sourceEl.textContent = sourceLine(p.data,p.id,now);
       const hex = STATUS_HEX[state] != null ? STATUS_HEX[state] : 0x8A8578;
       if (p.sring) p.sring.material.color.setHex(hex);
@@ -1717,7 +1729,7 @@ function refreshStatuses(){
     el.classList.add(st.cls);
     const stateEl = el.querySelector('.state');
     const sourceEl = el.querySelector('.source');
-    if (stateEl) stateEl.textContent = st.label;
+    if (stateEl) stateEl.textContent = stateChip(d,id,now);
     if (sourceEl) sourceEl.textContent = sourceLine(d,id,now);
   });
   if (pageData) updateTeamSummary(pageData,now);
@@ -1803,7 +1815,7 @@ function declutter(){
   const kept = [];
   const hit = (r, k) => !(r.right < k.r.left - 14 || r.left > k.r.right + 14 ||
                           r.bottom < k.r.top - 12 || r.top > k.r.bottom + 12);
-  const tries = [[0,0],[0,-18],[0,-36],[0,-52],[-34,-18],[34,-18],[-34,-36],[34,-36],[-34,0],[34,0]];
+  const tries = [[0,0],[-40,0],[40,0],[-40,-18],[40,-18],[0,-18],[-78,0],[78,0],[-78,-18],[78,-18]];
   for (const it of items){
     const r0 = it.r;
     const cx = (r0.left + r0.right) / 2, w0 = r0.width, h0 = r0.height, bot = r0.bottom;
@@ -1818,9 +1830,9 @@ function declutter(){
     }
     if (!ok){
       if (it.empty){ it.el.style.visibility = 'hidden'; continue; }
-      sc = 0.84; bx = 0; by = -52;
+      sc = 0.84; bx = 0; by = -18;
       const w = w0 * sc, h = h0 * sc;
-      fr = { left: cx - w/2, right: cx + w/2, top: bot - h - 52, bottom: bot - 52 };
+      fr = { left: cx - w/2, right: cx + w/2, top: bot - h - 18, bottom: bot - 18 };
     }
     it.r = fr;
     it.el.style.setProperty('--sc', sc);
@@ -1830,6 +1842,36 @@ function declutter(){
     const vw = window.innerWidth, pad = 16;
     if (it.r.left < pad){ bx += pad - it.r.left; it.r.left += pad - it.r.left; it.r.right += pad - it.r.left; it.el.style.setProperty('--dx', bx + 'px'); }
     else if (it.r.right > vw - pad){ const d = (vw - pad) - it.r.right; bx += d; it.r.left += d; it.r.right += d; it.el.style.setProperty('--dx', bx + 'px'); }
+  }
+  // تصحيح نهائي بقياس حقيقي (لو الخط لسه اتحمّل أو الكاميرا لسه بتستقر)
+  const placed = [];
+  for (let round = 0; round < 3; round++){
+    let moved = false;
+    for (const it of items){
+      if (it.el.style.visibility === 'hidden') continue;
+      let r = it.el.getBoundingClientRect();
+      it.r = { left:r.left, right:r.right, top:r.top, bottom:r.bottom };
+      const clash = placed.find(k => hit(it.r, k));
+      if (clash){
+        if (it.empty){ it.el.style.visibility = 'hidden'; continue; }
+        const cur = parseFloat(it.el.style.getPropertyValue('--dx')) || 0;
+        const dir = ((it.r.left + it.r.right) / 2) < ((clash.r.left + clash.r.right) / 2) ? -1 : 1;
+        let nx = cur + dir * 42;
+        const vw2 = window.innerWidth;
+        it.el.style.setProperty('--dx', nx + 'px');
+        r = it.el.getBoundingClientRect();
+        if (r.left < 14 || r.right > vw2 - 14){
+          nx = cur - dir * 42;
+          it.el.style.setProperty('--dx', nx + 'px');
+          r = it.el.getBoundingClientRect();
+        }
+        it.r = { left:r.left, right:r.right, top:r.top, bottom:r.bottom };
+        moved = true;
+      }
+      placed.push(it);
+    }
+    if (!moved) break;
+    placed.length = 0;
   }
 }
 
