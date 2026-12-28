@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T15:39:19.376914+02:00",
+ "generated_at": "2026-12-28T15:51:09.364536+02:00",
  "timezone": "Africa/Cairo",
  "summary": {
   "total_roles": 22,
@@ -11,8 +11,8 @@
   "yasser": {
    "name": "كريم فتحي",
    "role": "المدير",
-   "status": "working",
-   "computed_status": "working",
+   "status": "active_today",
+   "computed_status": "active_today",
    "status_source": "activity",
    "status_source_label": "محسوب من النشاط",
    "status_at": "2026-12-28T15:20:24+02:00",
