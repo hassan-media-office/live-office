@@ -711,6 +711,7 @@ function addPerson(p, x, z, accent, opts={}){
   lbl.obj.position.y = (opts.lblY || (headTop + 0.30)) + (innerWidth < 700 ? (opts.stagger || 0) * 1.05 : 0);
   fig.group.add(lbl.obj);
   lbl.el.dataset.z = z;
+  lbl.el.dataset.pid = p.id;
   if (opts.hideLabel) lbl.obj.visible = false;
   if (opts.hi) lbl.el.classList.add('hi');
   lbl.el.addEventListener('click', e => { e.stopPropagation(); setSelected(p.id); });
@@ -1807,6 +1808,12 @@ const clock = new THREE.Clock();
 const founderPos = new THREE.Vector3(0, 0, -13.9);
 
 let _lastDecl = 0;
+/* إزاحات مكتوبة بالإيد للركن المزدحم (البكسلات بالنسبة لوضع اللافتة التلقائي).
+   عدّلها لو حصل تراكب — مش بترجع للخوارزمية. */
+const LABEL_OFFSETS = {
+  sherif: { dx: 66, dy: -59 },   // شريف حلمي
+  d3:     { dx: 18, dy: 95, sc: 0.8 }   // موظف 3D
+};
 function declutter(){
   const now = performance.now();
   if (now - _lastDecl < 180) return;
@@ -1833,6 +1840,17 @@ function declutter(){
   const cands = [];
   for (const sc2 of [1, 0.9, 0.82, 0.74]) for (const [ddx, ddy] of offs) cands.push([ddx, ddy, sc2]);
   for (const it of items){
+    const ov = LABEL_OFFSETS[it.el.dataset.pid];
+    if (ov){
+      it.el.style.setProperty('--dx', '0px');
+      it.el.style.setProperty('--dy', '0px');
+      it.el.style.setProperty('--sc', '1');
+      it.el.style.transform = 'translate(-50%,-100%) translateY(' + (-44 + ov.dy) + 'px) translateX(' + ov.dx + 'px) scale(' + (ov.sc || 1) + ')';
+      const q0 = it.el.getBoundingClientRect();
+      it.r = { left:q0.left, right:q0.right, top:q0.top, bottom:q0.bottom };
+      kept.push(it);
+      continue;
+    }
     let chosen = null;
     for (const [ddx, ddy, dsc] of cands){
       it.el.style.setProperty('--dx', ddx + 'px');
