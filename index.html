@@ -73,8 +73,10 @@
   .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 
-  #banner{position:fixed;top:86px;right:14px;left:14px;background:#FBE9E6;border:1px solid #EFC9C2;color:#8E332B;
-    border-radius:12px;padding:8px 12px;font-size:12.5px;text-align:center;z-index:5}
+  #banner{position:fixed;top:64px;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));
+    background:rgba(251,233,230,.96);border:1px solid #EFC9C2;color:#8E332B;box-shadow:0 6px 18px -10px rgba(43,39,35,.5);
+    border-radius:999px;padding:5px 14px;font-size:11.5px;text-align:center;z-index:40;pointer-events:none;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
 
   body.far .lbl{display:none}
   body.far #labels{pointer-events:none}
@@ -229,9 +231,7 @@ function fitView(){
   const halfW = small ? 16.4 : 17.20, halfD = small ? 13.4 : 13.30;
   const dH = halfW / tanH;
   const dV = (halfD * Math.sin(pitch) + 3.2) / tanV;
-  let d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
-  const pushPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--push')) || 0;
-  if (pushPx > 0) d *= innerHeight / Math.max(220, innerHeight - pushPx);
+  const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   controls.target.set(2.6, 0.85, -3.7);
   camera.position.copy(controls.target).addScaledVector(dir, d);
@@ -1932,7 +1932,7 @@ function animate(){
 
 function layoutScene(){
   const bn = document.getElementById('banner');
-  const push = (bn && !bn.hidden) ? Math.max(0, Math.round(bn.getBoundingClientRect().bottom) + 6) : 0;
+  const push = 0; // البانر عايم فوق المشهد — ما يغيّرش مقاس الكادر
   document.documentElement.style.setProperty('--push', push + 'px');
   const vw = innerWidth, vh = Math.max(180, innerHeight - push);
   camera.aspect = vw / vh; camera.updateProjectionMatrix();
