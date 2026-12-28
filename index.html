@@ -1679,7 +1679,7 @@ function chipTime(iso, now){
   if (k === key(now - 86400000)) return 'أمس ' + clock;
   let day = '';
   try { day = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',timeZone:'Africa/Cairo'}).format(new Date(t)); } catch(e){ day = ''; }
-  return (day ? day + ' ' : '') + clock;
+  return day || clock;
 }
 function stateChip(d,id,now=Date.now()){
   const state = statusFor(id,d,now);
@@ -1826,10 +1826,12 @@ function declutter(){
   const kept = [];
   const hit = (r, k) => !(r.right < k.r.left - 10 || r.left > k.r.right + 10 ||
                           r.bottom < k.r.top - 6 || r.top > k.r.bottom + 6);
-  const offs = [];
-  for (const dy2 of [0,-18,-36,-54,-72,-90,-108]) for (const dx2 of [0,-36,36,-70,70,-100,100,-130,130]) offs.push([dx2, dy2]);
+  const offs = [[0,0],[0,-18],[-36,-18],[36,-18],[0,-36],[-36,-36],[36,-36],
+                [0,40],[-36,40],[36,40],[0,60],[-36,60],[36,60],
+                [-70,0],[70,0],[-70,-18],[70,-18],[0,-54],[-70,40],[70,40],[0,-72],
+                [-100,0],[100,0],[-100,-18],[100,-18],[-130,0],[130,0],[0,-90]];
   const cands = [];
-  for (const sc2 of [1, 0.9, 0.82, 0.74, 0.66, 0.58]) for (const [ddx, ddy] of offs) cands.push([ddx, ddy, sc2]);
+  for (const sc2 of [1, 0.9, 0.82, 0.74]) for (const [ddx, ddy] of offs) cands.push([ddx, ddy, sc2]);
   for (const it of items){
     let chosen = null;
     for (const [ddx, ddy, dsc] of cands){
