@@ -453,6 +453,18 @@ function makeFigureSpec(S, accent){
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34, 14), new THREE.MeshBasicMaterial({ color:0, transparent:true, opacity:0.07 }));
   shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.012; g.add(shadow);
 
+  /* لف الراس ناحية الشاشة — الراس والوش بس، الجسم زي ما هو */
+  if (S.headYaw){
+    const neckTop = 0.88*h;
+    const hg = new THREE.Group(); hg.position.set(0, neckTop, 0);
+    g.children.slice().forEach(c => {
+      if (c.position && c.position.y > 0.895*h){ hg.add(c); c.position.y -= neckTop; }
+    });
+    hg.rotation.y = S.headYaw;
+    hg.rotation.x = (S.headPitch || 0);
+    g.add(hg);
+  }
+
   return { group:g, arms:[l,r], head, torso };
 }
 
@@ -645,7 +657,9 @@ function addPerson(p, x, z, accent, opts={}){
   chair.position.set(x, y0, z - 0.30); chair.scale.setScalar(1.0);
   scene.add(chair);
 
-  const fig = makeFigure(accent, noagent, Object.assign({}, SPECS[p.id], { deskHands: true }));
+  const lookYaw = (opts.headYaw != null) ? opts.headYaw : (opts.deskScale === 0 ? 0 : -0.85);
+  const lookPitch = (opts.headPitch != null) ? opts.headPitch : (opts.deskScale === 0 ? 0 : 0.10);
+  const fig = makeFigure(accent, noagent, Object.assign({}, SPECS[p.id], { deskHands: true, headYaw: lookYaw, headPitch: lookPitch }));
   fig.group.position.set(x, 0.06 + y0, z - 0.30);
   const fsc = 1.18 * (opts.figScale || 1);
   fig.group.scale.setScalar(fsc);
@@ -784,14 +798,14 @@ const signB = box(3.02, 0.42, 0.06, 0, -2.85, 3.52, -16.19, mat(0x7A5A28)); scen
 
 // مكتب المؤسس — أكبر مكتب في المكتب
 const bigDesk = makeDesk(0x2B2723, false, true, true);
-bigDesk.scale.set(1.71, 2.8, 1.57);
+bigDesk.scale.set(2.17, 2.8, 1.57);
 bigDesk.position.set(0, 0.32, -14.1); scene.add(bigDesk);
 bigDesk.add(box(1.44, 0.58, 0.05, 0, 0, 0.42, 0.265, mat(0xE4E6E9)));
 // لابتوب مفتوح على مكتبه
 const lapM = mat(0x33373E), lapScr = mat(0x9DB4C6), lapKey = mat(0x5A6069);
 // لاب توب مفتوح: دكة فيها كيبورد + شاشة واقفة مايلة لورا
 const LX = 0;
-const lapG = new THREE.Group(); lapG.rotation.y = 0.35; bigDesk.add(lapG);
+const lapG = new THREE.Group(); lapG.rotation.y = 0.35; lapG.scale.x = 1.71/2.17; bigDesk.add(lapG);
 const lapBackM = mat(0x8E97A2);
 lapG.add(box(0.60,0.016,0.42, 0, LX, 0.774, 0.02, lapM));                 // دكة اللاب توب
 lapG.add(box(0.46,0.005,0.17, 0, LX, 0.786, -0.100, lapKey));            // الكيبورد
@@ -809,7 +823,7 @@ lapG.add(box(0.012,0.010,0.15, 0, -0.26, 0.790, 0.02, mat(0x2B3550)));   // قل
 // ورق وكوباية على مكتب المؤسس
 bigDesk.add(box(0.13,0.010,0.10, 0, 0.16, 0.774, 0.06, mat(0xEDEAE3)));
 const bossCup = new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.036,0.10,10), mat(0xC9A55E));
-bossCup.position.set(-0.50,0.800,-0.20); bigDesk.add(bossCup);
+bossCup.position.set(-0.50,0.800,-0.20); bossCup.scale.x = 1.71/2.17; bigDesk.add(bossCup);
 const bigChair = makeChair(0x2B2723, false);
 bigChair.scale.setScalar(2.9);
 bigChair.position.set(0, 0.32, -15.45); scene.add(bigChair);
@@ -824,48 +838,17 @@ pctx.fillText('حسن أحمد', 320, 116);
 const ptex = new THREE.CanvasTexture(pcv);
 const plateSide = mat(0xC9A55E);
 const plateFront = new THREE.MeshLambertMaterial({ map: ptex });
-const bossShadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2),
+const bossShadow = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 2.2),
   new THREE.MeshBasicMaterial({ color:0x2E2B26, transparent:true, opacity:0.09 }));
 bossShadow.rotation.x = -Math.PI/2; bossShadow.position.set(0, 0.331, -14.25); scene.add(bossShadow);
 const plate = new THREE.Mesh(new THREE.BoxGeometry(1.10, 0.39, 0.055),
   [plateSide, plateSide, plateSide, plateSide, plateFront, plateSide]);
 plate.position.set(1.02, 2.60, -13.62); plate.rotation.x = -0.22; plate.rotation.y = -0.16; scene.add(plate);
 scene.add(box(0.62, 0.035, 0.26, 0, 1.02, 2.405, -13.62, plateSide));
-// مكتبة مودرن ورا مكتب المؤسس: خشب غامق + إطار نحاسي + إضاءة LED مخفية
-const bcW = 9.6, bcH = 2.72, bcZ = -16.16, bcIn = -16.12;
+// مكتبة مودرن ورا مكتب المؤسس: جزئين يمين وشمال وبينهم برواز — خشب غامق + نحاسي + ليد مخفي
+const bcH = 2.72, bcZ = -16.16, bcIn = -16.12;
 const wlM = mat(0x3A2E26), wlDk = mat(0x2B221C), bcBack = mat(0x1E1814), brsM = mat(0xB08D4A);
 const ledM = new THREE.MeshBasicMaterial({ color: 0xFFE3AE });
-// خلفية غامقة + جوانب + سقف
-scene.add(box(bcW, bcH, 0.05, 0, 0, bcH/2 + 0.02, -16.33, bcBack));
-scene.add(box(0.10, bcH, 0.36, 0, -(bcW/2-0.05), bcH/2+0.02, bcZ, wlM));
-scene.add(box(0.10, bcH, 0.36, 0,  (bcW/2-0.05), bcH/2+0.02, bcZ, wlM));
-scene.add(box(bcW, 0.07, 0.36, 0, 0, 2.72, bcZ, wlM));
-// قاعدة: خزائن مقفولة بأبواب مسطحة
-scene.add(box(bcW-0.20, 0.86, 0.34, 0, 0, 0.45, bcZ, wlM));
-scene.add(box(bcW-0.50, 0.07, 0.26, 0, 0, 0.035, bcZ, mat(0x171310)));
-const doorN = 5, doorW = (bcW-0.34)/doorN;
-for (let i=0;i<doorN;i++){
-  const dx = -bcW/2 + 0.17 + doorW*(i+0.5);
-  scene.add(box(doorW-0.035, 0.74, 0.02, 0, dx, 0.50, bcZ+0.175, wlDk));
-  scene.add(box(Math.min(0.20, doorW*0.45), 0.016, 0.022, 0, dx, 0.815, bcZ+0.192, brsM));
-}
-// رفوف واسعة + إضاءة مخفية تحت كل رف
-[0.88, 1.36, 1.84, 2.32].forEach(yy => {
-  scene.add(box(bcW-0.20, 0.045, 0.34, 0, 0, yy, bcZ, wlM));
-  scene.add(box(bcW-0.28, 0.014, 0.024, 0, 0, yy-0.031, bcZ+0.162, ledM));
-});
-scene.add(box(bcW-0.28, 0.014, 0.024, 0, 0, 2.655, bcZ+0.162, ledM));
-// قوائم نحاسية رفيعة + فاصلين
-scene.add(box(bcW+0.06, 0.045, 0.38, 0, 0, 2.755, bcZ, brsM));
-scene.add(box(bcW+0.06, 0.045, 0.38, 0, 0, 0.045, bcZ, brsM));
-scene.add(box(0.045, bcH, 0.38, 0, -bcW/2, bcH/2+0.02, bcZ, brsM));
-scene.add(box(0.045, bcH, 0.38, 0,  bcW/2, bcH/2+0.02, bcZ, brsM));
-[-3.2, 3.2].forEach(dx => scene.add(box(0.06, 1.86, 0.34, 0, dx, 1.81, bcZ, wlM)));
-// إضاءة ناعمة على الكتب
-[1.5, -1.6].forEach(dx => {
-  const pl = new THREE.PointLight(0xFFE0B0, 0.30, 3.6, 1.8);
-  pl.position.set(dx, 2.30, -15.80); scene.add(pl);
-});
 // كتب هادية مش قوس قزح
 const BOOKC = [0xEDE7DA, 0xD9D0C0, 0x2A2A2C, 0x3B4A3E, 0x4A3B31, 0x6E5B4A, 0x8C6E4F, 0x5A6472, 0x8E5B45, 0xC9C0B0];
 let sd = 20261228; const rnd = () => (sd = (sd*1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
@@ -925,13 +908,68 @@ function woodBox(x, y){
   scene.add(box(0.17, 0.09, 0.13, 0, x, y+0.045, bcIn, mat(0x6E5B4A)));
   scene.add(box(0.17, 0.008, 0.02, 0, x, y+0.055, bcIn+0.066, brsM));
 }
-// رصة الرفوف
-fillBay(-4.70, -3.30, 0.905, 0.36); fillBay(-3.05, 3.05, 0.905, 0.36); fillBay(3.30, 4.70, 0.905, 0.36);
-globe(1.05, 0.905); fillBay(-3.05, 0.60, 0.905, 0.36); fillBay(1.45, 3.05, 0.905, 0.36);
-fillBay(-4.70, -3.30, 1.382, 0.36); fillBay(-3.05, -1.60, 1.382, 0.36); vase(-1.22, 1.382); fillBay(-0.85, 3.05, 1.382, 0.36); fillBay(3.30, 4.70, 1.382, 0.36);
-fillBay(-4.70, -3.30, 1.862, 0.36); fillBay(-3.05, 1.15, 1.862, 0.36); award(1.62, 1.862); fillBay(1.98, 3.05, 1.862, 0.36); fillBay(3.30, 4.70, 1.862, 0.36);
-fillBay(-4.70, -3.30, 2.342, 0.28); fillBay(-3.05, -0.55, 2.342, 0.28); woodBox(-0.20, 2.342); fillBay(0.18, 3.05, 2.342, 0.28); fillBay(3.30, 4.70, 2.342, 0.28);
-shelfPlant(2.42, 0.905);
+
+// الجزء الواحد: خزائن مقفولة تحت + رفوف + كتب
+function shelfUnit(cx, w){
+  const L = cx - w/2, R = cx + w/2;
+  scene.add(box(w, bcH, 0.05, 0, cx, bcH/2 + 0.02, -16.33, bcBack));
+  scene.add(box(0.10, bcH, 0.36, 0, L + 0.05, bcH/2+0.02, bcZ, wlM));
+  scene.add(box(0.10, bcH, 0.36, 0, R - 0.05, bcH/2+0.02, bcZ, wlM));
+  scene.add(box(w, 0.07, 0.36, 0, cx, 2.72, bcZ, wlM));
+  // قاعدة: خزائن مقفولة بأبواب مسطحة
+  scene.add(box(w-0.20, 0.86, 0.34, 0, cx, 0.45, bcZ, wlM));
+  scene.add(box(w-0.50, 0.07, 0.26, 0, cx, 0.035, bcZ, mat(0x171310)));
+  const doorN = 4, doorW = (w-0.34)/doorN;
+  for (let i=0;i<doorN;i++){
+    const dx = L + 0.17 + doorW*(i+0.5);
+    scene.add(box(doorW-0.035, 0.74, 0.02, 0, dx, 0.50, bcZ+0.175, wlDk));
+    scene.add(box(Math.min(0.20, doorW*0.45), 0.016, 0.022, 0, dx, 0.815, bcZ+0.192, brsM));
+  }
+  // رفوف + إضاءة مخفية تحت كل رف
+  [0.88, 1.36, 1.84, 2.32].forEach(yy => {
+    scene.add(box(w-0.20, 0.045, 0.34, 0, cx, yy, bcZ, wlM));
+    scene.add(box(w-0.28, 0.014, 0.024, 0, cx, yy-0.031, bcZ+0.162, ledM));
+  });
+  scene.add(box(w-0.28, 0.014, 0.024, 0, cx, 2.655, bcZ+0.162, ledM));
+  // قوائم نحاسية + فاصلين
+  scene.add(box(w+0.06, 0.045, 0.38, 0, cx, 2.755, bcZ, brsM));
+  scene.add(box(w+0.06, 0.045, 0.38, 0, cx, 0.045, bcZ, brsM));
+  scene.add(box(0.045, bcH, 0.38, 0, L, bcH/2+0.02, bcZ, brsM));
+  scene.add(box(0.045, bcH, 0.38, 0, R, bcH/2+0.02, bcZ, brsM));
+  const d1 = cx - w*0.34, d2 = cx + w*0.34;
+  [d1, d2].forEach(dx => scene.add(box(0.06, 1.86, 0.34, 0, dx, 1.81, bcZ, wlM)));
+  const pl = new THREE.PointLight(0xFFE0B0, 0.30, 3.6, 1.8);
+  pl.position.set(cx, 2.30, -15.80); scene.add(pl);
+  // كتب على كل رف + حاجة معروضة في نص الرف
+  const edges = [L + 0.14, d1, d2, R - 0.14];
+  const propFn = [globe, vase, award, woodBox];
+  [0.905, 1.382, 1.862, 2.342].forEach((yy, li) => {
+    const hMax = li === 3 ? 0.28 : 0.36;
+    fillBay(edges[0] + 0.05, edges[1] - 0.05, yy, hMax);
+    fillBay(edges[2] + 0.05, edges[3] - 0.05, yy, hMax);
+    fillBay(edges[1] + 0.05, cx - 0.24, yy, hMax);
+    fillBay(cx + 0.24, edges[2] - 0.05, yy, hMax);
+    propFn[li](cx, yy);
+  });
+  return { L, R };
+}
+const GAP = 2.80, UNW = (9.60 - GAP) / 2;
+shelfUnit(-(GAP/2 + UNW/2), UNW);
+shelfUnit( (GAP/2 + UNW/2), UNW);
+// البرواز في المسافة اللي بين الجزئين — على الحيطة في النص
+const picZ = -16.26;
+scene.add(box(GAP, bcH, 0.04, 0, 0, bcH/2 + 0.02, -16.34, bcBack));
+scene.add(box(2.62, 2.42, 0.07, 0, 0, 2.55, picZ, brsM));
+scene.add(box(2.46, 2.26, 0.05, 0, 0, 2.55, picZ + 0.035, mat(0x241C17)));
+scene.add(box(2.30, 2.10, 0.03, 0, 0, 2.55, picZ + 0.055, mat(0xEDE8DC)));
+const artM1 = mat(0x8C6E4F), artM2 = mat(0x3B4A3E), artM3 = mat(0xC9A55E);
+const art1 = new THREE.Mesh(new THREE.CircleGeometry(0.30, 24), artM1);
+art1.position.set(-0.93, 3.06, picZ + 0.072); scene.add(art1);
+const art2 = new THREE.Mesh(new THREE.CircleGeometry(0.19, 20), artM3);
+art2.position.set(0.90, 2.90, picZ + 0.072); scene.add(art2);
+scene.add(box(0.44, 0.07, 0.014, 0, -0.86, 2.70, picZ + 0.072, artM2));
+scene.add(box(0.40, 0.06, 0.014, 0, 0.90, 3.22, picZ + 0.072, artM2));
+scene.add(box(0.34, 0.05, 0.014, 0, 0.84, 2.60, picZ + 0.072, artM3));
 // كنبة ضيوف على اليمين
 const sofa = box(1.9, 0.34, 0.8, 0, 3.6, 0.22, -13.2, mat(0x6E6478)); scene.add(sofa);
 scene.add(box(1.9, 0.5, 0.18, 0, 3.6, 0.5, -13.55, mat(0x7A7084)));
