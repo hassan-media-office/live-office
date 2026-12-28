@@ -14,12 +14,22 @@
     font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;-webkit-font-smoothing:antialiased}
   #scene{position:fixed;left:0;right:0;bottom:0;top:var(--push,0px)}
   #labels{position:fixed;left:0;right:0;bottom:0;top:var(--push,0px);pointer-events:none;overflow:hidden}
+  .lblwrap{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
   .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;line-height:1.2;color:#2B2723;
-    background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:8px;padding:2px 8px 3px;
-    box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translateY(-2px);
-    display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}
-  .lbl .nm{font-size:12px;font-weight:700}
-  .lbl .rl{font-weight:400;font-size:10px;color:#6E6659}
+    background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:8px;padding:1px 7px 2px;
+    box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translate(-50%,-100%) translateY(-44px);
+    display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
+  .lbl .nm{font-size:11px;font-weight:700}
+  .lbl .txt{display:flex;flex-direction:column;align-items:center;gap:1px}
+  .lbl .dot{width:7px;height:7px;border-radius:50%;background:#8A8578;flex:0 0 auto}
+  .lbl.working .dot{background:#2F7D5C}
+  .lbl.waiting .dot{background:#B77B22}
+  .lbl.idle .dot{background:#8A8578}
+  .lbl.frozen .dot{background:#6E4AA5}
+  .lbl.uncertain .dot{background:#5D7892}
+  .lbl.unsure .dot{background:#C9A55E}
+  .lbl.susp .dot{background:#B9B3A8}
+  .lbl .rl{font-weight:400;font-size:9px;color:#6E6659}
   .lbl.show,.lbl:hover,.lbl.sel{z-index:1000!important;background:rgba(255,253,249,1);box-shadow:0 4px 14px -3px rgba(43,39,35,.55);outline:2px solid rgba(90,67,140,.45)}
   .lbl.show .nm,.lbl:hover .nm,.lbl.sel .nm{font-size:14px}
   .lbl.show .rl,.lbl:hover .rl,.lbl.sel .rl{font-size:11px}
@@ -29,12 +39,16 @@
   .lbl.blocked{border-color:#E4B0A9}
   .lbl.frozen{border:2px solid #A88ACB;color:#4E3475;background:rgba(246,240,255,.98)}
   .lbl.unsure{border-color:#C9A55E;color:#8C6B33;background:rgba(255,248,236,.95)}
-  .lbl.susp{border-style:dashed;border-color:#B9B3A8;color:#7A746A;background:rgba(250,248,244,.92)}
+  .lbl.susp{border-style:dashed;border-color:#B9B3A8;color:#7A746A;background:rgba(250,248,244,.92);font-size:10px}
+  .lbl.susp .nm{font-size:10px}
+  .lbl.susp .rl{font-size:8.5px}
+  .lbl.susp{max-width:104px}
   .lbl.working{border-color:#BFDCCB}
   .lbl.waiting{border-color:#E5C47E}
   .lbl.idle{border-color:#D8D2C5}
   .lbl.uncertain{border:2px solid #9FB5C9;color:#37536F;background:rgba(239,246,252,.98)}
   .lbl.sel{outline:2px solid #2B2723}
+  .lbl.hi{transform:translate(-50%,-100%) translateY(-88px)}
 
   .hud{position:fixed;top:0;right:0;left:0;padding:12px 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
   .hud > *{pointer-events:auto}
@@ -190,7 +204,7 @@ const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labe
 labelRenderer.setSize(innerWidth, innerHeight);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(2.6, 0.4, -4.3);
+controls.target.set(2.6, 1.10, -4.3);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false;
 controls.minDistance = small ? 9 : 7;
@@ -205,10 +219,10 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 17.6 : 18.70, halfD = small ? 13.4 : 13.30;
-  const pitch = THREE.MathUtils.degToRad(small ? 62 : 46);
+  const halfW = small ? 16.4 : 17.20, halfD = small ? 13.4 : 13.30;
+  const pitch = THREE.MathUtils.degToRad(small ? 36 : 30);
   const dH = halfW / tanH;
-  const dV = (halfD * Math.cos(pitch) + 2.5) / tanV;
+  const dV = (halfD * Math.sin(pitch) + 3.2) / tanV;
   const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
@@ -640,13 +654,15 @@ function latinize(el, text){
 }
 
 function makeLabel(name, role, isNew, noagent){
+  const wrap = document.createElement('div'); wrap.className = 'lblwrap';
   const el = document.createElement('div');
   el.className = 'lbl' + (isNew ? ' new' : '') + (noagent ? ' noagent' : '');
-  el.innerHTML = '<span class="nm"></span><span class="rl"></span>';
+  el.innerHTML = '<i class="dot"></i><span class="txt"><span class="nm"></span><span class="rl"></span></span>';
   latinize(el.querySelector('.nm'), name);
   el.querySelector('.rl').textContent = role;
-  const obj = new CSS2DObject(el);
-  obj.position.set(0, 1.55, 0);
+  wrap.appendChild(el);
+  const obj = new CSS2DObject(wrap);
+  obj.position.set(0, 1.13, 0);
   return { el, obj };
 }
 
@@ -667,11 +683,11 @@ function addPerson(p, x, z, accent, opts={}){
   chair.position.set(x, y0, z - 0.30); chair.scale.setScalar(1.0); chair.rotation.y = -0.18;
   scene.add(chair);
 
-  const lookYaw = (opts.headYaw != null) ? opts.headYaw : (opts.deskScale === 0 ? 0 : -0.42);
-  const lookPitch = (opts.headPitch != null) ? opts.headPitch : (opts.deskScale === 0 ? 0 : 0.12);
+  const lookYaw = (opts.headYaw != null) ? opts.headYaw : (opts.deskScale === 0 ? 0 : -0.17);
+  const lookPitch = (opts.headPitch != null) ? opts.headPitch : (opts.deskScale === 0 ? 0 : 0.10);
   const fig = makeFigure(accent, noagent, Object.assign({}, SPECS[p.id], { deskHands: true, headYaw: lookYaw, headPitch: lookPitch }));
   fig.group.position.set(x, 0.06 + y0, z - 0.30);
-  const fsc = 1.18 * (opts.figScale || 1);
+  const fsc = 1.27 * (opts.figScale || 1);
   fig.group.scale.setScalar(fsc);
   scene.add(fig.group);
   if (opts.deskScale === 0){ desk.visible = false; }
@@ -684,9 +700,13 @@ function addPerson(p, x, z, accent, opts={}){
   scene.add(orb);
 
   const lbl = makeLabel(p.name, p.role, NEW_HIRES.has(p.id), noagent);
-  lbl.obj.position.y = (opts.lblY || 1.55) + (innerWidth < 700 ? (opts.stagger || 0) * 1.05 : 0);
+  const sp = SPECS[p.id] || {};
+  const headTop = 0.98 * (sp.h || 1) + 0.155 * (sp.head || 1) * 1.06;
+  lbl.obj.position.y = (opts.lblY || (headTop + 0.02)) + (innerWidth < 700 ? (opts.stagger || 0) * 1.05 : 0);
   fig.group.add(lbl.obj);
+  lbl.el.dataset.z = z;
   if (opts.hideLabel) lbl.obj.visible = false;
+  if (opts.hi) lbl.el.classList.add('hi');
   lbl.el.addEventListener('click', e => { e.stopPropagation(); setSelected(p.id); });
   lbl.el.addEventListener('mouseenter', () => lbl.el.classList.add('show'));
 
@@ -729,7 +749,7 @@ ROOMS.forEach(room => {
     const inRow = Math.min(COLS, room.people.length - row * COLS);
     const px = room.x + (col - (inRow - 1) / 2) * 2.75;
     const pz = -2.2 - row * 2.6;
-    const rec = addPerson(p, px, pz, room.accent, { stagger: i });
+    const rec = addPerson(p, px, pz, room.accent, { stagger: i, hi: (col % 2 === 1) });
     if (p.flag) rec.label.el.classList.add(p.flag);
   });
   (room.empties || []).forEach(([ex, ez]) => emptyDesk(ex, ez));
@@ -773,13 +793,13 @@ supRug.rotation.x = -Math.PI/2; supRug.position.set(0, 0.01, 2.45); scene.add(su
 const supT = document.createElement('div');
 supT.className = 'lbl'; supT.style.background='transparent'; supT.style.border='0'; supT.style.boxShadow='none';
 supT.style.fontSize='13px'; supT.style.fontWeight='700'; supT.style.color='#6E6478'; supT.textContent='الدعم والمراجعة';
-const supO = new CSS2DObject(supT); supO.position.set(-7.6, 0.95, 2.9); scene.add(supO);
+const supO = new CSS2DObject(supT); supO.position.set(-11.7, 0.55, 4.25); scene.add(supO);
 SUPPORT.forEach((p, i) => {
   const col = i % 3, row = Math.floor(i/3);
-  addPerson(p, (col-1)*4.7, 2.9 + row*2.2, 0x6E6478, { stagger: col });
+  addPerson(p, (col-1)*4.7, 2.9 + row*2.2, 0x6E6478, { stagger: col, hi: (col % 2 === 1) });
 });
 // موظف الذاكرة — مكتب في الدعم والمراجعة
-addPerson({ id:'memory', name:'موظف الذاكرة', role:'سجل التعليمات', prop:'book' }, -9.4, 2.9, 0x6E6478, { lblY: 1.95 });
+addPerson({ id:'memory', name:'موظف الذاكرة', role:'سجل التعليمات', prop:'book' }, -8.7, 2.9, 0x6E6478, { lblY: 1.20 });
 const ahmed = addPerson({ id:'ahmeds', name:'أحمد سامي', role:'مراجعة الميديا باير · مش متأكد', prop:'folder' }, -4.7, 4.4, 0x6E6478);
 ahmed.label.el.classList.add('unsure');
 // منطقة الموقوفين — مش مكاتب شغل
@@ -790,14 +810,16 @@ ahmed.label.el.classList.add('unsure');
   hd.style.background = 'transparent'; hd.style.border = '0'; hd.style.boxShadow = 'none';
   hd.style.fontSize = '13px'; hd.style.fontWeight = '700'; hd.style.color = '#6E6A62';
   hd.textContent = 'موقوفين';
-  const ho = new CSS2DObject(hd); ho.position.set(-9.5, 1.62, zRow); scene.add(ho);
+  hd.dataset.z = '999';
+  const ho = new CSS2DObject(hd); ho.position.set(-11.9, 2.52, zRow); scene.add(ho);
   [['نادر شوقي','بناء المتاجر والمواقع'],['إيمان فؤاد','الموارد البشرية'],['شريف عادل','متدرب'],['رنا مجدي','الردود'],['موظف الفريلانس','بروفايلات خمسات ومستقل']]
   .forEach(([nm, rl], i) => {
     const x = xs[i];
     const ch = makeChair(0x7E766C, false); ch.position.set(x, 0, zRow); scene.add(ch);
     const el = document.createElement('div'); el.className = 'lbl susp';
+    el.dataset.z = String(zRow);
     el.innerHTML = '<span class="nm">' + nm + '</span><span class="rl">' + rl + ' · موقوف</span>';
-    const o = new CSS2DObject(el); o.position.set(x, 1.72, zRow); scene.add(o);
+    const o = new CSS2DObject(el); o.position.set(x, i % 2 === 1 ? 2.46 : 1.72, zRow); scene.add(o);
   });
 })();
 // مكاتب فاضية بحالة «تعيين جديد»
@@ -1085,14 +1107,19 @@ turn.add(box(1.0,0.06,0.06,0,0.5,0,0, mat(0xC9A55E)));
 turn.position.set(0, 0.6, gateZ); scene.add(turn);
 addPerson(GATE, 2.05, gateZ + 0.45, 0xB8722A);
 const gateNote = document.createElement('div');
-gateNote.className = 'lbl';
+gateNote.className = 'lbl sign';
 gateNote.style.background = 'rgba(255,248,236,.92)';
 gateNote.style.borderColor = '#D9BE8A';
 gateNote.style.color = '#8C6B33';
 gateNote.style.fontSize = '10px';
+gateNote.style.maxWidth = '132px';
+gateNote.style.whiteSpace = 'normal';
+gateNote.style.textAlign = 'center';
+gateNote.style.lineHeight = '1.25';
 gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
 const gateO = new CSS2DObject(gateNote);
-gateO.position.set(2.05, 0.62, gateZ + 1.06);
+gateO.position.set(2.05, 0.34, gateZ + 1.20);
+gateNote.dataset.z = String(gateZ + 1.20);
 scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
@@ -1198,6 +1225,62 @@ scene.add(box(0.26, 0.70, 0.26, 0, -10.45, 2.28, -15.86, mat(0xC9CDD3)));
 const kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.12,0.20,10), steelM);
 kettle.position.set(-11.35,1.02,-15.95); scene.add(kettle);
 scene.add(box(0.30,0.03,0.22, 0, -11.90, 0.94, -15.78, mat(0xC8A87A)));
+
+
+/* ===== جراج العربيات — جنب المبنى من قدام ===== */
+(function garage(){
+  const asphalt = mat(0xCFCCC4), lineM = mat(0xF4F2EC), kerbM = mat(0xE6E2D8);
+  // أرضية عامة حوالين المبنى
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 84), mat(0xE0DCD2));
+  ground.rotation.x = -Math.PI/2; ground.position.set(3.2, -0.03, -4.1); scene.add(ground);
+  // بلاطة الجراج
+  scene.add(box(15.6, 0.06, 7.0, 0, -5.6, 0.02, 12.6, asphalt));
+  scene.add(box(15.9, 0.10, 0.22, 0, -5.6, 0.05, 9.0, kerbM));
+  scene.add(box(15.9, 0.10, 0.22, 0, -5.6, 0.05, 16.2, kerbM));
+  scene.add(box(0.22, 0.10, 7.2, 0, -13.5, 0.05, 12.6, kerbM));
+  // خطوط الأماكن
+  for (let i = 0; i <= 4; i++){
+    const x = -11.7 + i * 3.15;
+    scene.add(box(0.09, 0.01, 4.4, 0, x, 0.055, 13.4, lineM));
+  }
+  scene.add(box(12.2, 0.01, 0.09, 0, -5.6, 0.055, 15.6, lineM));
+  // ممر الدخول من الشارع + سهم دخول
+  scene.add(box(4.6, 0.05, 6.4, 0, 2.0, 0.02, 12.4, asphalt));
+  scene.add(box(0.10, 0.01, 5.6, 0, 0.3, 0.055, 12.4, lineM));
+  scene.add(box(0.10, 0.01, 5.6, 0, 3.7, 0.055, 12.4, lineM));
+  // حاجز الدخول
+  const post = (x) => scene.add(box(0.16, 1.0, 0.16, 0, x, 0.5, 9.4, mat(0xB9BDC4)));
+  post(0.5); post(3.5);
+  scene.add(box(3.0, 0.10, 0.10, 0, 2.0, 0.95, 9.4, mat(0xE08A2E)));
+  // عربيات
+  function car(x, z, rot, col){
+    const g = new THREE.Group();
+    g.add(box(1.86, 0.52, 4.10, 0, 0, 0.44, 0, mat(col)));
+    g.add(box(1.70, 0.46, 2.05, 0, 0, 0.86, -0.10, mat(col)));
+    g.add(box(1.60, 0.34, 0.06, 0, 0, 0.90, 0.93, mat(0x2E3A44)));
+    g.add(box(1.60, 0.34, 0.06, 0, 0, 0.90, -1.12, mat(0x2E3A44)));
+    g.add(box(1.74, 0.10, 0.06, 0, 0, 0.46, 2.02, mat(0xF6F3EA)));
+    g.add(box(0.05, 0.30, 1.86, -0.86, 0, 0.88, -0.10, mat(0x2E3A44)));
+    g.add(box(0.05, 0.30, 1.86,  0.86, 0, 0.88, -0.10, mat(0x2E3A44)));
+    [[-0.82,1.32],[0.82,1.32],[-0.82,-1.32],[0.82,-1.32]].forEach(([wx,wz]) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.30,0.22,12), mat(0x2A2A2C));
+      w.rotation.z = Math.PI/2; w.position.set(wx, 0.30, wz); g.add(w);
+    });
+    g.position.set(x, 0, z); g.rotation.y = rot || 0; scene.add(g);
+  }
+  car(-11.7, 12.6, 0, 0x8C1F2A);
+  car(-8.55, 12.6, 0, 0x2F3E52);
+  car(-5.4, 12.6, 0, 0xD8D5CE);
+  car(-2.25, 12.6, 0, 0x2E6B58);
+  car(0.9, 12.6, 0, 0xE0A32E);
+  car(2.0, 14.8, Math.PI*0.5, 0x3A3A3E);
+  // لافتة الجراج
+  const gl = document.createElement('div'); gl.className = 'lbl';
+  gl.style.background = 'transparent'; gl.style.border = '0'; gl.style.boxShadow = 'none';
+  gl.style.fontSize = '13px'; gl.style.fontWeight = '700'; gl.style.color = '#6E6A62';
+  gl.textContent = 'جراج العربيات';
+  const go = new CSS2DObject(gl); go.position.set(-5.6, 1.9, 12.6); scene.add(go);
+})();
 
 /* ===== حيطة زجاج ناحية اليمين ===== */
 const poolGlassM = new THREE.MeshLambertMaterial({ color:0xD9EDF4, transparent:true, opacity:0.15, side:THREE.DoubleSide });
@@ -1582,6 +1665,28 @@ function load(){
 const clock = new THREE.Clock();
 const founderPos = new THREE.Vector3(0, 0, -13.9);
 
+let _lastDecl = 0;
+function declutter(){
+  const now = performance.now();
+  if (now - _lastDecl < 180) return;
+  _lastDecl = now;
+  const items = [];
+  document.querySelectorAll('#labels .lbl').forEach(el => {
+    if (el.classList.contains('show') || el.classList.contains('sel')) return;
+    el.style.visibility = '';
+    const r = el.getBoundingClientRect();
+    if (r.width < 2) return;
+    items.push({ el, r, z: el.dataset.z !== undefined ? parseFloat(el.dataset.z) : -999 });
+  });
+  items.sort((a, b) => b.z - a.z);
+  const kept = [];
+  for (const it of items){
+    const clash = kept.some(k => !(it.r.right < k.r.left - 12 || it.r.left > k.r.right + 12 ||
+                                   it.r.bottom < k.r.top - 12 || it.r.top > k.r.bottom + 12));
+    if (clash) it.el.style.visibility = 'hidden'; else kept.push(it);
+  }
+}
+
 function animate(){
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
@@ -1619,6 +1724,7 @@ function animate(){
   document.body.classList.toggle('far', camera.position.distanceTo(controls.target) > (small ? 30 : 40));
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
+  declutter();
 }
 
 function layoutScene(){
