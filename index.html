@@ -25,6 +25,8 @@
   .lbl.noagent{color:#8A8175;border-style:dashed;background:rgba(250,247,241,.9)}
   .lbl.blocked{border-color:#E4B0A9}
   .lbl.frozen{border-style:dashed;color:#6B665C}
+  .lbl.unsure{border-color:#C9A55E;color:#8C6B33;background:rgba(255,248,236,.95)}
+  .lbl.susp{border-style:dashed;border-color:#B9B3A8;color:#7A746A;background:rgba(250,248,244,.92)}
   .lbl.sel{outline:2px solid #2B2723}
 
   .hud{position:fixed;top:0;right:0;left:0;padding:12px 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
@@ -135,7 +137,8 @@ const ROOMS = [
       { id:'hisham',  name:'عمرو الشاذلي',       role:'موظف التواصل',      prop:'phone' },
       { id:'owner',   name:'لينا مراد',     role:'مالك الحساب والتقرير', prop:'notebook' },
       { id:'pricing', name:'إيهاب رزق', role:'الحساب والتسعير', prop:'calc' },
-      { id:'nader',   name:'نادر شوقي',       role:'بناء المتاجر والمواقع', prop:'package' } ]},
+      { id:'nader',   name:'نادر شوقي',       role:'بناء المتاجر والمواقع', prop:'package' },
+      { id:'amir',    name:'أمير صابر',       role:'الحساب والتسعير (مقترح) · مش متأكد', prop:'calc', flag:'unsure' } ]},
   { key:'content', title:'ماكينة المحتوى', x: 0, tint:0xF0D3A6, accent:0xA9763F, people:[
       { id:'omar',    name:'ياسمين قدري',      role:'موظف الكتابة',         prop:'notebook' },
       { id:'cover',   name:'فارس عبد النور',  role:'مسؤول العنوان والغلاف', prop:'frame' },
@@ -719,7 +722,8 @@ ROOMS.forEach(room => {
     const inRow = Math.min(COLS, room.people.length - row * COLS);
     const px = room.x + (col - (inRow - 1) / 2) * 2.75;
     const pz = -2.2 - row * 2.6;
-    addPerson(p, px, pz, room.accent, { stagger: i });
+    const rec = addPerson(p, px, pz, room.accent, { stagger: i });
+    if (p.flag) rec.label.el.classList.add(p.flag);
   });
 });
 
@@ -727,8 +731,9 @@ ROOMS.forEach(room => {
 /* ---------- لمسات مودرن: لمبات معلّقة، بارتشنات زجاج، نباتات ---------- */
 function pendant(x, z, y, col){
   const g2 = new THREE.Group();
-  g2.add(box(0.025, 1.45, 0.025, 0, 0, 0.725, 0, mat(0x9AA0A8)));
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.22, 16, 1, true), mat(col));
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.45, 8), mat(0x9AA0A8));
+  rod.position.y = 0.725; g2.add(rod);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.30, 0.12, 18), mat(col));
   shade.position.y = 0.0; g2.add(shade);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color:0xFFF6DF }));
   bulb.position.y = -0.09; g2.add(bulb);
@@ -766,7 +771,27 @@ SUPPORT.forEach((p, i) => {
   addPerson(p, (col-1)*4.7, 2.9 + row*2.2, 0x6E6478, { stagger: col });
 });
 // موظف الذاكرة — مكتب في الدعم والمراجعة
-addPerson({ id:'memory', name:'موظف الذاكرة', role:'ذاكرة الشركة', prop:'book' }, -9.4, 2.9, 0x6E6478);
+addPerson({ id:'memory', name:'موظف الذاكرة', role:'سجل التعليمات', prop:'book' }, -9.4, 2.9, 0x6E6478, { lblY: 1.95 });
+const ahmed = addPerson({ id:'ahmeds', name:'أحمد سامي', role:'مراجعة الميديا باير · مش متأكد', prop:'folder' }, -4.7, 4.4, 0x6E6478);
+ahmed.label.el.classList.add('unsure');
+// منطقة الموقوفين — مش مكاتب شغل
+(function suspended(){
+  const zRow = 6.05, xs = [-6.4, -3.0, 0.4, 3.8];
+  scene.add(box(11.6, 0.03, 0.95, 0, -1.3, 0.03, zRow, mat(0xCFC5B6)));
+  const hd = document.createElement('div'); hd.className = 'lbl';
+  hd.style.background = 'transparent'; hd.style.border = '0'; hd.style.boxShadow = 'none';
+  hd.style.fontSize = '13px'; hd.style.fontWeight = '700'; hd.style.color = '#6E6A62';
+  hd.textContent = 'موقوفين';
+  const ho = new CSS2DObject(hd); ho.position.set(-8.2, 1.62, zRow); scene.add(ho);
+  [['إيمان فؤاد','الموارد البشرية'],['شريف عادل','متدرب'],['رنا مجدي','الردود'],['موظف الفريلانس','بروفايلات خمسات ومستقل']]
+  .forEach(([nm, rl], i) => {
+    const x = xs[i];
+    const ch = makeChair(0x7E766C, false); ch.position.set(x, 0, zRow); scene.add(ch);
+    const el = document.createElement('div'); el.className = 'lbl susp';
+    el.innerHTML = '<span class="nm">' + nm + '</span><span class="rl">' + rl + ' · موقوف</span>';
+    const o = new CSS2DObject(el); o.position.set(x, 1.72, zRow); scene.add(o);
+  });
+})();
 // مكاتب فاضية بحالة «تعيين جديد»
 function emptyDesk(x, z){
   const d = makeDesk(0x6E6478, true);
@@ -778,7 +803,7 @@ function emptyDesk(x, z){
   const o = new CSS2DObject(el); o.position.set(x, 1.55, z); scene.add(o);
 }
 emptyDesk(9.4, 2.9);
-emptyDesk(5.0, 5.0);
+emptyDesk(6.9, 4.5);
 
 /* ---------- فوق: المدير + مكتب المؤسس ---------- */
 addPerson(TOP[0], 0, -9.3, 0x3B4A6B);
@@ -1055,10 +1080,10 @@ gateNote.className = 'lbl';
 gateNote.style.background = 'rgba(255,248,236,.92)';
 gateNote.style.borderColor = '#D9BE8A';
 gateNote.style.color = '#8C6B33';
-gateNote.style.fontSize = '11px';
+gateNote.style.fontSize = '10px';
 gateNote.textContent = 'البوابة — كل حاجة بتخرج بتعدّي من هنا';
 const gateO = new CSS2DObject(gateNote);
-gateO.position.set(2.05, 1.95, gateZ + 0.30);
+gateO.position.set(2.05, 0.62, gateZ + 1.06);
 scene.add(gateO);
 ROOMS.forEach(r => {
   const line = box(0.07, 0.015, 1.5, 0, r.x, 0.02, gateZ + 0.95, mat(0xE0C08A));
