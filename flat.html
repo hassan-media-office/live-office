@@ -43,12 +43,17 @@
     box-shadow:0 10px 22px -20px rgba(43,39,35,.55)}
   .card .name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .card .role{color:var(--muted);font-size:12.5px;margin-top:1px}
-  .card .last{font-size:13px;color:#4A443C;margin-top:8px;line-height:1.5;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .last{font-size:12px;color:#4A443C;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
   .card .when{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;gap:6px;align-items:center}
   .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--idle)}
   .pill{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid transparent;white-space:nowrap}
   .p-working{background:#E6F2EC;color:#22684B;border-color:#C9E4D7}
+  .p-active_today{background:#E9EFF5;color:#35566D;border-color:#C4D3DF}
+  .p-no_activity_today{background:#F0EDE6;color:#6E685C;border-color:#E1DBCC}
+  .p-paused{background:#FFF0E1;color:#8F4E12;border-color:#EFC79B}
+  .p-active_today{background:#E9EFF5;color:#35566D;border-color:#C4D3DF}
+  .p-no_activity_today{background:#F0EDE6;color:#6E685C;border-color:#E1DBCC}
+  .p-paused{background:#FFF0E1;color:#8F4E12;border-color:#EFC79B}
   .p-idle{background:#F0EDE6;color:#6E685C;border-color:#E1DBCC}
   .p-blocked{background:#FBE6E3;color:#96382F;border-color:#F0C6C0}
   .p-waiting{background:#FBF0DB;color:#8C5C11;border-color:#EFD9AE}
@@ -61,8 +66,9 @@
   .idle .dot{background:var(--idle)}
   .blocked .dot{background:var(--bad)}
   .waiting .dot{background:var(--wait)}
-  .frozen .dot{background:var(--frozen)}
-  .uncertain .dot{background:var(--uncertain)}
+  .active_today .dot{background:#4A6580}
+  .no_activity_today .dot{background:var(--idle)}
+  .paused_by_decision .dot{background:#E08A2E}
   .frozen .p-frozen{display:inline-flex}
   .uncertain .p-uncertain{display:inline-flex}
   .noagent{background:#FBF8F2;border-style:dashed}
@@ -80,6 +86,8 @@
   .gate .g-name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
   .gate .g-role{color:#8C6B33;font-size:12.5px}
   .gate .g-note{color:#8C6B33;font-size:12.5px}
+  .gate .last{font-size:12px;color:#4A443C;line-height:1.5;overflow-wrap:anywhere;text-align:center}
+  .gate .when{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center;justify-content:center}
   .flow{display:flex;justify-content:center;color:#B99A63;font-size:12px;padding:6px 0 8px}
 
   .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
@@ -118,7 +126,7 @@
 
 <header>
   <h1>مكتب الشركة</h1>
-  <div class="sub" id="teamSummary">٢٢ دور في الروستر الرسمي — الحالة بتتقرا من آخر رسالة أو مخرج.</div>
+  <div class="sub" id="teamSummary">…</div>
   <div class="refresh" id="refresh"><span class="live-dot"></span><span>بجيب آخر تحديث…</span></div>
   <div class="banner" id="banner" hidden></div>
 </header>
@@ -153,6 +161,8 @@
         <div class="g-role">البوابة</div>
       </div>
     </div>
+    <div class="when"><span class="dot"></span><span class="ago">—</span></div>
+    <div class="last">—</div>
     <div class="g-note">أي حاجة عايزة تخرج بتوقف هنا الأول — مفيش طريق تاني للخارج.</div>
   </div>
 </div>
@@ -201,11 +211,11 @@
 
 <footer>
   <div class="legend">
-    <span><span class="dot" style="background:#2F7D5C"></span>شغال دلوقتي</span>
-    <span><span class="dot" style="background:#8A8578"></span>فاضي</span>
-    <span><span class="dot" style="background:#B77B22"></span>مستني</span>
-    <span><span class="pill p-frozen" style="padding:0 7px">مجمّد</span> الدور موقوف في الروستر</span>
-    <span><span class="pill p-uncertain" style="padding:0 7px">مش متأكد</span> الحالة غير مؤكدة في الروستر</span>
+    <span><span class="dot" style="background:#2F7D5C"></span>شغال الآن · آخر ٣٠ دقيقة</span>
+    <span><span class="dot" style="background:#4A6580"></span>نشِط النهاردة</span>
+    <span><span class="dot" style="background:#8A8578"></span>مفيش نشاط النهاردة</span>
+    <span><span class="dot" style="background:#B77B22"></span>مستني · مستني مين</span>
+    <span><span class="dot" style="background:#E08A2E"></span>موقوف بقرار</span>
   </div>
 </footer>
 
@@ -214,76 +224,114 @@
 <script>
 (function(){
   var STATUS = {
-    working:{cls:'working', label:'شغال دلوقتي', pill:'p-working'},
-    idle:{cls:'idle', label:'فاضي', pill:'p-idle'},
+    working:{cls:'working', label:'شغال الآن', pill:'p-working'},
+    active_today:{cls:'active_today', label:'نشِط النهاردة', pill:'p-active_today'},
+    no_activity_today:{cls:'no_activity_today', label:'مفيش نشاط النهاردة', pill:'p-no_activity_today'},
     waiting:{cls:'waiting', label:'مستني', pill:'p-waiting'},
-    frozen:{cls:'frozen', label:'مجمّد', pill:'p-frozen'},
-    uncertain:{cls:'uncertain', label:'مش متأكد', pill:'p-uncertain'},
-    noagent:{cls:'noagent', label:'من غير وكيل', pill:'p-none'},
-    unknown:{cls:'idle', label:'غير معروف', pill:'p-none'}
+    paused_by_decision:{cls:'paused_by_decision', label:'موقوف بقرار', pill:'p-paused'},
+    unknown:{cls:'no_activity_today', label:'مفيش نشاط النهاردة', pill:'p-no_activity_today'}
   };
-  var FROZEN = new Set(['iman','nader','sherifadel','rana','freelance']);
   var STALE_MIN = 60;
-  var OLD_MIN = 360;
   var WORKING_MIN = 30;
-  var WAITING_MAX = 180;
+  var ACK_MAX_MIN = 90;
   var currentData = null;
 
-  function fmtAgo(iso){
-    if(!iso) return null;
-    var t = new Date(iso).getTime();
-    if(isNaN(t)) return null;
-    var m = Math.round((Date.now()-t)/60000);
-    if(m < 0) m = 0;
-    if(m < 2) return 'دلوقتي';
-    if(m < 60) return 'من ' + m + ' دقيقة';
-    var h = Math.round(m/60);
-    if(h < 24) return 'من ' + h + ' ساعة';
-    return 'من ' + Math.round(h/24) + ' يوم';
+  function cairoDateKey(value){
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
   }
   function clockCairo(iso){
+  if (!iso) return '';
+  try { return new Intl.DateTimeFormat('ar-EG-u-nu-arab',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(iso)); }
+  catch(e){ return ''; }
+}
+function fullCairo(iso){
+    if(!iso) return 'غير مسجلة';
     try{
-      return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(iso));
-    }catch(e){ return ''; }
+      return new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(new Date(iso)) + '، بتوقيت القاهرة';
+    }catch(e){ return 'غير مسجلة'; }
   }
-  function statusFor(id,p,now){
-    if(FROZEN.has(id) || (p && p.status === 'frozen')) return 'frozen';
-    if(!p) return 'unknown';
-    if(p.status === 'uncertain') return 'uncertain';
-    if(p.status === 'noagent') return 'noagent';
-    var t = p.last_at ? new Date(p.last_at).getTime() : NaN;
-    if(!Number.isFinite(t)) return 'unknown';
-    var age = Math.max(0,(now-t)/60000);
-    if(age < WORKING_MIN) return 'working';
-    if(age <= WAITING_MAX) return 'waiting';
-    return 'idle';
+  function dateOnlyCairo(date){
+    if(!date) return 'التاريخ غير مسجل';
+    var d = new Date(date + 'T12:00:00Z');
+    try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(d) + '، الساعة غير مسجلة';}
+    catch(e){return 'التاريخ مسجل، الساعة غير مسجلة';}
+  }
+  function ackIsCurrent(p,now){
+    if(!p || p.ack_state !== 'current' || !p.acknowledgement_at || !p.acknowledgement_status || !p.status_reason) return false;
+    var at = new Date(p.acknowledgement_at).getTime();
+    if(!Number.isFinite(at) || at > now) return false;
+    var words = String(p.status_reason).trim().split(/\s+/).filter(Boolean);
+    return words.length > 0 && words.length <= 5 && ((now-at)/60000) <= ACK_MAX_MIN;
+  }
+  function sourceFor(p,now){
+    if(ackIsCurrent(p,now)) return 'employee_ack';
+    if(p && p.written_record_state) return 'written_record';
+    return 'activity';
+  }
+  function computedStatus(p,now){
+    var iso = p && (p.last_activity_at || p.last_at);
+    if(!iso) return 'no_activity_today';
+    var t = new Date(iso).getTime();
+    if(!Number.isFinite(t) || cairoDateKey(t) !== cairoDateKey(now)) return 'no_activity_today';
+    return ((now-t)/60000) < WORKING_MIN ? 'working' : 'active_today';
+  }
+  function statusFor(p,now){
+    var source = sourceFor(p,now);
+    if(source === 'employee_ack') return p.acknowledgement_status;
+    if(source === 'written_record') return p.written_record_state;
+    return computedStatus(p,now);
+  }
+  function stateTime(p,source){
+    if(source === 'employee_ack') return fullCairo(p.acknowledgement_at);
+    if(source === 'written_record') return p.written_record_at ? fullCairo(p.written_record_at) : dateOnlyCairo(p.written_record_date);
+    return fullCairo(p && (p.last_activity_at || p.last_at));
+  }
+  function stateLine(p,now){
+    var state = statusFor(p,now);
+    var s = STATUS[state] || STATUS.unknown;
+    return s.label + ' · ' + stateTime(p,sourceFor(p,now));
+  }
+  function sourceLine(p,now){
+    var source = sourceFor(p,now);
+    var lastActivity = fullCairo(p && (p.last_activity_at || p.last_at));
+    var line = '';
+    if(source === 'employee_ack'){
+      line = 'المصدر: إقرار الموظف';
+      if(p.status_reason) line += ' · السبب: ' + p.status_reason;
+      if(p.acknowledgement_status === 'waiting' && p.waiting_for) line += ' · مستني ' + p.waiting_for;
+      line += ' · النشاط المحسوب: ' + lastActivity;
+    }else if(source === 'written_record'){
+      line = 'المصدر: ' + (p.written_record_source_label || 'سجل مكتوب');
+      if(p.written_record_reason) line += ' · السبب: ' + p.written_record_reason;
+      line += ' · آخر نشاط: ' + lastActivity;
+    }else{
+      line = 'المصدر: محسوب من النشاط';
+    }
+    if(p && p.ack_state === 'old') line += ' · إقرار قديم؛ غير معتمد';
+    if(p && p.ack_state === 'rejected') line += ' · إقرار مرفوض؛ الحالة من المصدر الأعلى';
+    return line;
+  }
+  function updateTeamSummary(data,now){
+    var people = (data && data.people) || {};
+    var counts = {employee_ack:0,written_record:0,activity:0};
+    Object.keys(people).forEach(function(id){counts[sourceFor(people[id],now)]++;});
+    var n = new Intl.NumberFormat('ar-EG-u-nu-arab');
+    var summary = document.getElementById('teamSummary');
+    if(summary) summary.textContent = n.format(Object.keys(people).length) + ' دور · ' + n.format(counts.employee_ack) + ' بإقرار الموظف · ' + n.format(counts.written_record) + ' بقرار مكتوب · ' + n.format(counts.activity) + ' محسوبين من النشاط';
   }
   function paintCard(id,p,now){
     var card = document.querySelector('.person[data-id="'+id+'"]');
     if(!card) return;
-    var state = statusFor(id,p,now);
+    var state = statusFor(p,now);
     var s = STATUS[state] || STATUS.unknown;
-    card.classList.remove('working','idle','blocked','waiting','frozen','uncertain','noagent','old');
+    card.classList.remove('working','active_today','no_activity_today','blocked','waiting','paused_by_decision','frozen','uncertain','noagent','old');
     card.classList.add(s.cls);
     var pill = card.querySelector('.pill.st');
-    if(pill){ pill.className = 'pill st ' + s.pill; pill.textContent = s.label; }
+    if(pill){pill.className = 'pill st ' + s.pill; pill.textContent = s.label;}
     var last = card.querySelector('.last');
-    if(last) last.textContent = p.last || '—';
+    if(last) last.textContent = sourceLine(p,now);
     var ago = card.querySelector('.ago');
-    if(!ago) return;
-    if(state === 'frozen') { ago.textContent = 'الدور موقوف'; return; }
-    if(state === 'uncertain') { ago.textContent = 'مش متأكد'; return; }
-    if(state === 'noagent') { ago.textContent = 'من غير وكيل'; return; }
-    if(state === 'unknown') { ago.textContent = 'غير معروف — مفيش توقيت نشاط'; return; }
-    var a = fmtAgo(p.last_at);
-    var stamp = clockCairo(p.last_at);
-    var minutes = (now - new Date(p.last_at).getTime())/60000;
-    if(minutes > OLD_MIN){
-      card.classList.add('old');
-      ago.textContent = 'بيانات قديمة — آخر نشاط ' + stamp + (a ? ' (' + a + ')' : '');
-    } else {
-      ago.textContent = 'آخر نشاط ' + stamp + (a ? ' (' + a + ')' : '');
-    }
+    if(ago) ago.textContent = stateLine(p,now);
   }
   function paintRefresh(d){
     var el = document.getElementById('refresh');
@@ -305,7 +353,7 @@
       return;
     }
     var stale = (Date.now()-updated)/60000 > STALE_MIN;
-    var timeLabel = clockCairo(iso);
+    var timeLabel = fullCairo(iso);
     el.querySelector('span:last-child').innerHTML = (stale ? '<b>بيانات قديمة</b> · ' : '') + 'آخر تحديث للبيانات: <b>'+timeLabel+'</b>';
     el.classList.toggle('stale',stale);
     banner.hidden = !stale;
@@ -314,15 +362,15 @@
   function apply(d){
     currentData = d;
     var people = d.people || {};
-    Object.keys(people).forEach(function(id){ paintCard(id,people[id],Date.now()); });
-    var summary = document.getElementById('teamSummary');
-    if(summary) summary.textContent = new Intl.NumberFormat('ar-EG-u-nu-arab').format(Object.keys(people).length) + ' دور في الروستر الرسمي — الحالة بتتقرا من آخر رسالة أو مخرج.';
+    Object.keys(people).forEach(function(id){paintCard(id,people[id],Date.now());});
+    updateTeamSummary(d,Date.now());
     paintRefresh(d);
   }
   function refresh(){
     if(!currentData) return;
     var people = currentData.people || {};
-    Object.keys(people).forEach(function(id){ paintCard(id,people[id],Date.now()); });
+    Object.keys(people).forEach(function(id){paintCard(id,people[id],Date.now());});
+    updateTeamSummary(currentData,Date.now());
     paintRefresh(currentData);
   }
   function load(){

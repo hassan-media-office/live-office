@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "storage": "private shared team Drive file; read at each refresh and passed to the builder through status-sources.json",
+  "file_name_template": "{roster_id}.json",
+  "fields": {
+    "status": {"type": "string", "enum": ["working", "waiting"], "required": true},
+    "at": {"type": "string", "format": "date-time", "timezone": "Africa/Cairo", "required": true},
+    "reason": {"type": "string", "max_words": 5, "required": true},
+    "waiting_for": {"type": "string", "required_when": "status=waiting"}
+  },
+  "rules": [
+    "The private source file is not published. Only the validated short status fields are copied to public data.json.",
+    "Use employee_ack only when status, time, and a reason of at most five words are present.",
+    "A waiting status must say who or what the employee is waiting for.",
+    "An ack older than 90 minutes is stale and is not treated as a fact. Fall back to written status, then activity.",
+    "A missing time makes the ack absent. A missing or overlong reason rejects it.",
+    "A self-ack cannot create a paused status; pausing requires a separate written decision."
+  ],
+  "example": {
+    "status": "working",
+    "at": "2026-12-28T13:00:00+02:00",
+    "reason": "براجع خطة التدريب"
+  }
+}
