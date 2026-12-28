@@ -16,10 +16,10 @@
   #labels{position:fixed;left:0;right:0;bottom:0;top:var(--push,0px);pointer-events:none;overflow:hidden}
   .lblwrap{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
   .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;line-height:1.2;color:#2B2723;
-    background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:8px;padding:1px 7px 2px;
-    box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translate(-50%,-100%) translateY(-44px);
+    background:rgba(255,253,249,.95);border:1px solid var(--line);border-radius:7px;padding:1px 5px 2px;
+    box-shadow:0 2px 6px -3px rgba(43,39,35,.45);transform:translate(-50%,-100%) translateY(-44px) translateX(var(--dx,0px));
     display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
-  .lbl .nm{font-size:11px;font-weight:700}
+  .lbl .nm{font-size:10px;font-weight:700}
   .lbl .txt{display:flex;flex-direction:column;align-items:center;gap:1px}
   .lbl .dot{width:7px;height:7px;border-radius:50%;background:#8A8578;flex:0 0 auto}
   .lbl.working .dot{background:#2F7D5C}
@@ -29,7 +29,7 @@
   .lbl.uncertain .dot{background:#5D7892}
   .lbl.unsure .dot{background:#C9A55E}
   .lbl.susp .dot{background:#B9B3A8}
-  .lbl .rl{font-weight:400;font-size:9px;color:#6E6659}
+  .lbl .rl{font-weight:400;font-size:8px;color:#6E6659}
   .lbl.show,.lbl:hover,.lbl.sel{z-index:1000!important;background:rgba(255,253,249,1);box-shadow:0 4px 14px -3px rgba(43,39,35,.55);outline:2px solid rgba(90,67,140,.45)}
   .lbl.show .nm,.lbl:hover .nm,.lbl.sel .nm{font-size:14px}
   .lbl.show .rl,.lbl:hover .rl,.lbl.sel .rl{font-size:11px}
@@ -219,12 +219,13 @@ function fitView(){
   const aspect = vw / vh;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const tanH = tanV * aspect;
-  const halfW = small ? 16.2 : 16.80, halfD = small ? 12.4 : 12.00;
-  const pitch = THREE.MathUtils.degToRad(small ? 36 : 30);
+  const pitch = THREE.MathUtils.degToRad(small ? 34 : 30);
+  const halfW = small ? 16.4 : 17.20, halfD = small ? 13.4 : 13.30;
   const dH = halfW / tanH;
-  const dV = (halfD * Math.sin(pitch) + 0.8) / tanV;
+  const dV = (halfD * Math.sin(pitch) + 3.2) / tanV;
   const d = Math.max(dH, dV) * (small ? 0.98 : 0.99);
   const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).normalize();
+  controls.target.set(2.6, 1.10, -4.3);
   camera.position.copy(controls.target).addScaledVector(dir, d);
   camera.updateProjectionMatrix();
   controls.update();
@@ -1683,7 +1684,15 @@ function declutter(){
   for (const it of items){
     const clash = kept.some(k => !(it.r.right < k.r.left - 12 || it.r.left > k.r.right + 12 ||
                                    it.r.bottom < k.r.top - 12 || it.r.top > k.r.bottom + 12));
-    if (clash) it.el.style.visibility = 'hidden'; else kept.push(it);
+    if (clash) { it.el.style.visibility = 'hidden'; }
+    else {
+      kept.push(it);
+      const vw = window.innerWidth, pad = 8;
+      let dx = 0;
+      if (it.r.left < pad) dx = pad - it.r.left;
+      else if (it.r.right > vw - pad) dx = (vw - pad) - it.r.right;
+      it.el.style.setProperty('--dx', dx ? dx + 'px' : '0px');
+    }
   }
 }
 
