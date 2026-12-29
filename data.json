@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:02:04.657851+02:00",
+ "generated_at": "2026-12-29T13:01:10.976706+02:00",
  "timezone": "Africa/Cairo",
  "summary": {
   "total_roles": 22,
@@ -216,8 +216,8 @@
   "salma": {
    "name": "هبة سمير",
    "role": "موظف الصور",
-   "status": "working",
-   "computed_status": "working",
+   "status": "active_today",
+   "computed_status": "active_today",
    "status_source": "activity",
    "status_source_label": "محسوب من النشاط",
    "status_at": "2026-12-29T11:38:08+02:00",
