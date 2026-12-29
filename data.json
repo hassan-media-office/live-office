@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:01:04.565471+02:00",
+ "generated_at": "2026-12-29T12:02:04.657851+02:00",
  "timezone": "Africa/Cairo",
  "summary": {
   "total_roles": 22,
@@ -220,13 +220,13 @@
    "computed_status": "working",
    "status_source": "activity",
    "status_source_label": "محسوب من النشاط",
-   "status_at": "2026-12-29T10:37:35+02:00",
+   "status_at": "2026-12-29T11:38:08+02:00",
    "status_date": null,
    "status_reason": null,
    "waiting_for": null,
    "last": "هبة سمير — موظف الصور",
-   "last_at": "2026-12-29T10:37:35+02:00",
-   "last_activity_at": "2026-12-29T10:37:35+02:00",
+   "last_at": "2026-12-29T11:38:08+02:00",
+   "last_activity_at": "2026-12-29T11:38:08+02:00",
    "last_kind": "msg",
    "note": null,
    "ack_state": "missing",
